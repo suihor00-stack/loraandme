@@ -31,17 +31,17 @@ export default function Home() {
   const featured = featuredIds.map((id) => products.find((product) => product.id === id)).filter((product): product is Product => !!product);
   const price = (product: Product) => bag.fmt(bag.priceOf(product));
 
-  return <div className="min-h-[100dvh] overflow-x-clip bg-[#F8F1E6] text-[#3D2C29]">
+  return <div className="min-h-[100dvh] overflow-x-clip bg-[#F7F3EE] text-[#2E2622]">
     <SiteHeader overlay/>
     <main id="top">
-      <section className="home-hero relative isolate flex min-h-[100svh] items-end overflow-hidden text-[#F8F1E6]" aria-label="Lora & Me">
+      <section className="home-hero relative isolate flex min-h-[100svh] items-end overflow-hidden text-[#F7F3EE]" aria-label="Lora & Me">
         <img src={image("v2-wide.jpg")} alt="A close, sunlit view of everyday gold jewellery being worn" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(61,44,41,.68),rgba(61,44,41,.18)_74%),linear-gradient(0deg,rgba(61,44,41,.46),transparent_70%)]"/>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(27,31,21,.54),rgba(27,31,21,.12)_74%),linear-gradient(0deg,rgba(27,31,21,.38),transparent_70%)]"/>
         <div className="home-hero-content w-full px-5 pb-[10svh] pt-36 sm:px-9 md:px-[8vw]">
           <HeroWordmark/>
           <div className="home-hero-copy mt-5 max-w-3xl sm:mt-7">
             <h1 className="text-[clamp(1.4rem,3.1vw,2.8rem)] font-medium leading-tight tracking-[-.035em]">Jewellery for being you.</h1>
-            <a href="#drawer" className="mt-6 inline-flex min-h-12 items-center gap-8 border border-[#F8F1E6] bg-[#66364D]/80 px-5 text-sm text-[#F8F1E6] transition-colors hover:bg-[#F8F1E6] hover:text-[#3D2C29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5E5A8]" data-testid="link-open-drawer">
+            <a href="#drawer" className="mt-6 inline-flex min-h-12 items-center gap-8 border border-[#F7F3EE]/75 px-5 text-sm text-[#F7F3EE] transition-colors hover:bg-[#F7F3EE] hover:text-[#2E2622] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1BE9D]" data-testid="link-open-drawer">
               Open my drawer <ArrowDownRight size={16} strokeWidth={1.5}/>
             </a>
           </div>
@@ -51,22 +51,22 @@ export default function Home() {
       <section id="drawer" className="home-scroll-reveal scroll-mt-16 overflow-hidden pb-14 pt-16 md:pb-24 md:pt-24" data-testid="section-drawer">
         <div className="home-drawer-heading mb-8 flex items-end justify-between gap-5 px-5 md:mb-10 md:pl-[10vw] md:pr-[8vw]">
           <div id="picks" className="scroll-mt-24">
-            <p className="label text-[#66364D]">A few things I reach for</p>
+            <p className="label text-[#6B6E4A]">A few things I reach for</p>
             <h2 className="mt-3 max-w-[12ch] text-4xl leading-[.97] tracking-[-.045em] md:text-6xl">Inside my <em className="serif-accent">drawer.</em></h2>
           </div>
-          <p className="hidden max-w-[210px] pb-1 text-sm leading-relaxed text-[#3D2C29] sm:block">The pieces I keep close, and the ones I’d lend you.</p>
+          <p className="hidden max-w-[210px] pb-1 text-sm leading-relaxed text-[#2E2622]/60 sm:block">The pieces I keep close, and the ones I’d lend you.</p>
         </div>
         <DrawerEdit imageSrc={image("drawer.jpg")} price={price} add={bag.add}/>
 
         <div className="mt-12 pl-5 md:mt-16 md:pl-[10vw]">
           <div className="mb-5 flex items-end justify-between gap-4 pr-5 md:pr-[8vw]">
             <h3 className="text-xl tracking-[-.025em] md:text-2xl">Lora's picks</h3>
-            <Link href="/shop" className="inline-flex shrink-0 items-center gap-2 border-b border-[#66364D]/60 pb-1 text-sm hover:border-[#66364D]" data-testid="link-shop-all">Shop all <ArrowRight size={14}/></Link>
+            <Link href="/shop" className="inline-flex shrink-0 items-center gap-2 border-b border-[#4A4D32]/45 pb-1 text-sm hover:border-[#4A4D32]" data-testid="link-shop-all">Shop all <ArrowRight size={14}/></Link>
           </div>
           <div className="home-product-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 pr-5 md:gap-6 md:pr-[8vw]" aria-label="Lora's favourite pieces">
             {featured.map((product) => <Link key={product.id} href={`/products/${product.id}`} className="home-rail-product group w-[42vw] max-w-[250px] shrink-0 snap-start md:w-[22vw]" data-testid={`card-home-product-${product.id}`}>
               <img src={product.image} alt={product.name} className="aspect-[4/5] w-full object-cover transition-opacity duration-300 group-hover:opacity-90"/>
-              <div className="mt-3 flex items-baseline justify-between gap-2"><span className="text-sm leading-snug">{product.name}</span><span className="shrink-0 text-xs text-[#3D2C29]">{price(product)}</span></div>
+              <div className="mt-3 flex items-baseline justify-between gap-2"><span className="text-sm leading-snug">{product.name}</span><span className="shrink-0 text-xs text-[#2E2622]/65">{price(product)}</span></div>
             </Link>)}
           </div>
         </div>
@@ -76,21 +76,21 @@ export default function Home() {
 
       <section id="story" className="home-closing home-scroll-reveal scroll-mt-16 relative overflow-hidden px-5 py-16 md:px-[10vw] md:py-28" data-testid="section-closing">
         <div className="grid gap-9 md:grid-cols-[1.15fr_.85fr] md:items-end md:gap-16">
-          <div className="bg-[#F5E5A8] p-6 md:p-8">
-            <p className="label text-[#66364D]">A note from Lora</p>
-            <blockquote className="serif-accent mt-4 max-w-4xl text-[clamp(2.7rem,7.6vw,7.4rem)] italic leading-[.9] tracking-[-.035em] text-[#3D2C29]">
-              “Wear what feels like <span className="text-[#66364D]">you.</span> The rest can wait.”
+          <div>
+            <p className="label text-[#6B6E4A]">A note from Lora</p>
+            <blockquote className="serif-accent mt-4 max-w-4xl text-[clamp(2.7rem,7.6vw,7.4rem)] italic leading-[.9] tracking-[-.035em]">
+              “Wear what feels like <span className="text-[#6B6E4A]">you.</span> The rest can wait.”
             </blockquote>
-            <p className="mt-5 text-sm text-[#3D2C29]">— Lora</p>
+            <p className="mt-5 text-sm text-[#2E2622]/60">— Lora</p>
           </div>
-          <div className="border-t border-[#F8F1E6]/35 bg-[#66364D] p-6 text-[#F8F1E6] md:justify-self-end md:w-full md:max-w-md md:p-8">
-            <p className="text-sm text-[#F8F1E6]">A small note from me, now and then.</p>
-            {newsletterPreview ? <p role="status" aria-live="polite" className="mt-4 text-sm text-[#F8F1E6]" data-testid="status-newsletter-preview">Preview only. Your email wasn’t saved or sent.</p> : <form onSubmit={(event) => { event.preventDefault(); setNewsletterPreview(true); }} className="mt-3 flex items-center gap-3 border-b border-[#F8F1E6]/75">
+          <div className="border-t border-[#4A4D32]/20 pt-5 md:justify-self-end md:w-full md:max-w-md">
+            <p className="text-sm text-[#2E2622]/75">A small note from me, now and then.</p>
+            {newsletterPreview ? <p role="status" aria-live="polite" className="mt-4 text-sm text-[#4A4D32]" data-testid="status-newsletter-preview">Preview only. Your email wasn’t saved or sent.</p> : <form onSubmit={(event) => { event.preventDefault(); setNewsletterPreview(true); }} className="mt-3 flex items-center gap-3 border-b border-[#4A4D32]/45">
               <label htmlFor="letters-email" className="sr-only">Email address</label>
-              <input id="letters-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Your email address" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-[#F8F1E6] outline-none placeholder:text-[#F8F1E6] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F5E5A8]" data-testid="input-newsletter-email"/>
-              <button className="inline-flex shrink-0 items-center gap-2 py-3 text-sm text-[#F8F1E6] hover:text-[#F5E5A8]" data-testid="button-newsletter-preview">Join <ArrowRight size={14}/></button>
+              <input id="letters-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Your email address" className="min-w-0 flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-[#2E2622]/45 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8976A]" data-testid="input-newsletter-email"/>
+              <button className="inline-flex shrink-0 items-center gap-2 py-3 text-sm text-[#4A4D32] hover:text-[#2E2622]" data-testid="button-newsletter-preview">Join <ArrowRight size={14}/></button>
             </form>}
-            <p className="mt-2 text-[10px] text-[#F8F1E6]">A preview for now — nothing is saved or sent.</p>
+            <p className="mt-2 text-[10px] text-[#2E2622]/45">A preview for now — nothing is saved or sent.</p>
           </div>
         </div>
       </section>

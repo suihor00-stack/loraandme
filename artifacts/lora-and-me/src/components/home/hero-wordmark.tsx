@@ -41,7 +41,7 @@ export function HeroWordmark() {
       </mask>
     </defs>
     <image
-      href={`${import.meta.env.BASE_URL}brand/logo-stacked-warm-ivory.svg`}
+      href={`${import.meta.env.BASE_URL}brand/logo-stacked-ivory.svg`}
       width="1100"
       height="608"
       preserveAspectRatio="xMidYMid meet"
