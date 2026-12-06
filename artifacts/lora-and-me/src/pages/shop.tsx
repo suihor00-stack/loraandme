@@ -44,20 +44,20 @@ export default function ShopPage() {
     const search = next.toString();
     setLocation(`/shop${search ? `?${search}` : ""}`);
   };
-  return <div className="min-h-[100dvh] bg-[#F7F3EE] text-[#2E2622]"><SiteHeader/>
+  return <div className="min-h-[100dvh] bg-[#F8F1E6] text-[#3D2C29]"><SiteHeader/>
     <main className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-16">
-      <div className="flex flex-col justify-between gap-5 border-b border-[#2E2622]/15 pb-7 sm:flex-row sm:items-end">
-        <div><p className="text-sm text-[#6B6E4A]">The collection</p><h1 className="mt-2 text-4xl md:text-6xl">Pieces for every day.</h1><p className="mt-3 max-w-lg text-sm leading-relaxed text-[#2E2622]/65">A considered little edit, from first layer to finishing touch.</p></div>
-        <label className="flex w-full items-center gap-2 border-b border-[#2E2622]/25 pb-2 sm:max-w-xs"><Search size={16} className="shrink-0 text-[#6B6E4A]"/><span className="sr-only">Search by name or category</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the collection" className="w-full bg-transparent text-sm outline-none placeholder:text-[#2E2622]/45" /></label>
+      <div className="flex flex-col justify-between gap-5 border-b border-[#3D2C29]/20 pb-7 sm:flex-row sm:items-end">
+        <div><p className="text-sm text-[#66364D]">The collection</p><h1 className="mt-2 text-4xl md:text-6xl">Pieces for every day.</h1><p className="mt-3 max-w-lg text-sm leading-relaxed text-[#3D2C29]">A considered little edit, from first layer to finishing touch.</p></div>
+        <label className="flex w-full items-center gap-2 border-b border-[#3D2C29]/45 pb-2 sm:max-w-xs"><Search size={16} className="shrink-0 text-[#66364D]"/><span className="sr-only">Search by name or category</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the collection" className="w-full bg-transparent text-sm outline-none placeholder:text-[#3D2C29]" /></label>
       </div>
       <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter by category">
-        <SlidersHorizontal size={15} className="mr-1 shrink-0 text-[#6B6E4A]"/>
-        {categories.map((item) => <button key={item.value} onClick={() => chooseCategory(item.value)} aria-pressed={category === item.value} className={`shrink-0 border px-3.5 py-2 text-xs transition-colors ${category === item.value ? "border-[#4A4D32] bg-[#4A4D32] text-[#F7F3EE]" : "border-[#2E2622]/20 hover:border-[#4A4D32]"}`}>{item.label}</button>)}
+        <SlidersHorizontal size={15} className="mr-1 shrink-0 text-[#66364D]"/>
+        {categories.map((item) => <button key={item.value} onClick={() => chooseCategory(item.value)} aria-pressed={category === item.value} className={`shrink-0 border px-3.5 py-2 text-xs transition-colors ${category === item.value ? "border-[#66364D] bg-[#66364D] text-[#F8F1E6]" : "border-[#3D2C29]/35 hover:border-[#66364D] hover:bg-[#F5E5A8]"}`}>{item.label}</button>)}
       </div>
-      <p className="mt-3 text-xs text-[#2E2622]/55" aria-live="polite">{filtered.length} {filtered.length === 1 ? "piece" : "pieces"}{query ? ` matching “${query}”` : ""}</p>
+      <p className="mt-3 text-xs text-[#3D2C29]" aria-live="polite">{filtered.length} {filtered.length === 1 ? "piece" : "pieces"}{query ? ` matching “${query}”` : ""}</p>
       {filtered.length ? <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 md:gap-x-8">{filtered.map((product) => <ProductCard key={product.id} p={product} price={bag.fmt(bag.priceOf(product))} onAdd={() => bag.add(product.id)}/>)}</div> :
-        <div className="mt-8 border border-[#2E2622]/10 bg-[#E6E4D6]/40 px-6 py-12 text-center"><p className="font-serif text-3xl">Nothing by that name.</p><p className="mt-2 text-sm text-[#2E2622]/65">Try another search, or see every piece.</p><button onClick={() => { setQuery(""); chooseCategory("all", ""); }} className="mt-5 border-b border-[#4A4D32] pb-1 text-sm">Clear filters</button></div>}
-      <p className="mt-12 text-center text-xs text-[#2E2622]/55">Sample collection and specifications; checkout isn’t live.</p>
+        <div className="mt-8 border border-[#3D2C29]/15 bg-[#F8F1E6] px-6 py-12 text-center"><p className="font-serif text-3xl">Nothing by that name.</p><p className="mt-2 text-sm text-[#3D2C29]">Try another search, or see every piece.</p><button onClick={() => { setQuery(""); chooseCategory("all", ""); }} className="mt-5 border-b border-[#66364D] pb-1 text-sm">Clear filters</button></div>}
+      <p className="mt-12 text-center text-xs text-[#3D2C29]">Sample collection and specifications; checkout isn’t live.</p>
       <Link href="/gift-guide" className="mx-auto mt-5 block w-fit text-sm underline underline-offset-4">Choosing for someone else? Try the gift guide.</Link>
     </main><SiteFooter/><BagPanel/>
   </div>;

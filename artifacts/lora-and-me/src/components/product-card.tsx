@@ -5,9 +5,9 @@ import type { Product } from "@/data/products";
 export function SpecList({ p, compact = false }: { p: Product; compact?: boolean }) {
   const s = p.specs;
   const flags = [s.hypoallergenic && "Hypoallergenic", s.waterResistant && "Water-resistant", s.tarnishResistant && "Tarnish-resistant"].filter(Boolean) as string[];
-  return <div className={compact ? "text-[12px] leading-relaxed text-[#2E2622]/65" : "text-sm leading-relaxed text-[#2E2622]/75"} data-testid={`specs-${p.id}`}>
+  return <div className={compact ? "text-[12px] leading-relaxed text-[#3D2C29]" : "text-sm leading-relaxed text-[#3D2C29]"} data-testid={`specs-${p.id}`}>
     <div>{s.material}</div><div>{flags.join(" · ")}</div><div>Size: {s.size}</div>
-    <div className="mt-1 text-[11px] text-[#B8976A]">Sample specs · pending verification</div>
+    <div className="mt-1 text-[11px] text-[#66364D]">Sample specs · pending verification</div>
   </div>;
 }
 
@@ -15,23 +15,23 @@ export function ProductCard({ p, price, onAdd, variant = "detail", secondaryImag
   const [added, setAdded] = useState(false);
   const [noteExpanded, setNoteExpanded] = useState(false);
   const noteId = useId();
-  return <article className="product-card group flex h-full flex-col text-[#2E2622]" data-testid={`card-product-${p.id}`}>
-    <div className="relative overflow-hidden bg-[#E6E4D6]">
-    <Link href={`/products/${p.id}`} className="relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A4D32]" data-testid={`link-product-${p.id}`} aria-label={`View ${p.name}`}>
+  return <article className="product-card group flex h-full flex-col text-[#3D2C29]" data-testid={`card-product-${p.id}`}>
+    <div className="relative overflow-hidden bg-[#F8F1E6]">
+    <Link href={`/products/${p.id}`} className="relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#66364D]" data-testid={`link-product-${p.id}`} aria-label={`View ${p.name}`}>
       <img src={p.image} alt={p.name} className={`aspect-[4/5] w-full object-cover transition-opacity duration-500 ease-out ${variant === "home" && secondaryImage ? "group-hover:opacity-0 group-focus-within:opacity-0" : ""}`}/>
       {variant === "home" && secondaryImage && <img src={secondaryImage} alt={`Illustrative on-model styling for ${p.name}`} className="absolute inset-0 aspect-[4/5] h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100"/>}
-      {variant === "detail" && <span className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-[#F7F3EE]/90 py-3 text-center text-sm transition-transform duration-500 group-hover:translate-y-0 md:block">View piece</span>}
+      {variant === "detail" && <span className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-[#F8F1E6]/95 py-3 text-center text-sm transition-transform duration-500 group-hover:translate-y-0 md:block">View piece</span>}
     </Link>
-    {variant === "home" && <button onClick={() => { onAdd(); setAdded(true); window.setTimeout(() => setAdded(false), 2400); }} aria-label={`Add ${p.name} to bag`} className={`product-home-add absolute bottom-3 left-3 border px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8976A] ${added ? "border-[#4A4D32] bg-[#4A4D32] text-[#F7F3EE]" : "border-[#F7F3EE] bg-[#F7F3EE] text-[#2E2622]"}`} data-testid={`button-add-${p.id}`}>{added ? "Added" : "Add to bag"}</button>}
+    {variant === "home" && <button onClick={() => { onAdd(); setAdded(true); window.setTimeout(() => setAdded(false), 2400); }} aria-label={`Add ${p.name} to bag`} className={`product-home-add absolute bottom-3 left-3 border px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#66364D] ${added ? "border-[#66364D] bg-[#66364D] text-[#F8F1E6]" : "border-[#F8F1E6] bg-[#F8F1E6] text-[#3D2C29]"}`} data-testid={`button-add-${p.id}`}>{added ? "Added" : "Add to bag"}</button>}
     </div>
     <div className={`flex flex-1 flex-col ${variant === "home" ? "pt-3" : "pt-4"}`}>
-      <div className="flex items-start justify-between gap-3"><h3 className="text-base font-medium leading-tight md:text-lg"><Link href={`/products/${p.id}`} className="hover:text-[#6B6E4A]">{p.name}</Link></h3><span className="whitespace-nowrap text-sm" data-testid={`text-price-${p.id}`}>{price}</span></div>
+      <div className="flex items-start justify-between gap-3"><h3 className="text-base font-medium leading-tight md:text-lg"><Link href={`/products/${p.id}`} className="hover:text-[#66364D]">{p.name}</Link></h3><span className="whitespace-nowrap text-sm" data-testid={`text-price-${p.id}`}>{price}</span></div>
       {variant !== "home" && <>
-      <button onClick={() => setNoteExpanded((open) => !open)} aria-expanded={noteExpanded} aria-controls={noteId} className="mt-2 w-fit text-left text-sm text-[#6B6E4A] underline underline-offset-4" aria-label={`${noteExpanded ? "Hide" : "Read"} Lora's note about ${p.name}`} data-testid={`button-lora-note-${p.id}`}>Lora’s note</button>
-      <p id={noteId} className={`lora-note mt-2 text-sm leading-relaxed text-[#2E2622]/70 ${noteExpanded ? "opacity-100 translate-y-0" : ""}`} aria-label={`Lora's note: ${p.note}`}>{p.note}</p>
+      <button onClick={() => setNoteExpanded((open) => !open)} aria-expanded={noteExpanded} aria-controls={noteId} className="mt-2 w-fit text-left text-sm text-[#66364D] underline underline-offset-4" aria-label={`${noteExpanded ? "Hide" : "Read"} Lora's note about ${p.name}`} data-testid={`button-lora-note-${p.id}`}>Lora’s note</button>
+      <p id={noteId} className={`lora-note mt-2 text-sm leading-relaxed text-[#3D2C29] ${noteExpanded ? "opacity-100 translate-y-0" : ""}`} aria-label={`Lora's note: ${p.note}`}>{p.note}</p>
       <div className="mt-3"><SpecList p={p} compact/></div>
-      <button onClick={() => { onAdd(); setAdded(true); window.setTimeout(() => setAdded(false), 2400); }} aria-label={`Add ${p.name} to bag`} className={`mt-5 w-full rounded-[4px] border px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8976A] ${added ? "border-[#4A4D32] bg-[#4A4D32] text-[#F7F3EE]" : "border-[#2E2622]/25 hover:border-[#4A4D32] hover:bg-[#E6E4D6]"}`} data-testid={`button-add-${p.id}`}>{added ? "Added" : "Add to bag"}</button>
-      <p role="status" aria-live="polite" className={`mt-2 min-h-5 text-xs text-[#4A4D32] ${added ? "opacity-100" : "opacity-0"}`}>{added ? "Good choice. I wear this one too." : ""}</p>
+      <button onClick={() => { onAdd(); setAdded(true); window.setTimeout(() => setAdded(false), 2400); }} aria-label={`Add ${p.name} to bag`} className={`mt-5 w-full rounded-[4px] border px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#66364D] ${added ? "border-[#66364D] bg-[#66364D] text-[#F8F1E6]" : "border-[#3D2C29]/35 hover:border-[#66364D] hover:bg-[#F8F1E6]"}`} data-testid={`button-add-${p.id}`}>{added ? "Added" : "Add to bag"}</button>
+      <p role="status" aria-live="polite" className={`mt-2 min-h-5 text-xs text-[#66364D] ${added ? "opacity-100" : "opacity-0"}`}>{added ? "Good choice. I wear this one too." : ""}</p>
       </>}
     </div>
   </article>;
