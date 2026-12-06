@@ -33,9 +33,10 @@ export function SiteFooter() {
   <footer className="border-t border-[#2E2622]/10 bg-[#E6E4D6]/50">
     <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
       <div><Link href="/" className="inline-flex"><BrandLogo footer /></Link><p className="mt-3 max-w-xs text-sm text-[#2E2622]/65">Little pieces, everyday you. For Malaysia and Singapore.</p><p className="mt-3 max-w-xs text-xs leading-relaxed text-[#2E2622]/55">Sample policies: free MY shipping over RM150, ships to Singapore, 7-day exchange. Not confirmed.</p></div>
-      <div><p className="mb-4 font-semibold">Find your piece</p><div className="flex flex-col gap-3 text-sm"><Link href="/#picks">Lora’s picks</Link><Link href="/#today">Where are you going?</Link><Link href="/#gift-helper">Gift finder</Link><Link href="/#story">Our story</Link></div></div>
+      <div><p className="mb-4 font-semibold">Find your piece</p><div className="flex flex-col gap-3 text-sm"><Link href="/shop">Shop all pieces</Link><Link href="/#picks">Lora’s picks</Link><Link href="/gift-guide">Gift guide</Link><Link href="/#story">Our story</Link></div></div>
       <div><p className="mb-4 font-semibold">A hand, if you need one</p><div className="flex flex-col items-start gap-3 text-sm">
-        <button onClick={() => setPreview("shipping")}>Shipping &amp; returns</button><button onClick={() => setPreview("care")}>Care guide</button><button onClick={() => setPreview("contact")}>Contact</button><button onClick={() => setPreview("whatsapp")} className="inline-flex items-center gap-2"><SiWhatsapp className="text-[#6B6E4A]"/> WhatsApp · pending</button>
+         <button onClick={() => setPreview("shipping")}>Shipping &amp; returns</button><button onClick={() => setPreview("care")}>Care guide</button><button onClick={() => setPreview("contact")}>Contact</button>
+        <button onClick={() => setPreview("whatsapp")} className="inline-flex items-center gap-2"><SiWhatsapp className="text-[#6B6E4A]"/> WhatsApp · pending</button>
         <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2"><Instagram size={14}/> Instagram</a>
       </div></div>
       <div><p className="mb-4 font-semibold">Payments planned</p><PaymentMarks/><p className="mt-3 text-xs text-[#2E2622]/60">Payment options shown as a preview. Checkout isn’t live.</p></div>

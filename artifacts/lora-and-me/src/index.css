@@ -399,6 +399,10 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
 @keyframes marquee { to { transform:translateX(-50%); } }
 .lora-note { opacity:0; transform:translateY(5px); transition:opacity .25s ease, transform .25s ease; }
 .product-card:hover .lora-note,.product-card:focus-within .lora-note { opacity:1; transform:translateY(0); }
+@media (hover: hover) and (min-width: 768px) {
+  .product-home-add { opacity:0; }
+  .product-card:hover .product-home-add,.product-card:focus-within .product-home-add { opacity:1; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
