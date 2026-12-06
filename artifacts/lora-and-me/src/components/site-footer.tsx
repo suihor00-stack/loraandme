@@ -15,7 +15,7 @@ function PaymentMarks() {
     <span aria-label="FPX" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2 text-sm font-black"><span><span className="text-[#1B3A6B]">FP</span><span className="text-[#E0A31B]">X</span></span></span>
     <span role="img" aria-label="Touch 'n Go eWallet" className="inline-flex h-8 min-w-[54px] items-center justify-center gap-1 rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2"><span className="grid h-4 w-4 place-items-center rounded-full bg-[#005ABB] text-[6px] font-bold text-white">TnG</span><span className="text-[9px] font-semibold text-[#005ABB]">eWallet</span></span>
     <span aria-label="GrabPay" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2 text-xs font-bold text-[#00A957]">GrabPay</span>
-    <span aria-label="PayNow" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2 text-xs font-extrabold"><span><span className="text-[#7B1E7A]">Pay</span>Now</span></span>
+    <span aria-label="PayNow" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2 text-xs font-extrabold"><span className="whitespace-nowrap text-[#3D2C29]"><span className="text-[#7B1E7A]">Pay</span>Now</span></span>
   </div>;
 }
 

@@ -593,14 +593,48 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
   color: #582D40;
 }
 .home-burgundy-colorway .home-hotspot-dot {
-  border-color: rgba(88, 45, 64, .75);
-  background-color: #582D40;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid #582D40;
+  background-color: #F8F1E6;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.home-burgundy-colorway .home-hotspot-marker {
+  width: 26px;
+  height: 26px;
 }
 .home-burgundy-colorway .home-hotspot-number {
-  color: #F7EBC0;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #582D40;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: none;
+  pointer-events: none;
 }
 .home-burgundy-colorway .home-hotspot.is-highlighted .home-hotspot-dot {
-  box-shadow: 0 0 0 5px rgba(247, 235, 192, .58), 0 1px 8px rgba(34, 32, 22, .25);
+  background-color: #F7EBC0;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px rgba(247, 235, 192, .25), 0 1px 8px rgba(34, 32, 22, .25);
+}
+.home-burgundy-colorway .home-hotspot[aria-pressed="true"] .home-hotspot-dot {
+  background-color: #582D40;
+}
+.home-burgundy-colorway .home-hotspot[aria-pressed="true"] .home-hotspot-number {
+  color: #F7EBC0;
+}
+.home-burgundy-colorway .home-hotspot:focus-visible {
+  outline-color: #582D40;
+}
+.home-burgundy-colorway [data-testid="link-open-drawer"] {
+  background-color: #F7EBC0;
+  border-color: #F7EBC0;
+  color: #582D40;
+}
+.home-burgundy-colorway [data-testid="link-open-drawer"]:hover {
+  background-color: #F8F1E6;
+  border-color: #F8F1E6;
 }
 .home-burgundy-colorway .home-chat {
   background-color: #582D40;
@@ -629,8 +663,9 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
   color: #3D2C29;
 }
 .home-burgundy-colorway .home-chat-window {
-  border-color: rgba(248, 241, 230, .42);
+  border: none;
 }
+.home-chat-status-empty { display: none; }
 .home-burgundy-colorway .home-chat-product {
   border-color: rgba(88, 45, 64, .14);
   background-color: #F8F1E6;

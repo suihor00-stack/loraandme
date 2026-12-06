@@ -64,7 +64,6 @@ export default function Home() {
             <p className="label text-[#6B6E4A]">A few things I reach for</p>
             <h2 className="mt-3 max-w-[12ch] text-4xl leading-[.97] tracking-[-.045em] md:text-6xl">Inside my <em className="serif-accent">drawer.</em></h2>
           </div>
-          <p className="hidden max-w-[210px] pb-1 text-sm leading-relaxed text-[#2E2622]/60 sm:block">The pieces I keep close, and the ones I’d lend you.</p>
         </div>
         <DrawerEdit imageSrc={image("drawer.jpg")} price={price} add={bag.add}/>
 
@@ -83,6 +82,12 @@ export default function Home() {
       </section>
 
       <GoingOutChat/>
+
+      <section id="campaign" className="home-campaign relative isolate flex h-[65svh] items-end overflow-hidden px-5 py-12 text-[#F8F1E6] md:h-[65vh] md:px-[8vw] md:py-16" aria-label="Everyday jewellery" data-testid="section-campaign">
+        <img src={image("v2-hero.jpg")} alt="A fine gold pendant worn with an open ivory shirt in natural light" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_45%] md:object-[center_42%]"/>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(61,44,41,.66),transparent_65%)]"/>
+        <h2 className="max-w-[20ch] text-4xl leading-tight tracking-[-.035em] md:text-6xl">Put it on in the morning. Forget it's there.</h2>
+      </section>
 
       <section id="story" className="home-closing home-scroll-reveal scroll-mt-16 relative overflow-hidden px-5 py-16 md:px-[10vw] md:py-28" data-testid="section-closing">
         <div className="grid gap-9 md:grid-cols-[1.15fr_.85fr] md:items-end md:gap-16">

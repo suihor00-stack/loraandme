@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import { motion, useReducedMotion } from "framer-motion";
 import { products, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
 
@@ -24,6 +25,25 @@ export function GoingOutChat() {
   const [typing, setTyping] = useState(false);
   const timer = useRef<number | null>(null);
   const requestId = useRef(0);
+  const reducedMotion = useReducedMotion();
+  const conversation = useRef<HTMLDivElement>(null);
+  const [panelHeight, setPanelHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const content = conversation.current;
+    if (!content) return;
+    const measure = () => {
+      const panel = content.parentElement;
+      if (!panel) return;
+      const style = window.getComputedStyle(panel);
+      setPanelHeight(content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+    window.addEventListener("resize", measure);
+    measure();
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
+  }, []);
 
   useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current); }, []);
   const choose = (plan: Plan) => {
@@ -46,8 +66,8 @@ export function GoingOutChat() {
         <h2 className="max-w-[11ch] text-4xl leading-[.96] tracking-[-.04em] md:text-6xl">Where are you going <em>today?</em></h2>
         <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#F7F3EE]/65">I’ll tell you what I’d reach for.</p>
       </div>
-      <div className="home-chat-window min-w-0 border border-[#F7F3EE]/15 p-4 sm:p-7 md:p-8" aria-label="Chat with Lora">
-        <div className="flex flex-col items-start gap-4">
+      <motion.div initial={false} animate={{ height: panelHeight ?? "auto" }} transition={{ duration: reducedMotion ? 0 : .35, ease: "easeInOut" }} className="home-chat-window min-w-0 self-start overflow-hidden p-4 sm:p-7 md:p-8" aria-label="Chat with Lora" data-state={choice ? "expanded" : "compact"}>
+        <div ref={conversation} className="flex flex-col items-start gap-4">
           <div className="flex max-w-[92%] items-start gap-3 sm:max-w-[80%]">
             <img src={`${import.meta.env.BASE_URL}images/lora-portrait-sample.jpg`} alt="Illustrative portrait sample" className="mt-1 h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[#F8F1E6]/60" data-testid="img-chat-lora-avatar"/>
             <p className="home-chat-bubble max-w-full bg-[#F8F1E6] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px]" data-testid="text-chat-lora-opening">hey, where are you going today?</p>
@@ -57,7 +77,7 @@ export function GoingOutChat() {
             <Link href="/gift-guide" className="home-chat-choice inline-flex min-h-12 items-center rounded-full border border-[#F8F1E6] bg-[#F8F1E6] px-5 text-[17px] text-[#2E2622] transition-colors hover:bg-[#E6E4D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8F1E6]" data-testid="link-chat-gift">Gift</Link>
           </div>
           {choice && <p className={`home-chat-user-bubble ml-auto max-w-[85%] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px] ${choice === "Date" ? "bg-[#D9B1B3]" : "bg-[#70451F] text-[#F8F1E6]"}`} data-testid="text-chat-user-choice">{choice}</p>}
-          <div className="min-h-8 w-full" aria-live="polite" aria-atomic="true" data-testid="status-chat-reply">
+          <div className={`w-full ${choice ? "min-h-8" : "home-chat-status-empty"}`} aria-live="polite" aria-atomic="true" data-testid="status-chat-reply">
             {typing && <div className="flex items-start gap-3">
               <img src={`${import.meta.env.BASE_URL}images/lora-portrait-sample.jpg`} alt="" className="mt-1 h-9 w-9 shrink-0 rounded-full object-cover"/>
               <div role="status" className="home-chat-bubble flex min-h-12 w-fit items-center gap-1.5 bg-[#F8F1E6] px-5 py-3 text-[#2E2622]" aria-label="Lora is typing">
@@ -79,7 +99,7 @@ export function GoingOutChat() {
             </div>}
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   </section>;
 }

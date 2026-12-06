@@ -43,7 +43,7 @@ export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: 
     return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); };
   }, []);
 
-  return <div ref={root} className="home-drawer-image relative mx-auto grid w-full max-w-[1320px] gap-7 px-0 md:ml-[7vw] md:mr-0 md:w-[86vw] md:grid-cols-[minmax(0,1fr)_minmax(230px,310px)] md:items-center md:gap-9" data-testid="drawer-interactive">
+  return <div ref={root} className="home-drawer-image relative mx-auto grid w-full max-w-[1320px] gap-7 px-0 md:ml-[7vw] md:mr-0 md:w-[86vw] md:grid-cols-[minmax(0,1fr)_minmax(230px,310px)] md:items-start md:gap-9" data-testid="drawer-interactive">
     <div className="home-drawer-photo relative min-w-0">
     <figure className="relative m-0 aspect-square w-full overflow-hidden bg-[#E6E4D6]">
       <img src={imageSrc} alt="An open wooden jewellery drawer with chains, hoops, pearls and rings; sample image pending Lora's own photo" className="absolute inset-0 h-full w-full object-cover" data-testid="img-jewellery-drawer"/>
@@ -55,6 +55,7 @@ export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: 
           type="button"
           aria-label={`Explore ${product.name}, item ${String(index + 1).padStart(2, "0")}`}
           aria-expanded={active === spot.id}
+          aria-pressed={active === spot.id}
           aria-controls="drawer-product-detail"
           onClick={() => openProduct(spot.id)}
           onMouseEnter={() => setHighlighted(spot.id)}
@@ -75,6 +76,7 @@ export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: 
     }}/>}
     </div>
     <aside className="home-drawer-list px-5 md:px-0" aria-label="Pieces in Lora's drawer">
+      <p className="mb-3 text-sm leading-relaxed text-[#3D2C29]">The pieces I keep close, and the ones I’d lend you.</p>
       <p className="text-sm leading-relaxed text-[#2E2622]/60">Choose a piece here, or find its number in the photo.</p>
       <ol className="mt-4 divide-y divide-[#4A4D32]/15">
         {orderedProducts.map((product, index) => <li key={product.id}>
