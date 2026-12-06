@@ -24,6 +24,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [query, setQuery] = useState("");
   const [faq, setFaq] = useState(false);
   const isHomeOverlay = overlay && location === "/";
+  const burgundyColourway = isHomeOverlay && new URLSearchParams(window.location.search).get("palette") !== "original";
   const [heroVisible, setHeroVisible] = useState(isHomeOverlay);
   useEffect(() => {
     if (!isHomeOverlay) {
@@ -41,9 +42,9 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   }, [isHomeOverlay, location]);
   const compactHomeHeader = isHomeOverlay && !heroVisible;
   return <>
-    <header className={isHomeOverlay ? `site-header-home fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${compactHomeHeader ? "border-[#2E2622]/10 bg-[#F8F1E6]/95 text-[#2E2622] shadow-[0_4px_20px_rgba(46,38,34,.05)] backdrop-blur" : "border-[#F7F3EE]/15 bg-gradient-to-b from-[#202319]/35 to-transparent text-[#F7F3EE]"}` : overlay ? "absolute inset-x-0 top-0 z-40 border-b border-[#F7F3EE]/15 bg-gradient-to-b from-[#202319]/35 to-transparent text-[#F7F3EE]" : "sticky top-0 z-40 border-b border-[#2E2622]/10 bg-[#F7F3EE]/95 backdrop-blur"}>
+    <header data-compact={compactHomeHeader} className={isHomeOverlay ? `site-header-home fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${compactHomeHeader ? "border-[#2E2622]/10 bg-[#F8F1E6]/95 text-[#2E2622] shadow-[0_4px_20px_rgba(46,38,34,.05)] backdrop-blur" : "border-[#F7F3EE]/15 bg-gradient-to-b from-[#202319]/35 to-transparent text-[#F7F3EE]"}` : overlay ? "absolute inset-x-0 top-0 z-40 border-b border-[#F7F3EE]/15 bg-gradient-to-b from-[#202319]/35 to-transparent text-[#F7F3EE]" : "sticky top-0 z-40 border-b border-[#2E2622]/10 bg-[#F7F3EE]/95 backdrop-blur"}>
       <div className={`mx-auto flex max-w-7xl items-center justify-between gap-1 px-2 sm:px-5 md:px-10 ${isHomeOverlay ? "min-h-12 md:min-h-[62.4px]" : "min-h-[76px] md:min-h-[96px]"}`}>
-        <Link href="/" aria-label="Lora & Me home" aria-hidden={isHomeOverlay && heroVisible ? true : undefined} tabIndex={isHomeOverlay && heroVisible ? -1 : undefined} className={`inline-flex shrink-0 transition-opacity duration-200 ${isHomeOverlay && heroVisible ? "pointer-events-none invisible opacity-0" : "visible opacity-100"}`}><BrandLogo inverse={overlay && !compactHomeHeader} /></Link>
+         <Link href="/" aria-label="Lora & Me home" aria-hidden={isHomeOverlay && heroVisible && !burgundyColourway ? true : undefined} tabIndex={isHomeOverlay && heroVisible && !burgundyColourway ? -1 : undefined} className={`inline-flex shrink-0 transition-opacity duration-200 ${isHomeOverlay && heroVisible && !burgundyColourway ? "pointer-events-none invisible opacity-0" : "visible opacity-100"}`}><BrandLogo inverse={overlay && !compactHomeHeader} colourway={burgundyColourway} /></Link>
         <nav className="hidden items-center gap-7 text-sm font-medium lg:flex">
           <div className="group relative py-5">
             <Link href="/shop" className="inline-flex items-center gap-1 hover:text-[#6B6E4A]">Shop</Link>

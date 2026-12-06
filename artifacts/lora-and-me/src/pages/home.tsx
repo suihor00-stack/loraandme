@@ -17,21 +17,31 @@ export default function Home() {
   const bag = useBag();
   const [email, setEmail] = useState("");
   const [newsletterPreview, setNewsletterPreview] = useState(false);
+  const originalColourway = new URLSearchParams(window.location.search).get("palette") === "original";
+  const burgundyColourway = !originalColourway;
 
   useEffect(() => {
+    const previousColourway = document.documentElement.getAttribute("data-colourway");
+    if (burgundyColourway) document.documentElement.setAttribute("data-colourway", "burgundy");
+    else document.documentElement.removeAttribute("data-colourway");
     document.title = "Lora & Me — Jewellery for being you";
     const meta = document.querySelector('meta[name="description"]') || document.head.appendChild(Object.assign(document.createElement("meta"), { name: "description" }));
     meta.setAttribute("content", "A personal edit of everyday jewellery, chosen with care for Malaysia and Singapore.");
     const scrollToHash = () => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
     const frame = requestAnimationFrame(scrollToHash);
     window.addEventListener("hashchange", scrollToHash);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", scrollToHash); };
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", scrollToHash);
+      if (previousColourway === null) document.documentElement.removeAttribute("data-colourway");
+      else document.documentElement.setAttribute("data-colourway", previousColourway);
+    };
   }, []);
 
   const featured = featuredIds.map((id) => products.find((product) => product.id === id)).filter((product): product is Product => !!product);
   const price = (product: Product) => bag.fmt(bag.priceOf(product));
 
-  return <div className="min-h-[100dvh] overflow-x-clip bg-[#F7F3EE] text-[#2E2622]">
+  return <div className={`min-h-[100dvh] overflow-x-clip bg-[#F7F3EE] text-[#2E2622] ${burgundyColourway ? "home-burgundy-colorway" : "home-original-colorway"}`} data-colourway={burgundyColourway ? "burgundy" : "original"}>
     <SiteHeader overlay/>
     <main id="top">
       <section className="home-hero relative isolate flex min-h-[100svh] items-end overflow-hidden text-[#F7F3EE]" aria-label="Lora & Me">
@@ -58,7 +68,7 @@ export default function Home() {
         </div>
         <DrawerEdit imageSrc={image("drawer.jpg")} price={price} add={bag.add}/>
 
-        <div className="mt-12 pl-5 md:mt-16 md:pl-[10vw]">
+          <div className="home-picks mt-12 pl-5 md:mt-16 md:pl-[10vw]">
           <div className="mb-5 flex items-end justify-between gap-4 pr-5 md:pr-[8vw]">
             <h3 className="text-xl tracking-[-.025em] md:text-2xl">Lora's picks</h3>
             <Link href="/shop" className="inline-flex shrink-0 items-center gap-2 border-b border-[#4A4D32]/45 pb-1 text-sm hover:border-[#4A4D32]" data-testid="link-shop-all">Shop all <ArrowRight size={14}/></Link>
@@ -95,6 +105,6 @@ export default function Home() {
         </div>
       </section>
     </main>
-    <SiteFooter/><BagPanel/>
+    <SiteFooter colourway={burgundyColourway}/><BagPanel/>
   </div>;
 }
