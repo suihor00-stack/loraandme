@@ -16,7 +16,7 @@ function CurrencyChoices({ className = "" }: { className?: string }) {
   </div>;
 }
 
-export function SiteHeader() {
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const bag = useBag();
   const [, setLocation] = useLocation();
   const [menu, setMenu] = useState(false);
@@ -24,13 +24,13 @@ export function SiteHeader() {
   const [query, setQuery] = useState("");
   const [faq, setFaq] = useState(false);
   return <>
-    <header className="sticky top-0 z-40 border-b border-[#2E2622]/10 bg-[#F7F3EE]/95 backdrop-blur">
+    <header className={overlay ? "absolute inset-x-0 top-0 z-40 border-b border-[#F7F3EE]/15 bg-gradient-to-b from-[#202319]/35 to-transparent text-[#F7F3EE]" : "sticky top-0 z-40 border-b border-[#2E2622]/10 bg-[#F7F3EE]/95 backdrop-blur"}>
       <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-1 px-2 sm:px-5 md:min-h-[96px] md:px-10">
-        <Link href="/" aria-label="Lora & Me home" className="inline-flex shrink-0"><BrandLogo /></Link>
+        <Link href="/" aria-label="Lora & Me home" className="inline-flex shrink-0"><BrandLogo inverse={overlay} /></Link>
         <nav className="hidden items-center gap-7 text-sm font-medium lg:flex">
           <div className="group relative py-5">
             <Link href="/shop" className="inline-flex items-center gap-1 hover:text-[#6B6E4A]">Shop</Link>
-            <div className="invisible absolute left-0 top-full z-50 min-w-48 border border-[#2E2622]/10 bg-[#F7F3EE] p-2 opacity-0 shadow-md transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <div className="invisible absolute left-0 top-full z-50 min-w-48 border border-[#2E2622]/10 bg-[#F7F3EE] p-2 text-[#2E2622] opacity-0 shadow-md transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               {categories.map(([label, category]) => <Link key={label} href={category ? `/shop?category=${category}` : "/shop"} className="block px-3 py-2.5 text-sm hover:bg-[#E6E4D6]">{label}</Link>)}
             </div>
           </div>

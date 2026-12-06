@@ -30,24 +30,24 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-The current scope includes the shortened homepage, occasion quiz, separate Gift guide, searchable category shop, and product details with pairings. Checkout remains a disconnected preview until the user confirms the real ordering setup.
+The current scope includes an immersive four-section homepage, separate Gift guide, searchable category shop, and product details with pairings. Checkout remains a disconnected preview until the user confirms the real ordering setup.
 
-Homepage order is hero, slim trust bar, Lora's Picks (six maximum and Shop all), deep-olive occasion quiz, full-width daily-wear image, short Lora note (three sentences maximum, ending "Every piece arrives boxed and ready to give."), one-line newsletter and footer. Do not restore the separate mood, marquee, gift finder or packaging sections on the homepage. Moments and Reviews are retained but hidden until real photos/reviews are available.
+Homepage has only four sections: (1) full-screen worn-jewelry hero with the large uploaded ivory logo, "Jewellery for being you." and "Open my drawer"; (2) "Inside my drawer" with a placeholder drawer photo, 5–6 shoppable hotspots and a horizontal product row/Shop all; (3) deep-olive chat-style "Where are you going today?" quiz; (4) a large short handwritten-feel Lora quote and one-line email signup, then the footer. Vary widths and use asymmetry rather than repeated centered grids. Moments and Reviews stay retained but hidden.
 
-Keep homepage photos unique, including hover images, and never repeat a product across homepage sections. Quiz products must exclude Lora's Picks; Gift routes to Gift guide. Keep at most two eyebrow labels above homepage headings.
+Never reuse the same photo twice on the homepage. The drawer image is a clearly identified placeholder until the user's own photo is supplied. Hotspots must work by hover/focus on desktop and tap on mobile, showing name, current-currency price and Add to bag. The chat offers Work / Date / Coffee with friends / Gift; non-gift choices show typing dots for about one second followed by a short reply and three product cards. Gift routes to Gift guide. Use subtle fade/slide scroll animations, not bouncing, and test hotspots/chat on a phone viewport.
 
 ## User preferences
 
-- Use the supplied logo files as-is, never recreating them with fonts or CSS or changing their colors, shape, or proportions. Keep fixed-height, auto-width sizing and clear space of at least half the logo height.
+- Use the supplied logo files as-is, never recreating them with fonts or CSS or changing their colors, shape, or proportions. Keep fixed-height, auto-width sizing and clear space of at least half the logo height for header/footer logos. The full-screen hero uses the ivory logo at about 60% of screen width with its original aspect ratio; animate a smooth left-to-right reveal rather than tracing or editing its filled paths.
 - Preserve the immersive, personal-space feeling. The brand rule is “look like a boutique, talk like a best friend.” Warmth must come from content and interaction, not decoration. It is not a sweet little-sister brand.
 - The style must feel refined, established and trustworthy for customers in Malaysia and Singapore. Use ivory (#F7F3EE) for about 70% of the page, espresso (#2E2622) for text, deep olive (#4A4D32) as the only dark background color and for the quiz/primary buttons, olive (#6B6E4A) for hover/details, and olive mist (#E6E4D6) for light sections. Champagne (#B8976A) is only for thin lines and small icons.
 - Use Satoshi medium/bold for headings and navigation, Satoshi regular for body, and Instrument Serif italic for only 1–2 key words per heading. Remove most small uppercase tracked labels. Use generous whitespace, clean grids and neutral natural-light close-ups on different skin tones. No hearts, emoji, doodles, tilted photos, polaroids, bouncing, or automatic pop-ups.
 - Make the experience conversational with an occasion quiz, revealable Lora notes, product pairings, honest fit information, a recipient/budget/occasion gift helper with optional handwritten card, inline add-to-bag feedback, “Ask me anything” contact, and “Letters from Lora.”
-- Write confident, minimal first-person copy from Lora, not cute or sisterly. Hero: “Little pieces, everyday you.” Supporting line: “Pieces I wear, chosen for women who know what they like.”
+- Write confident, minimal first-person copy from Lora, not cute or sisterly. Hero line: “Jewellery for being you.” Hero button: “Open my drawer”.
 - Most customers will visit from Instagram or TikTok on their phones. Support RM / SGD display with editable sample products around RM 19–89.
-- Homepage cards show only photo, name and price; hover/focus swaps to a unique on-model image and exposes a small Add to bag button, also accessible on touch. Materials, hypoallergenic, water/tarnish resistance, size/length and Lora's note remain on product pages. Until real catalog data is supplied these are sample specs, not verified product claims.
+- The horizontal homepage product row shows only photo, name and price; shopping actions are available through drawer hotspots, chat recommendations and product pages. Materials, hypoallergenic, water/tarnish resistance, size/length and Lora's note remain on product pages. Until real catalog data is supplied these are sample specs, not verified product claims.
 - Keep Shop navigation with All, Necklaces, Earrings, Rings and Bracelets; Gift guide; Our story; FAQ; and search next to the bag. Header logos are 20% larger than the original 40px mobile/52px desktop sizing, preserving proportions and clear space.
-- Include the requested MY/SG trust bar, planned payment methods, and an SSM registration placeholder. Keep sample reviews hidden; do not present them as real or planned payments as integrated.
+- Preserve the footer's MY/SG policy context, planned payment methods and SSM registration placeholder without adding a fifth homepage section. Keep sample reviews hidden; do not present them as real or planned payments as integrated.
 - The supplied brief leaves WhatsApp number, checkout provider, and multilingual support undecided. Do not invent these details or present preview forms as live services.
 
 ## Gotchas
