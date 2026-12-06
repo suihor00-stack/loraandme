@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/product-card";
 import { GiftCardEditor } from "@/components/gift-card-editor";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { SiteFooter } from "@/components/site-footer";
+import { BrandLogo } from "@/components/brand-logo";
 
 const base = import.meta.env.BASE_URL;
 const asset = (name: string) => `${base}images/${name}`;
@@ -17,8 +18,8 @@ function MiniHeader() {
   const bag = useBag();
   const [menuOpen, setMenuOpen] = useState(false);
   return <header className="sticky top-0 z-40 border-b border-[#2E2622]/10 bg-[#F7F3EE]/95 backdrop-blur">
-    <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-5 md:px-10">
-      <Link href="/" className="text-xl font-bold tracking-tight" data-testid="link-logo-product">Lora <span className="text-[#B8976A]">&amp;</span> Me</Link>
+    <div className="mx-auto flex min-h-20 md:min-h-[104px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-5 md:px-10">
+      <Link href="/" className="inline-flex shrink-0" data-testid="link-logo-product"><BrandLogo /></Link>
       <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
         <Link href="/#picks" className="hover:text-[#6B6E4A]">Lora’s picks</Link>
         <Link href="/#moods" className="hover:text-[#6B6E4A]">Find your piece</Link>

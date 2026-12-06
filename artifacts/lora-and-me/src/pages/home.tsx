@@ -8,6 +8,7 @@ import { Link } from "wouter";
 import { ProductCard } from "@/components/product-card";
 import { GiftCardEditor } from "@/components/gift-card-editor";
 import { SiteFooter } from "@/components/site-footer";
+import { BrandLogo } from "@/components/brand-logo";
 import { SiWhatsapp } from "react-icons/si";
 
 const base = import.meta.env.BASE_URL;
@@ -184,9 +185,9 @@ export default function Home() {
 
       {/* header */}
       <header className="sticky top-0 z-40 bg-[#F7F3EE]/90 backdrop-blur-md border-b border-[#2E2622]/10">
-        <div className="mx-auto max-w-7xl px-5 md:px-10 h-[72px] flex items-center justify-between gap-3">
-          <a href="#top" className="font-serif text-[1.6rem] tracking-[.04em] font-light whitespace-nowrap" data-testid="link-logo">
-            Lora <span className="italic text-[#B8976A]">&amp;</span> Me
+        <div className="mx-auto max-w-7xl px-3 sm:px-5 md:px-10 min-h-20 md:min-h-[104px] flex items-center justify-between gap-2">
+          <a href={base} className="inline-flex shrink-0" data-testid="link-logo">
+            <BrandLogo />
           </a>
           <nav className="hidden xl:flex items-center gap-6 text-sm font-medium">
             {nav.map((n) => <NavItem key={n.label} n={n} />)}

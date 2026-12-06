@@ -1,0 +1,11 @@
+export function BrandLogo({ footer = false }: { footer?: boolean }) {
+  return (
+    <span className={footer ? "inline-flex shrink-0 bg-[#4A4D32] p-10" : "inline-flex shrink-0 p-5 md:p-[26px]"}>
+      <img
+        src={`${import.meta.env.BASE_URL}brand/logo-stacked-${footer ? "ivory" : "olive"}.svg`}
+        alt="Lora & Me"
+        className={footer ? "block h-20 w-auto max-w-none" : "block h-10 w-auto max-w-none md:h-[52px]"}
+      />
+    </span>
+  );
+}

@@ -34,6 +34,7 @@ The current scope includes the homepage, occasion quiz, gift helper, and product
 
 ## User preferences
 
+- Use the supplied logo files as-is, never recreating them with fonts or CSS or changing their colors, shape, or proportions. Keep fixed-height, auto-width sizing and clear space of at least half the logo height.
 - Preserve the immersive, personal-space feeling. The brand rule is “look like a boutique, talk like a best friend.” Warmth must come from content and interaction, not decoration. It is not a sweet little-sister brand.
 - The style must feel refined, established and trustworthy for customers in Malaysia and Singapore. Use ivory (#F7F3EE) for about 70% of the page, espresso (#2E2622) for text, deep olive (#4A4D32) for primary buttons, marquee and one full-width quiz highlight, olive (#6B6E4A) for hover/details, and olive mist (#E6E4D6) for the gift helper/light sections. Champagne (#B8976A) is only for thin lines and small icons.
 - Use Satoshi medium/bold for headings and navigation, Satoshi regular for body, and Instrument Serif italic for only 1–2 key words per heading. Remove most small uppercase tracked labels. Use generous whitespace, clean grids and neutral natural-light close-ups on different skin tones. No hearts, emoji, doodles, tilted photos, polaroids, bouncing, or automatic pop-ups.
