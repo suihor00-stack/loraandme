@@ -1,43 +1,131 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Instagram, Menu, MessageCircle, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, Instagram, Menu, MessageCircle, Minus, Plus, ShoppingBag, Star, Trash2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import { Doodle, Hand, Heart, Scribble, Sparkle } from "@/components/doodles";
-import { INSTAGRAM_URL, moods, products, rm, type Mood, type Product } from "@/data/products";
+import { INSTAGRAM_URL, moods, products, type Mood, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
 
 const base = import.meta.env.BASE_URL;
+const im = (f: string) => `${base}images/${f}`;
 
-/* ---------- small helpers ---------- */
+/* ---------- motion helpers ---------- */
+function useReducedMotion() {
+  const [r, setR] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setR(m.matches);
+    const on = () => setR(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return r;
+}
+
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setShown(true), io.disconnect()), { threshold: 0.15 });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setShown(true), io.disconnect()), { threshold: 0.12 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`${className} transition-all duration-1000 ease-out motion-reduce:transition-none ${shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 motion-reduce:opacity-100 motion-reduce:translate-y-0"}`} style={{ transitionDelay: `${delay}ms` }}>
+    <div ref={ref} className={`${className} transition-all duration-[1400ms] ease-out motion-reduce:transition-none ${shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5 motion-reduce:opacity-100 motion-reduce:translate-y-0"}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
   );
 }
 
-const btn = "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6F1]";
-const btnCocoa = `${btn} bg-[#4A3B34] text-[#FAF6F1] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgba(74,59,52,.6)]`;
-const btnSoft = `${btn} border border-[#4A3B34]/20 text-[#4A3B34] hover:bg-[#F2D7D0]/60`;
+/** Image that drifts slower than the page. Disabled with reduced motion. */
+function Parallax({ src, alt, className = "", strength = 0.12 }: { src: string; alt: string; className?: string; strength?: number }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const img = useRef<HTMLImageElement>(null);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    if (reduced) { if (img.current) img.current.style.transform = "scale(1.12)"; return; }
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const w = wrap.current, i = img.current;
+      if (!w || !i) return;
+      const r = w.getBoundingClientRect();
+      const off = (r.top + r.height / 2 - window.innerHeight / 2) * -strength;
+      i.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0) scale(1.12)`;
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    tick();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, [reduced, strength]);
+  return (
+    <div ref={wrap} className={`overflow-hidden ${className}`}>
+      <img ref={img} src={src} alt={alt} className="w-full h-full object-cover will-change-transform" style={{ transform: "scale(1.12)" }} />
+    </div>
+  );
+}
 
-type PreviewKey = "shop" | "story" | "care" | "checkout" | "questions";
+const Signature = ({ className = "" }: { className?: string }) => (
+  <span className={className} style={{ fontFamily: "'Pinyon Script', cursive" }}>Lora</span>
+);
+
+const btn = "inline-flex items-center justify-center gap-2 rounded-[4px] px-7 py-3.5 label transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8976A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F3EE]";
+const btnDark = `${btn} bg-[#2E2622] text-[#F7F3EE] hover:bg-[#46392F]`;
+const btnLine = `${btn} border border-[#2E2622]/30 text-[#2E2622] hover:border-[#2E2622] hover:bg-[#E8DFD4]/50`;
+
+type PreviewKey = "shop" | "story" | "care" | "checkout" | "questions" | "shipping" | "contact" | "whatsapp" | "ssm";
 const previews: Record<PreviewKey, { title: string; body: string }> = {
-  shop: { title: "The full shop is next", body: "I'm still laying out the whole drawer: filters for necklaces, earrings, rings and bracelets, plus a price range. For now, every sample piece lives right here on the homepage." },
-  story: { title: "Our Story page is coming", body: "The longer version of how Lora & Me started is being written. The short version is in \"A note from Lora\" just below." },
-  care: { title: "Care & FAQ is coming", body: "Jewelry care, shipping within Malaysia and returns will live here once the details are confirmed. Nothing is published yet, so please don't rely on this preview for policies." },
-  checkout: { title: "Checkout isn't open yet", body: "This is a design preview. Your bag is saved in this browser only, and no order or payment can be placed from this page." },
-  questions: { title: "Chat with Lora, soon", body: "WhatsApp contact is still being set up, so there's no number to message yet. Meanwhile you can say hi on Instagram." },
+  shop: { title: "The full shop is next", body: "Filters by category and price are on the way. For now, all twelve sample pieces are here on the homepage." },
+  story: { title: "Our Story, in full, soon", body: "The longer version is being written. The short one is in the note below." },
+  care: { title: "Care guide", body: "Draft guidance: keep pieces dry when you can, store them separately, wipe with a soft cloth. A full care guide will be published once product specifications are verified." },
+  shipping: { title: "Shipping & returns", body: "The figures shown on this page (free shipping in Malaysia over RM150, shipping to Singapore, 7-day exchange) are sample policies for this design preview. They are not confirmed and are not in operation yet." },
+  contact: { title: "Contact", body: "A contact email and form are being set up. Until then, Instagram is the best way to reach me." },
+  whatsapp: { title: "WhatsApp, pending", body: "WhatsApp ordering is not set up yet, so there's no number to message. I'll add it here once it's live." },
+  ssm: { title: "Business registration", body: "SSM registration details will be listed here. This preview does not display a registration number yet." },
+  checkout: { title: "Checkout isn't live", body: "This is a design preview. Your bag is saved in this browser only. No order or payment can be placed from this page." },
+  questions: { title: "Questions?", body: "WhatsApp contact is still being set up, so there's no number yet. Meanwhile, message me on Instagram." },
 };
+
+const reviews = [
+  { name: "Sample reviewer A", place: "Kuala Lumpur", stars: 5, text: "Placeholder review. Would describe wearing the pendant daily for weeks." },
+  { name: "Sample reviewer B", place: "Singapore", stars: 5, text: "Placeholder review. Would mention the hoops being light enough to forget." },
+  { name: "Sample reviewer C", place: "Penang", stars: 4, text: "Placeholder review. Would comment on the packaging and gifting." },
+];
+
+/* ---------- payment marks (planned, not integrated) ---------- */
+const PayMark = ({ children, label }: { children: ReactNode; label: string }) => (
+  <span role="img" aria-label={label} className="inline-flex items-center justify-center h-8 min-w-[54px] px-2 rounded-[4px] bg-[#F7F3EE] border border-[#2E2622]/10">{children}</span>
+);
+function PaymentMarks() {
+  return (
+    <div className="flex flex-wrap gap-2" data-testid="payment-marks">
+      <PayMark label="Visa"><span className="font-extrabold italic tracking-tight text-[#1A1F71] text-sm">VISA</span></PayMark>
+      <PayMark label="Mastercard">
+        <svg width="30" height="18" viewBox="0 0 30 18" aria-hidden><circle cx="11" cy="9" r="8" fill="#EB001B" /><circle cx="19" cy="9" r="8" fill="#F79E1B" /><path d="M15 2.7a8 8 0 0 1 0 12.6 8 8 0 0 1 0-12.6z" fill="#FF5F00" /></svg>
+      </PayMark>
+      <PayMark label="FPX"><span className="font-black text-sm tracking-tight"><span className="text-[#1B3A6B]">FP</span><span className="text-[#E0A31B]">X</span></span></PayMark>
+      <PayMark label="Touch 'n Go eWallet"><span className="flex items-center gap-1"><span className="w-4 h-4 rounded-full bg-[#005ABB] grid place-items-center text-[7px] font-bold text-white">TnG</span><span className="text-[10px] font-semibold text-[#005ABB]">eWallet</span></span></PayMark>
+      <PayMark label="GrabPay"><span className="text-[12px] font-bold text-[#00B14F]">GrabPay</span></PayMark>
+      <PayMark label="PayNow"><span className="text-[12px] font-extrabold"><span className="text-[#7B1E7A]">Pay</span><span className="text-[#2E2622]">Now</span></span></PayMark>
+    </div>
+  );
+}
+
+/* ---------- spec list ---------- */
+function SpecList({ p, compact = false }: { p: Product; compact?: boolean }) {
+  const s = p.specs;
+  const flags = [s.hypoallergenic && "Hypoallergenic", s.waterResistant && "Water-resistant", s.tarnishResistant && "Tarnish-resistant"].filter(Boolean) as string[];
+  return (
+    <div className={compact ? "text-[12px] leading-relaxed text-[#2E2622]/65" : "text-sm leading-relaxed text-[#2E2622]/75"} data-testid={`specs-${p.id}`}>
+      <div>{s.material}</div>
+      <div>{flags.join(" · ")}</div>
+      <div>Size: {s.size}</div>
+      <div className="label !text-[9px] !tracking-[.18em] text-[#B8976A] mt-1">Sample specs · pending verification</div>
+    </div>
+  );
+}
 
 /* ---------- page ---------- */
 export default function Home() {
@@ -59,97 +147,109 @@ export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 6);
   const moodItems = products.filter((p) => p.moods.includes(mood));
   const activeMood = moods.find((m) => m.id === mood)!;
+  const price = (p: Product) => bag.fmt(bag.priceOf(p));
 
-  const NavItem = ({ n, onDone }: { n: (typeof nav)[number]; onDone?: () => void }) =>
+  const NavItem = ({ n, onDone, className = "" }: { n: (typeof nav)[number]; onDone?: () => void; className?: string }) =>
     n.href ? (
-      <a href={n.href} onClick={onDone} data-testid={`link-nav-${n.label}`} className="hover:text-[#C9A66B] transition-colors">{n.label}</a>
+      <a href={n.href} onClick={onDone} data-testid={`link-nav-${n.label}`} className={`hover:text-[#B8976A] transition-colors ${className}`}>{n.label}</a>
     ) : (
-      <button onClick={() => { onDone?.(); setPreview(n.preview!); }} data-testid={`button-nav-${n.label}`} className="hover:text-[#C9A66B] transition-colors">{n.label}</button>
+      <button onClick={() => { onDone?.(); setPreview(n.preview!); }} data-testid={`button-nav-${n.label}`} className={`text-left hover:text-[#B8976A] transition-colors ${className}`}>{n.label}</button>
     );
 
+  const CurrencySwitch = ({ className = "" }: { className?: string }) => (
+    <div role="group" aria-label="Currency" className={`flex rounded-[4px] border border-[#2E2622]/20 overflow-hidden ${className}`}>
+      {(["RM", "SGD"] as const).map((c) => (
+        <button key={c} onClick={() => bag.setCurrency(c)} aria-pressed={bag.currency === c} data-testid={`button-currency-${c}`}
+          className={`label !text-[10px] px-2.5 py-1.5 transition-colors ${bag.currency === c ? "bg-[#2E2622] text-[#F7F3EE]" : "hover:bg-[#E8DFD4]"}`}>{c}</button>
+      ))}
+    </div>
+  );
+
   return (
-    <div className="min-h-[100dvh] bg-[#FAF6F1] text-[#4A3B34] overflow-x-hidden">
+    <div className="min-h-[100dvh] bg-[#F7F3EE] text-[#2E2622] overflow-x-hidden">
       {/* preview ribbon */}
-      <div className="bg-[#F2D7D0] text-center text-xs py-2 px-4 tracking-wide">
-        Homepage design preview <Sparkle size={10} className="inline mx-1 text-[#C9A66B]" /> sample products, nothing is for sale yet
+      <div className="bg-[#2E2622] text-[#F7F3EE]/80 text-center label !text-[10px] py-2.5 px-4">
+        Design preview · Sample products and policies · Nothing is for sale yet
       </div>
 
       {/* header */}
-      <header className="sticky top-0 z-40 bg-[#FAF6F1]/85 backdrop-blur-md border-b border-[#4A3B34]/8">
-        <div className="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
-          <a href="#top" className="font-serif text-2xl tracking-tight flex items-center gap-1" data-testid="link-logo">
-            Lora <span className="italic text-[#C9A66B]">&amp;</span> Me
-            <Heart size={12} filled className="text-[#F2D7D0] -mt-3" />
+      <header className="sticky top-0 z-40 bg-[#F7F3EE]/90 backdrop-blur-md border-b border-[#2E2622]/10">
+        <div className="mx-auto max-w-7xl px-5 md:px-10 h-[72px] flex items-center justify-between gap-3">
+          <a href="#top" className="font-serif text-[1.6rem] tracking-[.04em] font-light whitespace-nowrap" data-testid="link-logo">
+            Lora <span className="italic text-[#B8976A]">&amp;</span> Me
           </a>
-          <nav className="hidden md:flex items-center gap-7 text-sm">
+          <nav className="hidden lg:flex items-center gap-8 label !text-[10.5px]">
             {nav.map((n) => <NavItem key={n.label} n={n} />)}
           </nav>
-          <div className="flex items-center gap-1">
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram @loraandme" className="p-2.5 rounded-full hover:bg-[#F2D7D0]/60 transition" data-testid="link-instagram-header"><Instagram size={19} /></a>
-            <button onClick={() => bag.setOpen(true)} aria-label="Open bag" className="relative p-2.5 rounded-full hover:bg-[#F2D7D0]/60 transition" data-testid="button-open-bag">
-              <ShoppingBag size={19} />
-              {bag.count > 0 && <span className="absolute -top-0.5 -right-0.5 grid place-items-center min-w-5 h-5 px-1 rounded-full bg-[#C9A66B] text-[10px] font-semibold text-white" data-testid="text-bag-count">{bag.count}</span>}
+          <div className="flex items-center gap-1.5">
+            <CurrencySwitch />
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram @loraandme" className="hidden sm:block p-2.5 hover:text-[#B8976A] transition" data-testid="link-instagram-header"><Instagram size={18} strokeWidth={1.5} /></a>
+            <button onClick={() => bag.setOpen(true)} aria-label="Open bag" className="relative p-2.5 hover:text-[#B8976A] transition" data-testid="button-open-bag">
+              <ShoppingBag size={18} strokeWidth={1.5} />
+              {bag.count > 0 && <span className="absolute top-0.5 right-0 grid place-items-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#2E2622] text-[10px] text-[#F7F3EE]" data-testid="text-bag-count">{bag.count}</span>}
             </button>
-            <button onClick={() => setMenu(true)} aria-label="Open menu" className="md:hidden p-2.5 rounded-full hover:bg-[#F2D7D0]/60" data-testid="button-menu"><Menu size={20} /></button>
+            <button onClick={() => setMenu(true)} aria-label="Open menu" className="lg:hidden p-2.5" data-testid="button-menu"><Menu size={20} strokeWidth={1.5} /></button>
           </div>
         </div>
       </header>
 
       <Sheet open={menu} onOpenChange={setMenu}>
-        <SheetContent side="right" className="bg-[#FAF6F1] border-[#4A3B34]/10 w-[82vw] max-w-sm">
-          <SheetTitle className="font-serif text-2xl font-normal">Hi, Me <Heart size={14} filled className="inline text-[#F2D7D0]" /></SheetTitle>
-          <SheetDescription><Hand className="text-xl text-[#C9A66B]">where shall we look first?</Hand></SheetDescription>
-          <nav className="mt-8 flex flex-col items-start gap-5 font-serif text-2xl">
+        <SheetContent side="right" className="bg-[#F7F3EE] border-[#2E2622]/10 w-[86vw] max-w-sm">
+          <SheetTitle className="label text-[#B8976A]">Menu</SheetTitle>
+          <SheetDescription className="text-[#2E2622]/60">Where to start.</SheetDescription>
+          <nav className="mt-10 flex flex-col items-start gap-6 font-serif text-3xl font-light">
             {nav.map((n) => <NavItem key={n.label} n={n} onDone={() => setMenu(false)} />)}
           </nav>
+          <div className="mt-10 space-y-3">
+            <div className="label !text-[10px] text-[#2E2622]/60">Currency</div>
+            <CurrencySwitch className="w-fit" />
+          </div>
         </SheetContent>
       </Sheet>
 
       <main id="top">
         {/* HERO */}
-        <section className="relative mx-auto max-w-6xl px-5 pt-10 pb-20 md:pt-16 md:pb-28 grid md:grid-cols-[1.05fr_1fr] gap-12 items-center">
-          <div className="relative z-10">
-            <Hand className="rise block text-2xl text-[#C9A66B] -rotate-2">hey you, it's Lora</Hand>
-            <h1 className="rise mt-3 text-[2.6rem] leading-[1.05] sm:text-6xl md:text-[4.3rem] font-light tracking-tight" style={{ animationDelay: "120ms" }}>
-              Little pieces for your <Doodle><em className="italic">everyday</em></Doodle>.
+        <section className="mx-auto max-w-7xl px-5 md:px-10 pt-14 pb-16 md:pt-24 md:pb-24 grid md:grid-cols-[1fr_1fr] gap-12 md:gap-20 items-center">
+          <div>
+            <div className="rise label text-[#B8976A]">Everyday gold · Malaysia &amp; Singapore</div>
+            <h1 className="rise mt-6 text-[3.1rem] leading-[1.02] sm:text-7xl lg:text-[5.6rem] tracking-[.005em]" style={{ animationDelay: "120ms" }}>
+              Little pieces, <em className="italic">everyday you.</em>
             </h1>
-            <p className="rise mt-6 text-lg max-w-md text-[#4A3B34]/80" style={{ animationDelay: "240ms" }}>
-              Picked by Lora, worn by you. Dainty gold, soft pearls and small sparkles from RM19, chosen like I'd choose for my little sister.
+            <p className="rise mt-8 text-lg md:text-xl max-w-md text-[#2E2622]/75 leading-relaxed" style={{ animationDelay: "240ms" }}>
+              Pieces I wear, chosen for women who know what they like.
             </p>
-            <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "360ms" }}>
-              <a href="#picks" className={btnCocoa} data-testid="button-shop-picks">Shop Lora's picks <ArrowRight size={16} /></a>
-              <a href="#moods" className={btnSoft} data-testid="button-hero-moods">Pick by mood</a>
+            <div className="rise mt-11 flex flex-wrap items-center gap-3" style={{ animationDelay: "360ms" }}>
+              <a href="#picks" className={btnDark} data-testid="button-shop-picks">Shop Lora's picks <ArrowRight size={14} /></a>
+              <a href="#moods" className={btnLine} data-testid="button-hero-moods">Shop by mood</a>
             </div>
-            <p className="rise mt-10 font-serif italic text-[#4A3B34]/60" style={{ animationDelay: "480ms" }}>Little pieces, everyday you.</p>
           </div>
+          <div className="rise relative" style={{ animationDelay: "200ms" }}>
+            <Parallax src={im("v2-hero.jpg")} alt="Fine gold necklace worn at the collarbone in natural light" className="rounded-[6px] aspect-[4/5]" strength={0.06} />
+          </div>
+        </section>
 
-          <div className="relative">
-            <div className="absolute -inset-4 md:-inset-6 rounded-[2.5rem] bg-[#F2D7D0] rotate-3" aria-hidden />
-            <div className="relative rounded-[2rem] overflow-hidden aspect-[4/5] shadow-[0_30px_60px_-30px_rgba(74,59,52,.5)]">
-              <img src={`${base}images/hero.jpg`} alt="Hands holding an open blush jewelry box with dainty gold pieces" className="w-full h-full object-cover" data-testid="img-hero" />
-            </div>
-            <div className="floaty absolute -bottom-6 -left-4 md:-left-10 bg-[#FAF6F1] rounded-2xl px-4 py-3 shadow-lg rotate-[-4deg] max-w-[190px]">
-              <Hand className="text-xl leading-tight block">opened my drawer for you <Heart size={13} filled className="inline text-[#E8B4A8]" /></Hand>
-            </div>
-            <Sparkle size={26} className="twinkle absolute -top-8 right-6 text-[#C9A66B]" />
-            <Sparkle size={14} className="twinkle absolute top-10 -right-5 text-[#C9A66B]" />
+        {/* TRUST BAR */}
+        <section className="border-y border-[#2E2622]/10 bg-[#E8DFD4]/60" aria-label="Sample store policies">
+          <div className="mx-auto max-w-7xl px-5 md:px-10 py-5 text-center">
+            <p className="label !text-[10.5px] leading-loose" data-testid="text-trust-bar">Free shipping in MY over RM150 · Ships to Singapore · 7-day exchange · Hypoallergenic</p>
+            <button onClick={() => setPreview("shipping")} className="mt-1 text-[11px] text-[#2E2622]/55 underline underline-offset-4 hover:text-[#2E2622]" data-testid="button-trust-disclaimer">Sample policies, not yet confirmed</button>
           </div>
         </section>
 
         {/* PICKS */}
-        <section id="picks" className="scroll-mt-20 bg-[#F2D7D0]/35 py-20 md:py-28">
-          <div className="mx-auto max-w-6xl px-5">
-            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <section id="picks" className="scroll-mt-20 py-24 md:py-36">
+          <div className="mx-auto max-w-7xl px-5 md:px-10">
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
               <div>
-                <Hand className="text-2xl text-[#C9A66B]">fresh out of my drawer</Hand>
-                <h2 className="text-4xl md:text-5xl font-light mt-1">Lora's Picks <em className="italic">this week</em></h2>
+                <div className="label text-[#B8976A]">This week</div>
+                <h2 className="text-5xl md:text-6xl mt-4 tracking-[.01em]">Lora's Picks</h2>
               </div>
-              <p className="max-w-xs text-[#4A3B34]/70">Six things I keep reaching for. Tap one and I'll tell you why.</p>
+              <p className="max-w-xs text-[#2E2622]/65 leading-relaxed">Six pieces on rotation in my own jewelry box right now.</p>
             </Reveal>
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-7">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-12 md:gap-x-8 md:gap-y-16">
               {featured.map((p, i) => (
-                <Reveal key={p.id} delay={(i % 3) * 110}>
-                  <ProductCard p={p} i={i} onOpen={() => setQuick(p)} onAdd={() => bag.add(p.id)} />
+                <Reveal key={p.id} delay={(i % 3) * 120}>
+                  <ProductCard p={p} price={price(p)} onOpen={() => setQuick(p)} onAdd={() => bag.add(p.id)} />
                 </Reveal>
               ))}
             </div>
@@ -157,62 +257,76 @@ export default function Home() {
         </section>
 
         {/* MOODS */}
-        <section id="moods" className="scroll-mt-20 py-20 md:py-28 mx-auto max-w-6xl px-5">
-          <Reveal className="text-center max-w-xl mx-auto mb-12">
-            <h2 className="text-4xl md:text-5xl font-light">What's the <Doodle>mood</Doodle> today?</h2>
-            <p className="mt-5 text-[#4A3B34]/70">Tell me where you're going. I'll tell you what to wear.</p>
-          </Reveal>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5" role="tablist">
-            {moods.map((m, i) => (
-              <Reveal key={m.id} delay={i * 90}>
-                <button role="tab" aria-selected={mood === m.id} onClick={() => setMood(m.id)} data-testid={`button-mood-${m.id}`}
-                  className={`group w-full text-left rounded-[1.6rem] p-2.5 transition-all duration-500 ${mood === m.id ? "bg-[#4A3B34] text-[#FAF6F1] -translate-y-1 shadow-xl" : "hover:-translate-y-1"}`} style={mood === m.id ? undefined : { background: m.tint }}>
-                  <div className="aspect-square rounded-[1.2rem] overflow-hidden">
-                    <img src={m.image} alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  </div>
-                  <div className="px-2 pt-3 pb-1.5">
-                    <div className="font-serif text-xl">{m.label}</div>
-                    <div className={`text-sm ${mood === m.id ? "text-[#FAF6F1]/70" : "text-[#4A3B34]/65"}`}>{m.line}</div>
-                  </div>
-                </button>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 rounded-[2rem] border border-dashed border-[#C9A66B]/60 p-5 md:p-8" aria-live="polite">
-            <div className="flex items-center gap-3 mb-5">
-              <Hand className="text-2xl">for {activeMood.label.toLowerCase()}, try...</Hand>
-              <Scribble className="w-14 text-[#C9A66B]" />
-            </div>
-            <div key={mood} className="flex gap-4 overflow-x-auto pb-2 snap-x">
-              {moodItems.map((p, i) => (
-                <button key={p.id} onClick={() => setQuick(p)} className="rise snap-start shrink-0 w-40 md:w-48 text-left group" style={{ animationDelay: `${i * 60}ms` }} data-testid={`button-mood-product-${p.id}`}>
-                  <div className="fabric rounded-2xl overflow-hidden aspect-square p-2"><img src={p.image} alt={p.name} className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.04]" /></div>
-                  <div className="mt-2 text-sm font-medium">{p.name}</div>
-                  <div className="text-sm text-[#4A3B34]/65">{rm(p.price)}</div>
-                </button>
+        <section id="moods" className="scroll-mt-20 py-24 md:py-36 bg-[#E8DFD4]">
+          <div className="mx-auto max-w-7xl px-5 md:px-10">
+            <Reveal className="max-w-xl mb-14">
+              <div className="label text-[#B8976A]">Shop by mood</div>
+              <h2 className="text-5xl md:text-6xl mt-4">Where are you going?</h2>
+            </Reveal>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6" role="tablist">
+              {moods.map((m, i) => (
+                <Reveal key={m.id} delay={i * 100}>
+                  <button role="tab" aria-selected={mood === m.id} onClick={() => setMood(m.id)} data-testid={`button-mood-${m.id}`} className="group w-full text-left">
+                    <div className={`aspect-[3/4] rounded-[6px] overflow-hidden ring-offset-4 ring-offset-[#E8DFD4] transition ${mood === m.id ? "ring-1 ring-[#2E2622]" : ""}`}>
+                      <img src={m.image} alt="" className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]" />
+                    </div>
+                    <div className="pt-4 flex items-baseline justify-between gap-2">
+                      <span className="font-serif text-2xl font-light">{m.label}</span>
+                      <span className={`h-px flex-1 max-w-10 transition-all ${mood === m.id ? "bg-[#2E2622]" : "bg-transparent"}`} />
+                    </div>
+                    <div className="text-sm text-[#2E2622]/60 mt-1">{m.line}</div>
+                  </button>
+                </Reveal>
               ))}
+            </div>
+            <div className="mt-14 pt-10 border-t border-[#2E2622]/15" aria-live="polite">
+              <div className="label mb-8">For {activeMood.label.toLowerCase()} · {moodItems.length} pieces</div>
+              <div key={mood} className="flex gap-5 overflow-x-auto pb-3 snap-x">
+                {moodItems.map((p, i) => (
+                  <div key={p.id} className="rise snap-start shrink-0 w-56 md:w-64" style={{ animationDelay: `${i * 70}ms` }}>
+                    <button onClick={() => setQuick(p)} className="group block w-full text-left" data-testid={`button-mood-product-${p.id}`}>
+                      <div className="rounded-[6px] overflow-hidden aspect-square bg-[#F7F3EE]"><img src={p.image} alt={p.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div>
+                      <div className="mt-3 flex justify-between gap-2">
+                        <span className="font-serif text-lg">{p.name}</span>
+                        <span className="text-sm" data-testid={`text-mood-price-${p.id}`}>{price(p)}</span>
+                      </div>
+                    </button>
+                    <div className="mt-2"><SpecList p={p} compact /></div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
+        {/* IMMERSIVE */}
+        <section className="relative h-[70vh] md:h-[90vh] min-h-[420px]">
+          <Parallax src={im("v2-wide.jpg")} alt="Gold huggie hoop and slim rings in soft window light" className="absolute inset-0" strength={0.18} />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2E2622]/60 via-transparent to-transparent" />
+          <Reveal className="absolute bottom-10 md:bottom-16 left-5 md:left-10 right-5 text-[#F7F3EE]">
+            <div className="label opacity-80">Worn daily</div>
+            <p className="font-serif font-light text-4xl md:text-6xl mt-3 max-w-2xl leading-tight">Put it on in the morning. Forget it's there.</p>
+          </Reveal>
+        </section>
+
         {/* MOMENTS */}
-        <section id="moments" className="scroll-mt-20 py-20 md:py-28 bg-[#4A3B34] text-[#FAF6F1] relative">
-          <div className="mx-auto max-w-6xl px-5">
-            <Reveal className="flex flex-col md:flex-row justify-between md:items-end gap-5 mb-12">
+        <section id="moments" className="scroll-mt-20 py-24 md:py-36 bg-[#2E2622] text-[#F7F3EE]">
+          <div className="mx-auto max-w-7xl px-5 md:px-10">
+            <Reveal className="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-14">
               <div>
-                <Hand className="text-2xl text-[#F2D7D0]">you, wearing them</Hand>
-                <h2 className="text-4xl md:text-5xl font-light mt-1">Lora <em className="italic text-[#C9A66B]">&amp;</em> Me moments</h2>
-                <p className="mt-3 text-sm text-[#FAF6F1]/60">Sample photos for this preview. Real customer moments will appear here once shared.</p>
+                <div className="label text-[#B8976A]">On you</div>
+                <h2 className="text-5xl md:text-6xl mt-4">Lora <em className="italic">&amp;</em> Me moments</h2>
+                <p className="mt-5 text-sm text-[#F7F3EE]/55 max-w-md">Sample photos for this preview. Customer photos will appear here once shared.</p>
               </div>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className={`${btn} bg-[#FAF6F1] text-[#4A3B34] hover:-translate-y-0.5`} data-testid="link-instagram-moments"><Instagram size={16} /> @loraandme</a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className={`${btn} border border-[#F7F3EE]/30 hover:bg-[#F7F3EE] hover:text-[#2E2622]`} data-testid="link-instagram-moments"><Instagram size={14} /> @loraandme</a>
             </Reveal>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-              {["m1", "m2", "m3", "m4", "drawer", "hero"].map((m, i) => (
-                <Reveal key={m} delay={i * 80} className={i === 4 ? "col-span-2 md:col-span-2" : i === 5 ? "hidden md:block md:col-span-2" : ""}>
-                  <div className={`group relative overflow-hidden rounded-2xl bg-[#FAF6F1] p-2 pb-7 ${i % 2 ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"} hover:rotate-0 transition-transform duration-500`}>
-                    <img src={`${base}images/${m}.jpg`} alt={`Sample styling photo ${i + 1}`} className={`w-full object-cover rounded-xl ${i >= 4 ? "aspect-[2/1]" : "aspect-square"}`} />
-                    <span className="absolute bottom-1.5 left-3 font-[family-name:var(--font-hand)] text-[#4A3B34]/60">sample photo</span>
-                  </div>
+              {[["v2-ear", "md:col-span-2 md:row-span-2"], ["v2-hand", ""], ["v2-wrist", ""], ["v2-neck", "col-span-2"]].map(([m, cls], i) => (
+                <Reveal key={m} delay={i * 100} className={cls}>
+                  <figure className="relative h-full overflow-hidden rounded-[6px] group">
+                    <img src={im(`${m}.jpg`)} alt={`Sample styling photo ${i + 1}`} className={`w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.03] ${i === 0 ? "aspect-square" : i === 3 ? "aspect-[2/1]" : "aspect-square"}`} />
+                    <figcaption className="absolute bottom-3 left-3 label !text-[9px] bg-[#2E2622]/60 px-2 py-1 rounded-[3px]">Sample photo</figcaption>
+                  </figure>
                 </Reveal>
               ))}
             </div>
@@ -220,89 +334,145 @@ export default function Home() {
         </section>
 
         {/* STORY */}
-        <section id="story" className="scroll-mt-20 py-20 md:py-32 mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-14 items-center">
-          <Reveal className="relative order-2 md:order-1">
-            <div className="rounded-[2rem] overflow-hidden aspect-[5/4] -rotate-2 shadow-[0_30px_60px_-30px_rgba(74,59,52,.45)]">
-              <img src={`${base}images/drawer.jpg`} alt="An open drawer lined with blush linen, full of dainty jewelry" className="w-full h-full object-cover" />
-            </div>
-            <Sparkle size={30} className="twinkle absolute -top-5 -right-3 text-[#C9A66B]" />
+        <section id="story" className="scroll-mt-20 py-24 md:py-40 mx-auto max-w-7xl px-5 md:px-10 grid md:grid-cols-2 gap-14 md:gap-24 items-center">
+          <Reveal className="order-2 md:order-1">
+            <Parallax src={im("v2-hand.jpg")} alt="Slim gold rings on a hand resting on knit" className="rounded-[6px] aspect-[4/5]" strength={0.08} />
           </Reveal>
           <Reveal className="order-1 md:order-2" delay={120}>
-            <Hand className="text-2xl text-[#C9A66B]">a note from Lora</Hand>
-            <h2 className="text-4xl md:text-5xl font-light mt-1 leading-tight">Every big sister has <Doodle>a drawer</Doodle>.</h2>
-            <div className="mt-6 space-y-4 text-[#4A3B34]/80 text-lg leading-relaxed">
-              <p>You know the one. Your sister opens it, digs around, and says "here, this would look so nice on you."</p>
-              <p>That's Lora &amp; Me. I'm Lora. You're Me. I pick small, wearable pieces you'll actually put on every morning, at prices that don't need a second thought.</p>
+            <div className="label text-[#B8976A]">A note from Lora</div>
+            <h2 className="text-5xl md:text-6xl mt-4 leading-[1.05]">I only sell what I'd wear.</h2>
+            <div className="mt-8 space-y-5 text-[#2E2622]/75 text-lg leading-relaxed max-w-lg">
+              <p>Lora &amp; Me started with my own jewelry box: a handful of fine, gold pieces I reached for every day, and friends asking where they came from.</p>
+              <p>So I edit. Fewer pieces, chosen carefully, priced so you can wear them without thinking twice. You know what you like. This is what I like.</p>
             </div>
-            <Hand className="block mt-6 text-3xl">love, Lora <Heart size={18} filled className="inline text-[#E8B4A8]" /></Hand>
-            <button onClick={() => setPreview("story")} className={`${btnSoft} mt-7`} data-testid="button-full-story">Read the full story</button>
+            <Signature className="block mt-8 text-5xl text-[#2E2622]" />
+            <button onClick={() => setPreview("story")} className={`${btnLine} mt-8`} data-testid="button-full-story">Read the full story</button>
           </Reveal>
         </section>
 
+        {/* PACKAGING */}
+        <section id="packaging" className="scroll-mt-20 bg-[#E8DFD4]">
+          <div className="mx-auto max-w-7xl grid md:grid-cols-[1.3fr_1fr] items-stretch">
+            <div className="relative min-h-[420px] md:min-h-[640px]">
+              <Parallax src={im("v2-giftbox.jpg")} alt="Lora & Me gift box with a gold necklace inside" className="absolute inset-0" strength={0.1} />
+              <span className="absolute top-4 left-4 label !text-[9px] bg-[#F7F3EE]/90 px-2 py-1 rounded-[3px]">Sample packaging</span>
+            </div>
+            <Reveal className="px-5 md:px-14 py-16 md:py-24 flex flex-col justify-center">
+              <div className="label text-[#B8976A]">Packaging</div>
+              <h2 className="text-5xl md:text-6xl mt-4 leading-[1.05]">Ready to give.</h2>
+              <p className="mt-6 text-lg text-[#2E2622]/75 leading-relaxed max-w-md">Every piece arrives boxed. No extra wrapping, no extra cost. Hand it over as it is.</p>
+              <p className="mt-4 text-sm text-[#2E2622]/55">Packaging shown is a sample design and may change.</p>
+              <a href="#moods" onClick={() => setMood("gift")} className={`${btnDark} mt-9 w-fit`} data-testid="button-packaging-gifts">See gift pieces</a>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* REVIEWS */}
+        <section id="reviews" className="scroll-mt-20 py-24 md:py-36 mx-auto max-w-7xl px-5 md:px-10">
+          <Reveal className="mb-14">
+            <div className="label text-[#B8976A]">Reviews</div>
+            <h2 className="text-5xl md:text-6xl mt-4">In your words.</h2>
+            <p className="mt-5 text-sm text-[#2E2622]/60 max-w-lg">Placeholder sample reviews for layout only. These are not from real or verified customers.</p>
+          </Reveal>
+          <div className="grid md:grid-cols-3 border-t border-[#2E2622]/15">
+            {reviews.map((r, i) => (
+              <Reveal key={r.name} delay={i * 100} className={`py-10 md:px-8 ${i ? "md:border-l border-t md:border-t-0 border-[#2E2622]/15" : "md:pl-0"}`}>
+                <div className="flex gap-1 text-[#B8976A]" role="img" aria-label={`${r.stars} out of 5 stars`} data-testid={`rating-review-${i}`}>
+                  {Array.from({ length: 5 }).map((_, s) => <Star key={s} size={15} strokeWidth={1.3} fill={s < r.stars ? "currentColor" : "none"} />)}
+                </div>
+                <p className="font-serif text-2xl font-light leading-snug mt-6">{r.text}</p>
+                <div className="mt-6 label !text-[10px] text-[#2E2622]/60">{r.name} · {r.place}</div>
+                <div className="mt-2 label !text-[9px] text-[#B8976A]">Placeholder</div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         {/* NEWSLETTER */}
-        <section className="px-5 pb-24">
-          <Reveal className="relative mx-auto max-w-3xl fabric rounded-[2.5rem] px-6 py-14 md:px-16 text-center overflow-hidden">
-            <Sparkle size={18} className="twinkle absolute top-8 left-10 text-[#C9A66B]" />
-            <Heart size={20} className="absolute bottom-10 right-10 text-[#C9A66B] rotate-12" />
-            <h2 className="text-3xl md:text-4xl font-light">Get a little note from <em className="italic">Lora</em> every week</h2>
-            <p className="mt-4 text-[#4A3B34]/75">New picks, how I'm styling them, and the odd story. Short and sweet, promise.</p>
-            {noted ? (
-              <div className="mt-8 rounded-2xl bg-[#FAF6F1]/80 p-5" role="status" data-testid="status-newsletter">
-                <Hand className="text-2xl">thank you for wanting in!</Hand>
-                <p className="text-sm mt-1 text-[#4A3B34]/75">This is a preview, so the newsletter isn't connected yet and your email wasn't saved or sent anywhere.</p>
-              </div>
-            ) : (
-              <form onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setNoted(true); }} className="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                <label htmlFor="nl" className="sr-only">Email</label>
-                <input id="nl" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your@email.com" className="flex-1 rounded-full bg-[#FAF6F1] px-5 py-3 text-sm outline-none ring-1 ring-[#4A3B34]/10 focus:ring-2 focus:ring-[#C9A66B]" data-testid="input-newsletter-email" />
-                <button className={btnCocoa} data-testid="button-newsletter">Send me notes</button>
-              </form>
-            )}
-            <p className="mt-4 text-xs text-[#4A3B34]/55">Preview only: signup is not connected yet.</p>
+        <section className="px-5 md:px-10 pb-24 md:pb-32">
+          <Reveal className="mx-auto max-w-7xl bg-[#2E2622] text-[#F7F3EE] rounded-[6px] px-6 py-16 md:px-20 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <div className="label text-[#B8976A]">The weekly note</div>
+              <h2 className="text-4xl md:text-5xl mt-4 leading-tight">Get a note from Lora every week.</h2>
+              <p className="mt-5 text-[#F7F3EE]/65">New pieces and how I'm wearing them. Short.</p>
+            </div>
+            <div>
+              {noted ? (
+                <div className="border border-[#F7F3EE]/20 rounded-[6px] p-6" role="status" data-testid="status-newsletter">
+                  <div className="font-serif text-2xl font-light">Noted.</div>
+                  <p className="text-sm mt-2 text-[#F7F3EE]/65">This is a preview. The newsletter isn't connected, and your email wasn't saved or sent anywhere.</p>
+                </div>
+              ) : (
+                <form onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setNoted(true); }} className="flex flex-col sm:flex-row gap-3">
+                  <label htmlFor="nl" className="sr-only">Email</label>
+                  <input id="nl" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" className="flex-1 bg-transparent border-b border-[#F7F3EE]/30 px-1 py-3 text-sm outline-none placeholder:text-[#F7F3EE]/40 focus:border-[#B8976A]" data-testid="input-newsletter-email" />
+                  <button className={`${btn} bg-[#F7F3EE] text-[#2E2622] hover:bg-[#E8DFD4]`} data-testid="button-newsletter">Subscribe</button>
+                </form>
+              )}
+              <p className="mt-4 text-xs text-[#F7F3EE]/45">Preview only. Signup is not connected yet.</p>
+            </div>
           </Reveal>
         </section>
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#4A3B34]/10">
-        <div className="mx-auto max-w-6xl px-5 py-12 grid md:grid-cols-3 gap-8 items-start">
+      <footer className="border-t border-[#2E2622]/10 bg-[#E8DFD4]/50">
+        <div className="mx-auto max-w-7xl px-5 md:px-10 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
-            <div className="font-serif text-3xl">Lora <span className="italic text-[#C9A66B]">&amp;</span> Me</div>
-            <Hand className="text-xl text-[#4A3B34]/70">Little pieces, everyday you.</Hand>
+            <div className="font-serif text-3xl font-light tracking-[.04em]">Lora <span className="italic text-[#B8976A]">&amp;</span> Me</div>
+            <p className="mt-3 text-sm text-[#2E2622]/65">Little pieces, everyday you. For Malaysia and Singapore.</p>
           </div>
-          <div className="flex flex-col gap-2 text-sm">
-            {nav.map((n) => <NavItem key={n.label} n={n} />)}
+          <div>
+            <div className="label !text-[10px] text-[#B8976A] mb-5">Shop</div>
+            <div className="flex flex-col gap-3 text-sm">{nav.slice(0, 4).map((n) => <NavItem key={n.label} n={n} />)}</div>
           </div>
-          <div className="text-sm text-[#4A3B34]/70 space-y-2">
-            <p>Everyday jewelry from Malaysia, priced in RM.</p>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-[#C9A66B]" data-testid="link-instagram-footer"><Instagram size={15} /> @loraandme</a>
+          <div>
+            <div className="label !text-[10px] text-[#B8976A] mb-5">Help</div>
+            <div className="flex flex-col items-start gap-3 text-sm">
+              {([["Shipping & returns", "shipping"], ["Care guide", "care"], ["Contact", "contact"], ["WhatsApp (pending)", "whatsapp"]] as const).map(([l, k]) => (
+                <button key={k} onClick={() => setPreview(k)} className="hover:text-[#B8976A] transition-colors" data-testid={`button-footer-${k}`}>{l}</button>
+              ))}
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-[#B8976A]" data-testid="link-instagram-footer"><Instagram size={14} /> Instagram</a>
+            </div>
+          </div>
+          <div>
+            <div className="label !text-[10px] text-[#B8976A] mb-5">Payments</div>
+            <PaymentMarks />
+            <p className="mt-4 text-xs text-[#2E2622]/60">Planned payment options — checkout not live.</p>
+          </div>
+        </div>
+        <div className="border-t border-[#2E2622]/10">
+          <div className="mx-auto max-w-7xl px-5 md:px-10 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-[#2E2622]/55">
+            <button onClick={() => setPreview("ssm")} className="text-left hover:text-[#2E2622]" data-testid="button-footer-ssm">SSM business registration: placeholder, pending</button>
+            <span>Design preview. Products, prices and policies are samples.</span>
           </div>
         </div>
       </footer>
 
       {/* floating questions */}
-      <button onClick={() => setPreview("questions")} className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#4A3B34] text-[#FAF6F1] pl-4 pr-5 py-3 shadow-[0_14px_30px_-12px_rgba(74,59,52,.7)] hover:-translate-y-1 transition-transform" data-testid="button-questions">
-        <MessageCircle size={18} /> <span className="text-sm">Ask Lora</span>
+      <button onClick={() => setPreview("questions")} className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-[4px] bg-[#2E2622] text-[#F7F3EE] px-4 py-3 shadow-[0_14px_30px_-14px_rgba(46,38,34,.7)] hover:bg-[#46392F] transition-colors" data-testid="button-questions">
+        <MessageCircle size={16} strokeWidth={1.5} /> <span className="label !text-[10px]">Questions</span>
       </button>
 
       {/* quick view */}
       <Dialog open={!!quick} onOpenChange={(o) => !o && setQuick(null)}>
-        <DialogContent className="bg-[#FAF6F1] border-none rounded-[2rem] p-0 overflow-hidden max-w-3xl sm:rounded-[2rem]">
+        <DialogContent className="bg-[#F7F3EE] border-none rounded-[6px] sm:rounded-[6px] p-0 overflow-hidden max-w-4xl max-h-[92dvh] overflow-y-auto">
           {quick && (
             <div className="grid md:grid-cols-2">
-              <div className="fabric p-4"><img src={quick.image} alt={quick.name} className="w-full aspect-square object-cover rounded-2xl" /></div>
-              <div className="p-7 flex flex-col">
-                <DialogTitle className="font-serif text-3xl font-light">{quick.name}</DialogTitle>
-                <div className="text-xl mt-2" data-testid="text-quick-price">{rm(quick.price)}</div>
+              <img src={quick.image} alt={quick.name} className="w-full aspect-square md:aspect-auto md:h-full object-cover" />
+              <div className="p-7 md:p-10 flex flex-col">
+                <div className="label !text-[10px] text-[#B8976A] capitalize">{quick.category}</div>
+                <DialogTitle className="font-serif text-4xl font-light mt-3">{quick.name}</DialogTitle>
+                <div className="text-xl mt-3" data-testid="text-quick-price">{price(quick)}</div>
                 <DialogDescription asChild>
-                  <div className="mt-5 rounded-2xl bg-[#F2D7D0]/50 p-4 -rotate-1">
-                    <Hand className="text-sm uppercase tracking-widest text-[#C9A66B] block">Lora says</Hand>
-                    <Hand className="text-2xl text-[#4A3B34] leading-tight">{quick.note} <Heart size={14} filled className="inline text-[#E8B4A8]" /></Hand>
+                  <div className="mt-7 border-l border-[#B8976A] pl-4">
+                    <div className="label !text-[10px] text-[#2E2622]/55">Lora says</div>
+                    <p className="font-serif text-xl italic mt-1 text-[#2E2622]">{quick.note}</p>
                   </div>
                 </DialogDescription>
-                <p className="mt-5 text-sm text-[#4A3B34]/70">{quick.material}</p>
-                <p className="text-sm text-[#4A3B34]/70 capitalize">Good for: {quick.moods.map((m) => m.replace("-", " ")).join(", ")}</p>
-                <button onClick={() => { bag.add(quick.id); setQuick(null); bag.setOpen(true); }} className={`${btnCocoa} mt-auto pt-3`} data-testid="button-quick-add">Add to my bag (preview)</button>
+                <div className="mt-7 pt-6 border-t border-[#2E2622]/10"><SpecList p={quick} /></div>
+                <p className="mt-4 text-sm text-[#2E2622]/60 capitalize">Good for: {quick.moods.map((m) => m.replace("-", " ")).join(", ")}</p>
+                <button onClick={() => { bag.add(quick.id); setQuick(null); bag.setOpen(true); }} className={`${btnDark} mt-8`} data-testid="button-quick-add">Add to bag · preview</button>
               </div>
             </div>
           )}
@@ -311,16 +481,15 @@ export default function Home() {
 
       {/* preview dialogs */}
       <Dialog open={!!preview} onOpenChange={(o) => !o && setPreview(null)}>
-        <DialogContent className="bg-[#FAF6F1] border-none rounded-[2rem] sm:rounded-[2rem] max-w-md text-center p-8">
+        <DialogContent className="bg-[#F7F3EE] border-none rounded-[6px] sm:rounded-[6px] max-w-md p-9">
           {preview && (
             <>
-              <Sparkle size={22} className="mx-auto text-[#C9A66B] twinkle" />
-              <DialogTitle className="font-serif text-2xl font-light">{previews[preview].title}</DialogTitle>
-              <DialogDescription className="text-[#4A3B34]/75 leading-relaxed">{previews[preview].body}</DialogDescription>
-              {preview === "questions" && (
-                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className={`${btnCocoa} mx-auto`} data-testid="link-instagram-dialog"><Instagram size={16} /> Say hi on Instagram</a>
+              <div className="label !text-[10px] text-[#B8976A]">Preview</div>
+              <DialogTitle className="font-serif text-3xl font-light">{previews[preview].title}</DialogTitle>
+              <DialogDescription className="text-[#2E2622]/70 leading-relaxed">{previews[preview].body}</DialogDescription>
+              {(preview === "questions" || preview === "contact" || preview === "whatsapp") && (
+                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className={`${btnDark} w-fit`} data-testid="link-instagram-dialog"><Instagram size={14} /> Message on Instagram</a>
               )}
-              <Hand className="text-xl">talk soon, Lora</Hand>
             </>
           )}
         </DialogContent>
@@ -328,38 +497,44 @@ export default function Home() {
 
       {/* bag */}
       <Sheet open={bag.open} onOpenChange={bag.setOpen}>
-        <SheetContent side="right" className="bg-[#FAF6F1] border-[#4A3B34]/10 w-[90vw] max-w-md flex flex-col">
-          <SheetTitle className="font-serif text-2xl font-light">Your drawer</SheetTitle>
-          <SheetDescription className="text-xs">Saved in this browser only. Preview, not a real cart.</SheetDescription>
+        <SheetContent side="right" className="bg-[#F7F3EE] border-[#2E2622]/10 w-[92vw] max-w-md flex flex-col">
+          <div className="flex items-center justify-between pr-8">
+            <SheetTitle className="font-serif text-3xl font-light">Your bag</SheetTitle>
+            <CurrencySwitch />
+          </div>
+          <SheetDescription className="text-xs">Saved in this browser only. A preview, not a real cart.</SheetDescription>
           {bag.lines.length === 0 ? (
             <div className="flex-1 grid place-items-center text-center">
               <div>
-                <Heart size={40} className="mx-auto text-[#C9A66B]" />
-                <Hand className="block text-2xl mt-4 max-w-[240px]">Your drawer is still empty, let me help you pick something?</Hand>
-                <a href="#picks" onClick={() => bag.setOpen(false)} className={`${btnCocoa} mt-6`} data-testid="button-empty-picks">See Lora's picks</a>
+                <p className="font-serif text-2xl font-light max-w-[260px]">Nothing here yet. Start with my picks.</p>
+                <a href="#picks" onClick={() => bag.setOpen(false)} className={`${btnDark} mt-7`} data-testid="button-empty-picks">See Lora's picks</a>
               </div>
             </div>
           ) : (
             <>
-              <ul className="flex-1 overflow-y-auto mt-4 space-y-4">
+              <ul className="flex-1 overflow-y-auto mt-4 divide-y divide-[#2E2622]/10">
                 {bag.lines.map((l) => (
-                  <li key={l.id} className="flex gap-3 items-center" data-testid={`row-bag-${l.id}`}>
-                    <img src={l.product.image} alt="" className="w-16 h-16 rounded-xl object-cover" />
-                    <div className="flex-1">
-                      <div className="text-sm font-medium">{l.product.name}</div>
-                      <div className="text-sm text-[#4A3B34]/65">{rm(l.product.price)}</div>
+                  <li key={l.id} className="flex gap-4 py-4" data-testid={`row-bag-${l.id}`}>
+                    <img src={l.product.image} alt="" className="w-20 h-20 rounded-[4px] object-cover" />
+                    <div className="flex-1 min-w-0">
+                      <div className="font-serif text-lg leading-tight">{l.product.name}</div>
+                      <div className="text-xs text-[#2E2622]/55 mt-0.5">{l.product.specs.size}</div>
+                      <div className="mt-3 flex items-center justify-between">
+                        <div className="flex items-center border border-[#2E2622]/20 rounded-[4px]">
+                          <button aria-label="Decrease" onClick={() => bag.setQty(l.id, l.qty - 1)} className="p-2" data-testid={`button-dec-${l.id}`}><Minus size={12} /></button>
+                          <span className="text-sm w-5 text-center">{l.qty}</span>
+                          <button aria-label="Increase" onClick={() => bag.setQty(l.id, l.qty + 1)} className="p-2" data-testid={`button-inc-${l.id}`}><Plus size={12} /></button>
+                        </div>
+                        <span className="text-sm" data-testid={`text-line-total-${l.id}`}>{bag.fmt(bag.priceOf(l.product) * l.qty)}</span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1 rounded-full ring-1 ring-[#4A3B34]/15 px-1">
-                      <button aria-label="Decrease" onClick={() => bag.setQty(l.id, l.qty - 1)} className="p-1.5" data-testid={`button-dec-${l.id}`}>{l.qty === 1 ? <X size={13} /> : <Minus size={13} />}</button>
-                      <span className="text-sm w-4 text-center">{l.qty}</span>
-                      <button aria-label="Increase" onClick={() => bag.setQty(l.id, l.qty + 1)} className="p-1.5" data-testid={`button-inc-${l.id}`}><Plus size={13} /></button>
-                    </div>
+                    <button aria-label={`Remove ${l.product.name}`} onClick={() => bag.setQty(l.id, 0)} className="self-start p-1.5 text-[#2E2622]/50 hover:text-[#2E2622]" data-testid={`button-remove-${l.id}`}><Trash2 size={14} /></button>
                   </li>
                 ))}
               </ul>
-              <div className="border-t border-[#4A3B34]/10 pt-4">
-                <div className="flex justify-between text-lg"><span>Subtotal</span><span data-testid="text-bag-total">{rm(bag.total)}</span></div>
-                <button onClick={() => { bag.setOpen(false); setPreview("checkout"); }} className={`${btnCocoa} w-full mt-4`} data-testid="button-checkout">Checkout (coming soon)</button>
+              <div className="border-t border-[#2E2622]/15 pt-5">
+                <div className="flex justify-between"><span className="label">Subtotal</span><span className="text-lg" data-testid="text-bag-total">{bag.fmt(bag.total)}</span></div>
+                <button onClick={() => { bag.setOpen(false); setPreview("checkout"); }} className={`${btnDark} w-full mt-5`} data-testid="button-checkout">Checkout · not live yet</button>
               </div>
             </>
           )}
@@ -369,28 +544,25 @@ export default function Home() {
   );
 }
 
-function ProductCard({ p, i, onOpen, onAdd }: { p: Product; i: number; onOpen: () => void; onAdd: () => void }) {
+function ProductCard({ p, price, onOpen, onAdd }: { p: Product; price: string; onOpen: () => void; onAdd: () => void }) {
   const [added, setAdded] = useState(false);
   return (
-    <article className="lift group rounded-[1.6rem] bg-[#FAF6F1] p-2.5 md:p-3 h-full flex flex-col" data-testid={`card-product-${p.id}`}>
-      <button onClick={onOpen} className="relative fabric rounded-[1.2rem] p-2 md:p-3 overflow-hidden text-left" data-testid={`button-quick-${p.id}`} aria-label={`Quick look at ${p.name}`}>
-        <img src={p.image} alt={p.name} className="w-full aspect-square object-cover rounded-xl transition-transform duration-700 group-hover:scale-[1.04]" />
-        <span className={`absolute top-4 left-4 bg-[#FAF6F1]/90 rounded-full px-3 py-0.5 ${i % 2 ? "rotate-2" : "-rotate-3"}`}>
-          <Hand className="text-base md:text-lg">Lora's pick <Heart size={11} filled className="inline text-[#E8B4A8]" /></Hand>
-        </span>
+    <article className="group h-full flex flex-col" data-testid={`card-product-${p.id}`}>
+      <button onClick={onOpen} className="relative block overflow-hidden rounded-[6px] bg-[#E8DFD4]" data-testid={`button-quick-${p.id}`} aria-label={`Quick view ${p.name}`}>
+        <img src={p.image} alt={p.name} className="w-full aspect-[4/5] object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" />
+        <span className="absolute bottom-0 inset-x-0 py-3 label !text-[10px] bg-[#F7F3EE]/90 translate-y-full group-hover:translate-y-0 transition-transform duration-500 hidden md:block">Quick view</span>
       </button>
-      <div className="px-1.5 pt-3 flex-1 flex flex-col">
-        <Hand className="text-lg md:text-xl leading-tight text-[#4A3B34]/75 block">"{p.note}"</Hand>
-        <div className="mt-2 flex items-end justify-between gap-2 mt-auto pt-2">
-          <div>
-            <h3 className="font-serif text-base md:text-lg leading-tight">{p.name}</h3>
-            <div className="text-sm text-[#4A3B34]/70" data-testid={`text-price-${p.id}`}>{rm(p.price)}</div>
-          </div>
-          <button onClick={() => { onAdd(); setAdded(true); setTimeout(() => setAdded(false), 1400); }} aria-label={`Add ${p.name} to bag`}
-            className={`shrink-0 grid place-items-center w-9 h-9 rounded-full transition-all duration-300 ${added ? "bg-[#C9A66B] text-white scale-110" : "bg-[#F2D7D0] hover:bg-[#4A3B34] hover:text-[#FAF6F1]"}`} data-testid={`button-add-${p.id}`}>
-            {added ? <Heart size={15} filled /> : <Plus size={16} />}
-          </button>
+      <div className="pt-5 flex-1 flex flex-col">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-serif text-lg md:text-2xl leading-tight">{p.name}</h3>
+          <span className="text-sm md:text-base whitespace-nowrap" data-testid={`text-price-${p.id}`}>{price}</span>
         </div>
+        <p className="font-serif italic text-[#2E2622]/65 mt-1.5">{p.note}</p>
+        <div className="mt-3"><SpecList p={p} compact /></div>
+        <button onClick={() => { onAdd(); setAdded(true); setTimeout(() => setAdded(false), 1400); }} aria-label={`Add ${p.name} to bag`}
+          className={`mt-5 w-full ${btn} !px-3 !py-3 border transition-colors ${added ? "bg-[#2E2622] text-[#F7F3EE] border-[#2E2622]" : "border-[#2E2622]/25 hover:border-[#2E2622]"}`} data-testid={`button-add-${p.id}`}>
+          {added ? "Added" : "Add to bag"}
+        </button>
       </div>
     </article>
   );

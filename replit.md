@@ -1,6 +1,6 @@
 # Lora & Me
 
-A warm, personal website for an affordable everyday jewelry brand based in Malaysia.
+A personal, simple, confident website for an affordable everyday jewelry brand serving Malaysia and Singapore.
 
 ## Run & Operate
 
@@ -34,10 +34,13 @@ The first delivery is the homepage and its visual foundations for review. Do not
 
 ## User preferences
 
-- The site should feel like opening your best friend's jewelry drawer. Lora is a friendly big sister picking pieces for the customer, “Me.”
-- Use warm cream (#FAF6F1), soft blush (#F2D7D0), champagne gold (#C9A66B), and cocoa text (#4A3B34). Avoid black-and-gold luxury styling and cold minimalism.
-- Write warm, short, first-person copy from Lora. Tagline: “Little pieces, everyday you.”
-- Most customers will visit from Instagram or TikTok on their phones. Prices are in Malaysian Ringgit (RM), with editable sample products around RM 19–89.
+- Keep the homepage layout and section structure and its immersive, personal-space feeling. The brand is “personal, simple and confident,” like a stylish woman's own curated space, not a sweet little sister.
+- The style must feel editorial, calm, refined, established and trustworthy for customers in Malaysia and Singapore. Use ivory (#F7F3EE), sand/greige (#E8DFD4), espresso (#2E2622), and champagne (#B8976A) only as a fine accent; little or no blush.
+- Use larger elegant serif headings, generous whitespace, small uppercase tracked labels, clean grids and neutral natural-light close-ups. No hearts, sparkles, doodles, tilted photos or polaroid frames. Handwriting only once or twice, such as Lora's signature.
+- Write confident, minimal first-person copy from Lora, not cute or sisterly. Hero: “Little pieces, everyday you.” Supporting line: “Pieces I wear, chosen for women who know what they like.”
+- Most customers will visit from Instagram or TikTok on their phones. Support RM / SGD display with editable sample products around RM 19–89.
+- Product cards and details must clearly show material, hypoallergenic, water/tarnish resistance, and size/length. Until real catalog data is supplied these are sample specs, not verified product claims.
+- Include the requested MY/SG trust bar, explicitly placeholder reviews, gift packaging, planned payment methods, and an SSM registration placeholder. Do not present sample reviews as real or planned payments as integrated.
 - The supplied brief leaves WhatsApp number, checkout provider, and multilingual support undecided. Do not invent these details or present preview forms as live services.
 
 ## Gotchas
