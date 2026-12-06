@@ -666,6 +666,31 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
   border: none;
 }
 .home-chat-status-empty { display: none; }
+.home-lora-avatar {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid #F7EBC0;
+  border-radius: 50%;
+  background: #F8F1E6;
+  color: #582D40;
+}
+.home-lora-portrait {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  animation: lora-expression-in 200ms ease-out both;
+}
+.home-lora-initial { display: grid; place-items: center; font-weight: 500; }
+@keyframes lora-expression-in { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 768px) {
+  .home-lora-avatar { width: 48px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-lora-portrait { animation: none; }
+}
 .home-burgundy-colorway .home-chat-product {
   border-color: rgba(88, 45, 64, .14);
   background-color: #F8F1E6;
