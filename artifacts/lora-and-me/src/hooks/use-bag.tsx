@@ -4,6 +4,23 @@ import { products, type Product } from "@/data/products";
 // Local-only preview bag. Stored in this browser only; no checkout exists yet.
 export type Currency = "RM" | "SGD";
 type Line = { id: string; qty: number };
+type GiftCard = { enabled: boolean; message: string };
+function sanitizeGiftCard(value: unknown): GiftCard {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return { enabled: false, message: "" };
+  const candidate = value as Record<string, unknown>;
+  return {
+    enabled: candidate.enabled === true,
+    message: typeof candidate.message === "string" ? candidate.message.slice(0, 180) : "",
+  };
+}
+function readGiftCard() {
+  try {
+    const raw = localStorage.getItem(CARD_KEY);
+    return { card: sanitizeGiftCard(raw ? JSON.parse(raw) : null), storageAvailable: true };
+  } catch {
+    return { card: { enabled: false, message: "" }, storageAvailable: false };
+  }
+}
 interface BagCtx {
   lines: (Line & { product: Product })[];
   count: number;
@@ -16,10 +33,14 @@ interface BagCtx {
   setCurrency: (c: Currency) => void;
   priceOf: (p: Product) => number;
   fmt: (n: number) => string;
+  giftCard: GiftCard;
+  giftCardStorageAvailable: boolean;
+  setGiftCard: (card: GiftCard) => void;
 }
 const Ctx = createContext<BagCtx | null>(null);
 const KEY = "lora-me-preview-bag";
 const CUR_KEY = "lora-me-currency";
+const CARD_KEY = "lora-me-gift-card";
 
 function readBag(): Line[] {
   try {
@@ -36,11 +57,24 @@ function readBag(): Line[] {
 export function BagProvider({ children }: { children: ReactNode }) {
   const [raw, setRaw] = useState<Line[]>(readBag);
   const [open, setOpen] = useState(false);
+  const [initialCard] = useState(readGiftCard);
+  const [giftCard, setGiftCardState] = useState<GiftCard>(initialCard.card);
+  const [giftCardStorageAvailable, setGiftCardStorageAvailable] = useState(initialCard.storageAvailable);
   const [currency, setCurrency] = useState<Currency>(() => {
     try { return localStorage.getItem(CUR_KEY) === "SGD" ? "SGD" : "RM"; } catch { return "RM"; }
   });
-  useEffect(() => { localStorage.setItem(KEY, JSON.stringify(raw)); }, [raw]);
-  useEffect(() => { localStorage.setItem(CUR_KEY, currency); }, [currency]);
+  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(raw)); } catch { /* local preview can continue in memory */ } }, [raw]);
+  useEffect(() => { try { localStorage.setItem(CUR_KEY, currency); } catch { /* keep current session currency */ } }, [currency]);
+  const setGiftCard = (value: GiftCard) => {
+    const card = sanitizeGiftCard(value);
+    setGiftCardState(card);
+    try {
+      localStorage.setItem(CARD_KEY, JSON.stringify(card));
+      setGiftCardStorageAvailable(true);
+    } catch {
+      setGiftCardStorageAvailable(false);
+    }
+  };
 
   const lines = raw.map((l) => ({ ...l, product: products.find((p) => p.id === l.id)! })).filter((l) => l.product);
   const add = (id: string) =>
@@ -52,7 +86,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider value={{
-      lines, add, setQty, open, setOpen, currency, setCurrency, priceOf, fmt,
+      lines, add, setQty, open, setOpen, currency, setCurrency, priceOf, fmt, giftCard, giftCardStorageAvailable, setGiftCard,
       count: lines.reduce((s, l) => s + l.qty, 0),
       total: lines.reduce((s, l) => s + l.qty * priceOf(l.product), 0),
     }}>{children}</Ctx.Provider>

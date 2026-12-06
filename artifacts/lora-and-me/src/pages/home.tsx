@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Instagram, Menu, MessageCircle, Minus, Plus, ShoppingBag, Star, Trash2 } from "lucide-react";
+import { ArrowRight, Instagram, Menu, Minus, Plus, ShoppingBag, Star, Trash2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { INSTAGRAM_URL, moods, products, type Mood, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
+import { Link } from "wouter";
+import { ProductCard } from "@/components/product-card";
+import { GiftCardEditor } from "@/components/gift-card-editor";
+import { SiteFooter } from "@/components/site-footer";
+import { SiWhatsapp } from "react-icons/si";
 
 const base = import.meta.env.BASE_URL;
 const im = (f: string) => `${base}images/${f}`;
@@ -71,9 +76,9 @@ const Signature = ({ className = "" }: { className?: string }) => (
   <span className={className} style={{ fontFamily: "'Pinyon Script', cursive" }}>Lora</span>
 );
 
-const btn = "inline-flex items-center justify-center gap-2 rounded-[4px] px-7 py-3.5 label transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8976A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F3EE]";
-const btnDark = `${btn} bg-[#2E2622] text-[#F7F3EE] hover:bg-[#46392F]`;
-const btnLine = `${btn} border border-[#2E2622]/30 text-[#2E2622] hover:border-[#2E2622] hover:bg-[#E8DFD4]/50`;
+const btn = "inline-flex items-center justify-center gap-2 rounded-[4px] px-7 py-3.5 text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8976A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F3EE]";
+const btnDark = `${btn} bg-[#4A4D32] text-[#F7F3EE] hover:bg-[#6B6E4A]`;
+const btnLine = `${btn} border border-[#2E2622]/30 text-[#2E2622] hover:border-[#2E2622] hover:bg-[#E6E4D6]/50`;
 
 type PreviewKey = "shop" | "story" | "care" | "checkout" | "questions" | "shipping" | "contact" | "whatsapp" | "ssm";
 const previews: Record<PreviewKey, { title: string; body: string }> = {
@@ -94,52 +99,43 @@ const reviews = [
   { name: "Sample reviewer C", place: "Penang", stars: 4, text: "Placeholder review. Would comment on the packaging and gifting." },
 ];
 
-/* ---------- payment marks (planned, not integrated) ---------- */
-const PayMark = ({ children, label }: { children: ReactNode; label: string }) => (
-  <span role="img" aria-label={label} className="inline-flex items-center justify-center h-8 min-w-[54px] px-2 rounded-[4px] bg-[#F7F3EE] border border-[#2E2622]/10">{children}</span>
-);
-function PaymentMarks() {
-  return (
-    <div className="flex flex-wrap gap-2" data-testid="payment-marks">
-      <PayMark label="Visa"><span className="font-extrabold italic tracking-tight text-[#1A1F71] text-sm">VISA</span></PayMark>
-      <PayMark label="Mastercard">
-        <svg width="30" height="18" viewBox="0 0 30 18" aria-hidden><circle cx="11" cy="9" r="8" fill="#EB001B" /><circle cx="19" cy="9" r="8" fill="#F79E1B" /><path d="M15 2.7a8 8 0 0 1 0 12.6 8 8 0 0 1 0-12.6z" fill="#FF5F00" /></svg>
-      </PayMark>
-      <PayMark label="FPX"><span className="font-black text-sm tracking-tight"><span className="text-[#1B3A6B]">FP</span><span className="text-[#E0A31B]">X</span></span></PayMark>
-      <PayMark label="Touch 'n Go eWallet"><span className="flex items-center gap-1"><span className="w-4 h-4 rounded-full bg-[#005ABB] grid place-items-center text-[7px] font-bold text-white">TnG</span><span className="text-[10px] font-semibold text-[#005ABB]">eWallet</span></span></PayMark>
-      <PayMark label="GrabPay"><span className="text-[12px] font-bold text-[#00B14F]">GrabPay</span></PayMark>
-      <PayMark label="PayNow"><span className="text-[12px] font-extrabold"><span className="text-[#7B1E7A]">Pay</span><span className="text-[#2E2622]">Now</span></span></PayMark>
-    </div>
-  );
-}
-
-/* ---------- spec list ---------- */
-function SpecList({ p, compact = false }: { p: Product; compact?: boolean }) {
-  const s = p.specs;
-  const flags = [s.hypoallergenic && "Hypoallergenic", s.waterResistant && "Water-resistant", s.tarnishResistant && "Tarnish-resistant"].filter(Boolean) as string[];
-  return (
-    <div className={compact ? "text-[12px] leading-relaxed text-[#2E2622]/65" : "text-sm leading-relaxed text-[#2E2622]/75"} data-testid={`specs-${p.id}`}>
-      <div>{s.material}</div>
-      <div>{flags.join(" · ")}</div>
-      <div>Size: {s.size}</div>
-      <div className="label !text-[9px] !tracking-[.18em] text-[#B8976A] mt-1">Sample specs · pending verification</div>
-    </div>
-  );
-}
-
 /* ---------- page ---------- */
 export default function Home() {
   const bag = useBag();
   const [menu, setMenu] = useState(false);
-  const [quick, setQuick] = useState<Product | null>(null);
   const [preview, setPreview] = useState<PreviewKey | null>(null);
   const [mood, setMood] = useState<Mood>("everyday");
   const [email, setEmail] = useState("");
   const [noted, setNoted] = useState(false);
+  const [day, setDay] = useState<"Work" | "Date" | "Coffee with friends" | "Gift">("Work");
+  const [marqueePaused, setMarqueePaused] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [recipient, setRecipient] = useState("Partner");
+  const [occasion, setOccasion] = useState("Birthday");
+  const [giftBudget, setGiftBudget] = useState("80");
+
+  useEffect(() => {
+    document.title = "Lora & Me — Everyday gold, made to be worn";
+    let meta = document.querySelector('meta[name="description"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "description");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", "Everyday gold jewelry, chosen with care for Malaysia and Singapore. A local design preview from Lora & Me.");
+    const hash = window.location.hash;
+    if (!hash) return;
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      target?.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const nav: { label: string; href?: string; preview?: PreviewKey }[] = [
     { label: "Lora's picks", href: "#picks" },
-    { label: "Shop by mood", href: "#moods" },
+    { label: "Find your piece", href: "#today" },
+    { label: "Gift finder", href: "#gift-helper" },
     { label: "Moments", href: "#moments" },
     { label: "Our story", href: "#story" },
     { label: "Care & FAQ", preview: "care" },
@@ -148,6 +144,20 @@ export default function Home() {
   const moodItems = products.filter((p) => p.moods.includes(mood));
   const activeMood = moods.find((m) => m.id === mood)!;
   const price = (p: Product) => bag.fmt(bag.priceOf(p));
+  const quizIds: Record<typeof day, string[]> = {
+    Work: ["huggie-hoops", "name-bar", "pearl-drop"],
+    Date: ["pearl-drop", "layer-set", "pearl-ring"],
+    "Coffee with friends": ["stack-trio", "starry-bracelet", "sparkle-studs"],
+    Gift: ["little-heart", "pearl-bracelet", "charm-bundle"],
+  };
+  const quizProducts = quizIds[day].map((id) => products.find((p) => p.id === id)).filter((p): p is Product => !!p);
+  const occasionMood: Record<string, Mood> = { Birthday: "gift", "Thank you": "everyday", Anniversary: "date-night", "Just because": "everyday" };
+  const recipientCategories: Record<string, string[]> = { Partner: ["necklaces", "earrings"], Friend: ["earrings", "rings"], Mum: ["bracelets", "necklaces"], "For me": ["rings", "earrings"] };
+  const giftLimit = Math.max(0, Number(giftBudget) || 0);
+  const giftProducts = products.filter((p) => bag.priceOf(p) <= giftLimit).sort((a, b) => {
+    const score = (p: Product) => (p.moods.includes(occasionMood[occasion]) ? 3 : 0) + (recipientCategories[recipient].includes(p.category) ? 2 : 0) + (p.featured ? 1 : 0);
+    return score(b) - score(a) || a.id.localeCompare(b.id);
+  }).slice(0, 3);
 
   const NavItem = ({ n, onDone, className = "" }: { n: (typeof nav)[number]; onDone?: () => void; className?: string }) =>
     n.href ? (
@@ -160,13 +170,13 @@ export default function Home() {
     <div role="group" aria-label="Currency" className={`flex rounded-[4px] border border-[#2E2622]/20 overflow-hidden ${className}`}>
       {(["RM", "SGD"] as const).map((c) => (
         <button key={c} onClick={() => bag.setCurrency(c)} aria-pressed={bag.currency === c} data-testid={`button-currency-${c}`}
-          className={`label !text-[10px] px-2.5 py-1.5 transition-colors ${bag.currency === c ? "bg-[#2E2622] text-[#F7F3EE]" : "hover:bg-[#E8DFD4]"}`}>{c}</button>
+          className={`label !text-[10px] px-2.5 py-1.5 transition-colors ${bag.currency === c ? "bg-[#2E2622] text-[#F7F3EE]" : "hover:bg-[#E6E4D6]"}`}>{c}</button>
       ))}
     </div>
   );
 
   return (
-    <div className="min-h-[100dvh] bg-[#F7F3EE] text-[#2E2622] overflow-x-hidden">
+    <div className="min-h-[100dvh] bg-[#F7F3EE] text-[#2E2622] overflow-x-clip">
       {/* preview ribbon */}
       <div className="bg-[#2E2622] text-[#F7F3EE]/80 text-center label !text-[10px] py-2.5 px-4">
         Design preview · Sample products and policies · Nothing is for sale yet
@@ -178,7 +188,7 @@ export default function Home() {
           <a href="#top" className="font-serif text-[1.6rem] tracking-[.04em] font-light whitespace-nowrap" data-testid="link-logo">
             Lora <span className="italic text-[#B8976A]">&amp;</span> Me
           </a>
-          <nav className="hidden lg:flex items-center gap-8 label !text-[10.5px]">
+          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium">
             {nav.map((n) => <NavItem key={n.label} n={n} />)}
           </nav>
           <div className="flex items-center gap-1.5">
@@ -188,7 +198,7 @@ export default function Home() {
               <ShoppingBag size={18} strokeWidth={1.5} />
               {bag.count > 0 && <span className="absolute top-0.5 right-0 grid place-items-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#2E2622] text-[10px] text-[#F7F3EE]" data-testid="text-bag-count">{bag.count}</span>}
             </button>
-            <button onClick={() => setMenu(true)} aria-label="Open menu" className="lg:hidden p-2.5" data-testid="button-menu"><Menu size={20} strokeWidth={1.5} /></button>
+            <button onClick={() => setMenu(true)} aria-label="Open menu" className="xl:hidden p-2.5" data-testid="button-menu"><Menu size={20} strokeWidth={1.5} /></button>
           </div>
         </div>
       </header>
@@ -229,10 +239,35 @@ export default function Home() {
         </section>
 
         {/* TRUST BAR */}
-        <section className="border-y border-[#2E2622]/10 bg-[#E8DFD4]/60" aria-label="Sample store policies">
-          <div className="mx-auto max-w-7xl px-5 md:px-10 py-5 text-center">
+        <section className="border-y border-[#2E2622]/10 bg-[#E6E4D6]/60" aria-label="Sample store policies">
+          <div className="mx-auto max-w-7xl px-5 py-5 text-center md:px-10">
             <p className="label !text-[10.5px] leading-loose" data-testid="text-trust-bar">Free shipping in MY over RM150 · Ships to Singapore · 7-day exchange · Hypoallergenic</p>
             <button onClick={() => setPreview("shipping")} className="mt-1 text-[11px] text-[#2E2622]/55 underline underline-offset-4 hover:text-[#2E2622]" data-testid="button-trust-disclaimer">Sample policies, not yet confirmed</button>
+          </div>
+        </section>
+
+        <section className={`olive-marquee ${marqueePaused ? "marquee-paused" : ""}`} aria-label="Everyday gold, hypoallergenic, made to be worn">
+          <div className="relative flex items-center">
+            <div className="marquee-track" aria-hidden="true">
+              {Array.from({ length: 4 }).map((_, i) => <span key={i}>EVERYDAY GOLD — HYPOALLERGENIC — MADE TO BE WORN —</span>)}
+            </div>
+            <button onClick={() => setMarqueePaused((p) => !p)} aria-label={marqueePaused ? "Play collection marquee" : "Pause collection marquee"} aria-pressed={marqueePaused} className="absolute right-0 top-0 z-10 h-full bg-[#4A4D32] px-4 text-xs underline underline-offset-4">{marqueePaused ? "Play" : "Pause"}</button>
+          </div>
+        </section>
+
+        <section id="today" className="bg-[#4A4D32] py-20 text-[#F7F3EE] md:py-28">
+          <div className="mx-auto max-w-7xl px-5 md:px-10">
+            <Reveal className="grid gap-8 md:grid-cols-[.9fr_1.1fr] md:items-end">
+              <div><p className="text-[#D1BE9D]">A tiny edit, just for today</p><h2 className="mt-3 max-w-xl text-5xl leading-[1.02] md:text-7xl">Where are you going <em>today?</em></h2></div>
+              <p className="max-w-md text-lg leading-relaxed text-[#F7F3EE]/75">Tell me the plan. I’ll pull three pieces I’d reach for, no endless scrolling required.</p>
+            </Reveal>
+            <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Choose where you're going">
+              {(["Work", "Date", "Coffee with friends", "Gift"] as const).map((choice) => <button key={choice} onClick={() => setDay(choice)} aria-pressed={day === choice} className={`border px-4 py-2.5 text-sm transition-colors ${day === choice ? "border-[#F7F3EE] bg-[#F7F3EE] text-[#4A4D32]" : "border-[#F7F3EE]/35 text-[#F7F3EE] hover:border-[#D1BE9D]"}`}>{choice}</button>)}
+            </div>
+            <p className="mt-5 text-sm text-[#F7F3EE]/70" aria-live="polite">For {day.toLowerCase()} — three things I’d put on first.</p>
+            <div className="mt-7 grid grid-cols-2 gap-5 md:grid-cols-3 md:gap-8">
+              {quizProducts.map((p) => <div className="bg-[#F7F3EE] p-4 md:p-5" key={p.id}><ProductCard p={p} price={price(p)} onAdd={() => bag.add(p.id)} /></div>)}
+            </div>
           </div>
         </section>
 
@@ -249,7 +284,7 @@ export default function Home() {
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-12 md:gap-x-8 md:gap-y-16">
               {featured.map((p, i) => (
                 <Reveal key={p.id} delay={(i % 3) * 120}>
-                  <ProductCard p={p} price={price(p)} onOpen={() => setQuick(p)} onAdd={() => bag.add(p.id)} />
+                  <ProductCard p={p} price={price(p)} onAdd={() => bag.add(p.id)} />
                 </Reveal>
               ))}
             </div>
@@ -257,7 +292,7 @@ export default function Home() {
         </section>
 
         {/* MOODS */}
-        <section id="moods" className="scroll-mt-20 py-24 md:py-36 bg-[#E8DFD4]">
+        <section id="moods" className="scroll-mt-20 py-24 md:py-36 bg-[#E6E4D6]">
           <div className="mx-auto max-w-7xl px-5 md:px-10">
             <Reveal className="max-w-xl mb-14">
               <div className="label text-[#B8976A]">Shop by mood</div>
@@ -267,7 +302,7 @@ export default function Home() {
               {moods.map((m, i) => (
                 <Reveal key={m.id} delay={i * 100}>
                   <button role="tab" aria-selected={mood === m.id} onClick={() => setMood(m.id)} data-testid={`button-mood-${m.id}`} className="group w-full text-left">
-                    <div className={`aspect-[3/4] rounded-[6px] overflow-hidden ring-offset-4 ring-offset-[#E8DFD4] transition ${mood === m.id ? "ring-1 ring-[#2E2622]" : ""}`}>
+                    <div className={`aspect-[3/4] rounded-[6px] overflow-hidden ring-offset-4 ring-offset-[#E6E4D6] transition ${mood === m.id ? "ring-1 ring-[#2E2622]" : ""}`}>
                       <img src={m.image} alt="" className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]" />
                     </div>
                     <div className="pt-4 flex items-baseline justify-between gap-2">
@@ -283,15 +318,8 @@ export default function Home() {
               <div className="label mb-8">For {activeMood.label.toLowerCase()} · {moodItems.length} pieces</div>
               <div key={mood} className="flex gap-5 overflow-x-auto pb-3 snap-x">
                 {moodItems.map((p, i) => (
-                  <div key={p.id} className="rise snap-start shrink-0 w-56 md:w-64" style={{ animationDelay: `${i * 70}ms` }}>
-                    <button onClick={() => setQuick(p)} className="group block w-full text-left" data-testid={`button-mood-product-${p.id}`}>
-                      <div className="rounded-[6px] overflow-hidden aspect-square bg-[#F7F3EE]"><img src={p.image} alt={p.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div>
-                      <div className="mt-3 flex justify-between gap-2">
-                        <span className="font-serif text-lg">{p.name}</span>
-                        <span className="text-sm" data-testid={`text-mood-price-${p.id}`}>{price(p)}</span>
-                      </div>
-                    </button>
-                    <div className="mt-2"><SpecList p={p} compact /></div>
+                  <div key={p.id} className="rise snap-start w-56 shrink-0 bg-[#F7F3EE] p-4 md:w-64" style={{ animationDelay: `${i * 70}ms` }}>
+                    <ProductCard p={p} price={price(p)} onAdd={() => bag.add(p.id)} />
                   </div>
                 ))}
               </div>
@@ -350,8 +378,48 @@ export default function Home() {
           </Reveal>
         </section>
 
+        {/* GIFT HELPER */}
+        <section id="gift-helper" className="scroll-mt-20 bg-[#E6E4D6] py-20 md:py-28">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[.8fr_1.2fr] md:px-10">
+            <div>
+              <p className="text-sm text-[#6B6E4A]">A good gift, without the guesswork</p>
+              <h2 className="mt-3 text-5xl leading-tight md:text-6xl">Tell me a little <em>about her.</em></h2>
+              <p className="mt-5 max-w-md leading-relaxed text-[#2E2622]/70">I’ll keep every suggestion within your budget. Nothing’s reserved or ordered in this preview.</p>
+              <div className="mt-8 grid gap-5">
+                <label className="grid gap-2 text-sm font-medium">Who’s it for?
+                  <select value={recipient} onChange={(e) => setRecipient(e.target.value)} className="min-h-12 border border-[#2E2622]/20 bg-[#F7F3EE] px-3 font-normal outline-none focus:border-[#4A4D32]" data-testid="select-gift-recipient">
+                    {["Partner", "Friend", "Mum", "For me"].map((item) => <option key={item}>{item}</option>)}
+                  </select>
+                </label>
+                <label className="grid gap-2 text-sm font-medium">What’s the occasion?
+                  <select value={occasion} onChange={(e) => setOccasion(e.target.value)} className="min-h-12 border border-[#2E2622]/20 bg-[#F7F3EE] px-3 font-normal outline-none focus:border-[#4A4D32]" data-testid="select-gift-occasion">
+                    {["Birthday", "Thank you", "Anniversary", "Just because"].map((item) => <option key={item}>{item}</option>)}
+                  </select>
+                </label>
+                <label className="grid gap-2 text-sm font-medium">Your budget
+                  <div className="flex border border-[#2E2622]/20 bg-[#F7F3EE] focus-within:border-[#4A4D32]">
+                    <span className="px-3 py-3 text-sm text-[#2E2622]/60">{bag.currency === "SGD" ? "S$" : "RM"}</span>
+                    <input type="number" min="0" step="1" value={giftBudget} onChange={(e) => setGiftBudget(e.target.value)} className="min-h-12 w-full bg-transparent px-2 outline-none" aria-label={`Budget in ${bag.currency}`} data-testid="input-gift-budget"/>
+                  </div>
+                </label>
+              </div>
+              <div className="mt-6"><GiftCardEditor idPrefix="gift-helper"/></div>
+            </div>
+            <div className="md:pt-12">
+              <div className="flex items-end justify-between gap-5 border-b border-[#2E2622]/15 pb-5"><div><p className="text-sm text-[#6B6E4A]">Chosen with you in mind</p><h3 className="mt-2 text-3xl font-semibold">{giftProducts.length ? `${giftProducts.length} ideas under ${bag.fmt(giftLimit)}` : "A little rethink?"}</h3></div>
+                <button onClick={() => { setRecipient("Partner"); setOccasion("Birthday"); setGiftBudget("80"); bag.setGiftCard({ enabled: false, message: "" }); }} className="text-sm underline underline-offset-4" data-testid="button-reset-gift">Reset</button>
+              </div>
+              {giftProducts.length ? <div className="mt-7 grid grid-cols-2 gap-5 md:grid-cols-3 md:gap-6" aria-live="polite">{giftProducts.map((p) => <ProductCard key={p.id} p={p} price={price(p)} onAdd={() => bag.add(p.id)} />)}</div> :
+                <div className="mt-8 border border-[#2E2622]/15 bg-[#F7F3EE]/60 p-7">
+                  <p className="text-xl font-semibold">Nothing fits that amount just yet.</p><p className="mt-2 text-sm leading-relaxed text-[#2E2622]/65">Try a little more room in the budget, or reset and start again. I’ll never show something over your limit.</p>
+                  <button onClick={() => setGiftBudget("80")} className="mt-5 border-b border-[#4A4D32] pb-1 text-sm font-medium text-[#4A4D32]">Reset budget to {bag.currency === "SGD" ? "S$80" : "RM80"}</button>
+                </div>}
+            </div>
+          </div>
+        </section>
+
         {/* PACKAGING */}
-        <section id="packaging" className="scroll-mt-20 bg-[#E8DFD4]">
+        <section id="packaging" className="scroll-mt-20 bg-[#E6E4D6]">
           <div className="mx-auto max-w-7xl grid md:grid-cols-[1.3fr_1fr] items-stretch">
             <div className="relative min-h-[420px] md:min-h-[640px]">
               <Parallax src={im("v2-giftbox.jpg")} alt="Lora & Me gift box with a gold necklace inside" className="absolute inset-0" strength={0.1} />
@@ -392,9 +460,9 @@ export default function Home() {
         <section className="px-5 md:px-10 pb-24 md:pb-32">
           <Reveal className="mx-auto max-w-7xl bg-[#2E2622] text-[#F7F3EE] rounded-[6px] px-6 py-16 md:px-20 md:py-20 grid md:grid-cols-2 gap-10 items-center">
             <div>
-              <div className="label text-[#B8976A]">The weekly note</div>
-              <h2 className="text-4xl md:text-5xl mt-4 leading-tight">Get a note from Lora every week.</h2>
-              <p className="mt-5 text-[#F7F3EE]/65">New pieces and how I'm wearing them. Short.</p>
+              <div className="text-[#B8976A]">Letters from Lora</div>
+              <h2 className="text-4xl md:text-5xl mt-4 leading-tight">Good things, every so often.</h2>
+              <p className="mt-5 text-[#F7F3EE]/65">New pieces, what I’m wearing, and the occasional very good find. No noise.</p>
             </div>
             <div>
               {noted ? (
@@ -406,7 +474,7 @@ export default function Home() {
                 <form onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setNoted(true); }} className="flex flex-col sm:flex-row gap-3">
                   <label htmlFor="nl" className="sr-only">Email</label>
                   <input id="nl" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" className="flex-1 bg-transparent border-b border-[#F7F3EE]/30 px-1 py-3 text-sm outline-none placeholder:text-[#F7F3EE]/40 focus:border-[#B8976A]" data-testid="input-newsletter-email" />
-                  <button className={`${btn} bg-[#F7F3EE] text-[#2E2622] hover:bg-[#E8DFD4]`} data-testid="button-newsletter">Subscribe</button>
+                  <button className={`${btn} bg-[#F7F3EE] text-[#2E2622] hover:bg-[#E6E4D6]`} data-testid="button-newsletter">Subscribe</button>
                 </form>
               )}
               <p className="mt-4 text-xs text-[#F7F3EE]/45">Preview only. Signup is not connected yet.</p>
@@ -415,69 +483,23 @@ export default function Home() {
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#2E2622]/10 bg-[#E8DFD4]/50">
-        <div className="mx-auto max-w-7xl px-5 md:px-10 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
-          <div>
-            <div className="font-serif text-3xl font-light tracking-[.04em]">Lora <span className="italic text-[#B8976A]">&amp;</span> Me</div>
-            <p className="mt-3 text-sm text-[#2E2622]/65">Little pieces, everyday you. For Malaysia and Singapore.</p>
-          </div>
-          <div>
-            <div className="label !text-[10px] text-[#B8976A] mb-5">Shop</div>
-            <div className="flex flex-col gap-3 text-sm">{nav.slice(0, 4).map((n) => <NavItem key={n.label} n={n} />)}</div>
-          </div>
-          <div>
-            <div className="label !text-[10px] text-[#B8976A] mb-5">Help</div>
-            <div className="flex flex-col items-start gap-3 text-sm">
-              {([["Shipping & returns", "shipping"], ["Care guide", "care"], ["Contact", "contact"], ["WhatsApp (pending)", "whatsapp"]] as const).map(([l, k]) => (
-                <button key={k} onClick={() => setPreview(k)} className="hover:text-[#B8976A] transition-colors" data-testid={`button-footer-${k}`}>{l}</button>
-              ))}
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-[#B8976A]" data-testid="link-instagram-footer"><Instagram size={14} /> Instagram</a>
-            </div>
-          </div>
-          <div>
-            <div className="label !text-[10px] text-[#B8976A] mb-5">Payments</div>
-            <PaymentMarks />
-            <p className="mt-4 text-xs text-[#2E2622]/60">Planned payment options — checkout not live.</p>
-          </div>
-        </div>
-        <div className="border-t border-[#2E2622]/10">
-          <div className="mx-auto max-w-7xl px-5 md:px-10 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-[#2E2622]/55">
-            <button onClick={() => setPreview("ssm")} className="text-left hover:text-[#2E2622]" data-testid="button-footer-ssm">SSM business registration: placeholder, pending</button>
-            <span>Design preview. Products, prices and policies are samples.</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
-      {/* floating questions */}
-      <button onClick={() => setPreview("questions")} className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-[4px] bg-[#2E2622] text-[#F7F3EE] px-4 py-3 shadow-[0_14px_30px_-14px_rgba(46,38,34,.7)] hover:bg-[#46392F] transition-colors" data-testid="button-questions">
-        <MessageCircle size={16} strokeWidth={1.5} /> <span className="label !text-[10px]">Questions</span>
-      </button>
-
-      {/* quick view */}
-      <Dialog open={!!quick} onOpenChange={(o) => !o && setQuick(null)}>
-        <DialogContent className="bg-[#F7F3EE] border-none rounded-[6px] sm:rounded-[6px] p-0 overflow-hidden max-w-4xl max-h-[92dvh] overflow-y-auto">
-          {quick && (
-            <div className="grid md:grid-cols-2">
-              <img src={quick.image} alt={quick.name} className="w-full aspect-square md:aspect-auto md:h-full object-cover" />
-              <div className="p-7 md:p-10 flex flex-col">
-                <div className="label !text-[10px] text-[#B8976A] capitalize">{quick.category}</div>
-                <DialogTitle className="font-serif text-4xl font-light mt-3">{quick.name}</DialogTitle>
-                <div className="text-xl mt-3" data-testid="text-quick-price">{price(quick)}</div>
-                <DialogDescription asChild>
-                  <div className="mt-7 border-l border-[#B8976A] pl-4">
-                    <div className="label !text-[10px] text-[#2E2622]/55">Lora says</div>
-                    <p className="font-serif text-xl italic mt-1 text-[#2E2622]">{quick.note}</p>
-                  </div>
-                </DialogDescription>
-                <div className="mt-7 pt-6 border-t border-[#2E2622]/10"><SpecList p={quick} /></div>
-                <p className="mt-4 text-sm text-[#2E2622]/60 capitalize">Good for: {quick.moods.map((m) => m.replace("-", " ")).join(", ")}</p>
-                <button onClick={() => { bag.add(quick.id); setQuick(null); bag.setOpen(true); }} className={`${btnDark} mt-8`} data-testid="button-quick-add">Add to bag · preview</button>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+      {/* inline founder sample contact panel */}
+      <div className="fixed bottom-5 right-5 z-40 w-[min(340px,calc(100vw-40px))]">
+        {contactOpen && <div className="mb-3 border border-[#2E2622]/15 bg-[#F7F3EE] p-5 shadow-lg">
+          <div className="flex items-center gap-3">
+            <img src={im("lora-portrait-sample.jpg")} alt="Illustrative sample portrait, pending real founder photo" className="h-12 w-12 rounded-full object-cover"/>
+            <div><p className="font-semibold">A note from Lora</p><p className="text-xs text-[#2E2622]/55">Illustrative portrait · real photo pending</p></div>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-[#2E2622]/75">Choosing between two? Tell me what you’re wearing and I’ll point you to my pick.</p>
+          <p className="mt-3 text-xs text-[#2E2622]/65">WhatsApp isn’t set up yet. I can’t receive messages here just now.</p>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4" data-testid="link-contact-instagram"><Instagram size={15}/> Message on Instagram</a>
+        </div>}
+        <button onClick={() => setContactOpen((v) => !v)} aria-expanded={contactOpen} className="ml-auto flex items-center gap-2 rounded-[4px] bg-[#4A4D32] px-3 py-2.5 text-[#F7F3EE] shadow-md hover:bg-[#6B6E4A]" data-testid="button-questions">
+          <img src={im("lora-portrait-sample.jpg")} alt="" className="h-7 w-7 rounded-full object-cover"/> <span className="text-sm">{contactOpen ? "Close note" : "Ask me anything"}</span>{!contactOpen && <SiWhatsapp aria-label="WhatsApp, not set up yet" className="text-[#B7C3A5]"/>}
+        </button>
+      </div>
 
       {/* preview dialogs */}
       <Dialog open={!!preview} onOpenChange={(o) => !o && setPreview(null)}>
@@ -504,11 +526,12 @@ export default function Home() {
           </div>
           <SheetDescription className="text-xs">Saved in this browser only. A preview, not a real cart.</SheetDescription>
           {bag.lines.length === 0 ? (
-            <div className="flex-1 grid place-items-center text-center">
-              <div>
+            <div className="flex-1 overflow-y-auto pt-6">
+              <div className="text-center">
                 <p className="font-serif text-2xl font-light max-w-[260px]">Nothing here yet. Start with my picks.</p>
                 <a href="#picks" onClick={() => bag.setOpen(false)} className={`${btnDark} mt-7`} data-testid="button-empty-picks">See Lora's picks</a>
               </div>
+              <GiftCardEditor idPrefix="home-empty-bag"/>
             </div>
           ) : (
             <>
@@ -532,6 +555,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <GiftCardEditor idPrefix="home-bag"/>
               <div className="border-t border-[#2E2622]/15 pt-5">
                 <div className="flex justify-between"><span className="label">Subtotal</span><span className="text-lg" data-testid="text-bag-total">{bag.fmt(bag.total)}</span></div>
                 <button onClick={() => { bag.setOpen(false); setPreview("checkout"); }} className={`${btnDark} w-full mt-5`} data-testid="button-checkout">Checkout · not live yet</button>
@@ -544,26 +568,3 @@ export default function Home() {
   );
 }
 
-function ProductCard({ p, price, onOpen, onAdd }: { p: Product; price: string; onOpen: () => void; onAdd: () => void }) {
-  const [added, setAdded] = useState(false);
-  return (
-    <article className="group h-full flex flex-col" data-testid={`card-product-${p.id}`}>
-      <button onClick={onOpen} className="relative block overflow-hidden rounded-[6px] bg-[#E8DFD4]" data-testid={`button-quick-${p.id}`} aria-label={`Quick view ${p.name}`}>
-        <img src={p.image} alt={p.name} className="w-full aspect-[4/5] object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" />
-        <span className="absolute bottom-0 inset-x-0 py-3 label !text-[10px] bg-[#F7F3EE]/90 translate-y-full group-hover:translate-y-0 transition-transform duration-500 hidden md:block">Quick view</span>
-      </button>
-      <div className="pt-5 flex-1 flex flex-col">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-serif text-lg md:text-2xl leading-tight">{p.name}</h3>
-          <span className="text-sm md:text-base whitespace-nowrap" data-testid={`text-price-${p.id}`}>{price}</span>
-        </div>
-        <p className="font-serif italic text-[#2E2622]/65 mt-1.5">{p.note}</p>
-        <div className="mt-3"><SpecList p={p} compact /></div>
-        <button onClick={() => { onAdd(); setAdded(true); setTimeout(() => setAdded(false), 1400); }} aria-label={`Add ${p.name} to bag`}
-          className={`mt-5 w-full ${btn} !px-3 !py-3 border transition-colors ${added ? "bg-[#2E2622] text-[#F7F3EE] border-[#2E2622]" : "border-[#2E2622]/25 hover:border-[#2E2622]"}`} data-testid={`button-add-${p.id}`}>
-          {added ? "Added" : "Add to bag"}
-        </button>
-      </div>
-    </article>
-  );
-}

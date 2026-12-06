@@ -30,13 +30,14 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-The first delivery is the homepage and its visual foundations for review. Do not expand into full shop, product, story, FAQ, or checkout pages until the user approves the look.
+The current scope includes the homepage, occasion quiz, gift helper, and product details with pairings. Checkout remains a disconnected preview until the user confirms the real ordering setup.
 
 ## User preferences
 
-- Keep the homepage layout and section structure and its immersive, personal-space feeling. The brand is “personal, simple and confident,” like a stylish woman's own curated space, not a sweet little sister.
-- The style must feel editorial, calm, refined, established and trustworthy for customers in Malaysia and Singapore. Use ivory (#F7F3EE), sand/greige (#E8DFD4), espresso (#2E2622), and champagne (#B8976A) only as a fine accent; little or no blush.
-- Use larger elegant serif headings, generous whitespace, small uppercase tracked labels, clean grids and neutral natural-light close-ups. No hearts, sparkles, doodles, tilted photos or polaroid frames. Handwriting only once or twice, such as Lora's signature.
+- Preserve the immersive, personal-space feeling. The brand rule is “look like a boutique, talk like a best friend.” Warmth must come from content and interaction, not decoration. It is not a sweet little-sister brand.
+- The style must feel refined, established and trustworthy for customers in Malaysia and Singapore. Use ivory (#F7F3EE) for about 70% of the page, espresso (#2E2622) for text, deep olive (#4A4D32) for primary buttons, marquee and one full-width quiz highlight, olive (#6B6E4A) for hover/details, and olive mist (#E6E4D6) for the gift helper/light sections. Champagne (#B8976A) is only for thin lines and small icons.
+- Use Satoshi medium/bold for headings and navigation, Satoshi regular for body, and Instrument Serif italic for only 1–2 key words per heading. Remove most small uppercase tracked labels. Use generous whitespace, clean grids and neutral natural-light close-ups on different skin tones. No hearts, emoji, doodles, tilted photos, polaroids, bouncing, or automatic pop-ups.
+- Make the experience conversational with an occasion quiz, revealable Lora notes, product pairings, honest fit information, a recipient/budget/occasion gift helper with optional handwritten card, inline add-to-bag feedback, “Ask me anything” contact, and “Letters from Lora.”
 - Write confident, minimal first-person copy from Lora, not cute or sisterly. Hero: “Little pieces, everyday you.” Supporting line: “Pieces I wear, chosen for women who know what they like.”
 - Most customers will visit from Instagram or TikTok on their phones. Support RM / SGD display with editable sample products around RM 19–89.
 - Product cards and details must clearly show material, hypoallergenic, water/tarnish resistance, and size/length. Until real catalog data is supplied these are sample specs, not verified product claims.
