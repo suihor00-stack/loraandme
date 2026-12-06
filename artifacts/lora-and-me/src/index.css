@@ -485,3 +485,65 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
   }
 }
 @keyframes home-scroll-in { from { opacity: .85; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Drawer edit: map the photo to a quiet, numbered product index. */
+.home-hotspot-marker {
+  position: relative;
+  display: inline-grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+}
+.home-hotspot-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(74,77,50,.36);
+  border-radius: 999px;
+  background: #F8F1E6;
+  box-shadow: 0 1px 8px rgba(34,32,22,.24);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.home-hotspot-number {
+  position: absolute;
+  left: calc(100% + 3px);
+  top: -2px;
+  color: #F8F1E6;
+  font: 500 9px/1 'Satoshi', sans-serif;
+  text-shadow: 0 1px 4px rgba(28,29,21,.8);
+}
+.home-hotspot.is-highlighted .home-hotspot-dot {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 5px rgba(248,241,230,.25), 0 1px 8px rgba(34,32,22,.25);
+}
+.home-drawer-list-item.is-highlighted,
+.home-drawer-list-item:hover {
+  border-bottom-color: rgba(74,77,50,.35);
+  color: #4A4D32;
+}
+.home-drawer-list-item.is-highlighted .home-drawer-list-cue,
+.home-drawer-list-item:hover .home-drawer-list-cue { opacity: 1; }
+.home-drawer-list-cue { opacity: .6; transition: opacity .18s ease; }
+@keyframes drawer-marker-breathe {
+  0%, 100% { box-shadow: 0 1px 8px rgba(34,32,22,.24); }
+  50% { box-shadow: 0 0 0 4px rgba(248,241,230,.3), 0 1px 8px rgba(34,32,22,.24); }
+}
+.home-hotspot:not(.is-highlighted) .home-hotspot-dot { animation: drawer-marker-breathe 3.4s ease-in-out infinite; }
+.home-drawer-photo { grid-column: 1; }
+@media (max-width: 767px) {
+  .home-hotspot-card { width: min(100%, 340px); max-width: 340px; }
+}
+
+/* A conversational voice, with the olive setting kept as the room around it. */
+.home-chat-bubble { border-radius: 3px 18px 18px 18px; }
+.home-chat-user-bubble { border-radius: 18px 3px 18px 18px; }
+.home-chat-window { width: 100%; }
+.site-header-home { min-height: 48px; }
+.site-header-home > div { min-height: 48px; }
+@media (min-width: 768px) {
+  .site-header-home { min-height: 62.4px; }
+  .site-header-home > div { min-height: 62.4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hotspot-dot { animation: none !important; }
+}

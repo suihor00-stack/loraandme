@@ -1,0 +1,21 @@
+.home-hero-logo.hero-handwriting {
+  animation: none;
+  clip-path: none;
+}
+.hero-pen-stroke {
+  animation-name: hero-pen-write;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes hero-pen-write {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  0.1% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pen-stroke {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

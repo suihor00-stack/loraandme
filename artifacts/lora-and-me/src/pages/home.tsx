@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader, BagPanel } from "@/components/site-header";
 import { DrawerEdit } from "@/components/home/drawer-edit";
 import { GoingOutChat } from "@/components/home/going-out-chat";
+import { HeroWordmark } from "@/components/home/hero-wordmark";
 
 const base = import.meta.env.BASE_URL;
 const image = (file: string) => `${base}images/${file}`;
@@ -37,12 +38,7 @@ export default function Home() {
         <img src={image("v2-wide.jpg")} alt="A close, sunlit view of everyday gold jewellery being worn" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(27,31,21,.54),rgba(27,31,21,.12)_74%),linear-gradient(0deg,rgba(27,31,21,.38),transparent_70%)]"/>
         <div className="home-hero-content w-full px-5 pb-[10svh] pt-36 sm:px-9 md:px-[8vw]">
-          <img
-            src={`${base}brand/logo-stacked-ivory.svg`}
-            alt="Lora & Me"
-            data-testid="img-hero-logo"
-            className="home-hero-logo block h-auto w-[88vw] max-w-[980px] origin-left"
-          />
+          <HeroWordmark/>
           <div className="home-hero-copy mt-5 max-w-3xl sm:mt-7">
             <h1 className="text-[clamp(1.4rem,3.1vw,2.8rem)] font-medium leading-tight tracking-[-.035em]">Jewellery for being you.</h1>
             <a href="#drawer" className="mt-6 inline-flex min-h-12 items-center gap-8 border border-[#F7F3EE]/75 px-5 text-sm text-[#F7F3EE] transition-colors hover:bg-[#F7F3EE] hover:text-[#2E2622] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1BE9D]" data-testid="link-open-drawer">
@@ -64,7 +60,7 @@ export default function Home() {
 
         <div className="mt-12 pl-5 md:mt-16 md:pl-[10vw]">
           <div className="mb-5 flex items-end justify-between gap-4 pr-5 md:pr-[8vw]">
-            <h3 className="text-xl tracking-[-.025em] md:text-2xl">Keep these close</h3>
+            <h3 className="text-xl tracking-[-.025em] md:text-2xl">Lora's picks</h3>
             <Link href="/shop" className="inline-flex shrink-0 items-center gap-2 border-b border-[#4A4D32]/45 pb-1 text-sm hover:border-[#4A4D32]" data-testid="link-shop-all">Shop all <ArrowRight size={14}/></Link>
           </div>
           <div className="home-product-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 pr-5 md:gap-6 md:pr-[8vw]" aria-label="Lora's favourite pieces">
