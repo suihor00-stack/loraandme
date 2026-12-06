@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Lora & Me"
+description = "A warm, personal homepage for Lora & Me, an affordable Malaysian everyday jewelry brand. Homepage-first design review with editable sample products priced in RM."
+version = "1.0.0"
+id = "artifacts/lora-and-me"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22020
+
+[services.development]
+run = "pnpm --filter @workspace/lora-and-me run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lora-and-me", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lora-and-me/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22020"
+BASE_PATH = "/"
