@@ -9,6 +9,6 @@ Lora & Me's desired balance is approximately 70% refined sophistication and 30% 
 
 **How to apply:** Keep palette exploration colour-only. Preserve layout, typography, photography, spacing, copy, components and functionality unless the user explicitly requests otherwise.
 
-**Authorised exception:** The user authorised the campaign slot between the recommendations and Lora's note, and subsequently requested replacing its full-width banner with “A day with Lora.” This does not authorise restoring the old Brand Statement, Gift Finder or Moments sections.
+**Authorised exception:** The user explicitly authorised restoring the full-width campaign banner between the recommendations and Lora's note, using “Put it on in the morning. Forget it's there.” This is the only authorised restored section; Brand Statement, Gift Finder and Moments must remain absent.
 
-**Why:** The user has explicitly limited each refinement to named areas rather than reopening the broader homepage design.
+**Why:** The user wants photography to separate the consecutive wine, butter and wine blocks without reopening the broader homepage design.
