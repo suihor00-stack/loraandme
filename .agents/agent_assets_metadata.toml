@@ -56,3 +56,45 @@ mtime_ms = 1796620604809
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/834697f4-bd5e-4812-9038-bb4a0b9a8c12/80ab4b0a-da67-4e35-b63e-65d0279452e0"
 storage_version_token = "1796620640807679"
 content_type = "image/png"
+
+[[outputs]]
+id = "ino9-0mvdBKeyfoN8Llmo"
+uri = "file://generated-artifacts/drawer-editorial/desktop-selected.jpg"
+type = "image"
+title = "Drawer — selected on desktop"
+description = "The selected Mini Huggie Hoops remain visible beneath a soft spotlight, with an anchored product popover and synchronised index."
+logical_id = "58a26e34-039d-4800-8eee-d6f97bf8e97b"
+content_hash = "sha256:070aad222ba5a877dadb21cc666869f1450ad1fe92f97bc3368959f0062597e0"
+size = 229687
+mtime_ms = 1796624622558
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/58a26e34-039d-4800-8eee-d6f97bf8e97b/9af51704-e36b-49a5-93a0-502fdcd271f6"
+storage_version_token = "1796624669992029"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "xTcx3icA-5EKW5FaSqNOH"
+uri = "file://generated-artifacts/drawer-editorial/mobile-selected.jpg"
+type = "image"
+title = "Drawer — selected on mobile"
+description = "A non-modal product sheet keeps the jewellery and other hotspots visible and interactive."
+logical_id = "d42b1540-1f0a-4cd4-8935-7902d6cf31da"
+content_hash = "sha256:592aa393327ed14312d6b64bc34d14675faed6651e954008938969e8ccd45372"
+size = 70162
+mtime_ms = 1796624623166
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/d42b1540-1f0a-4cd4-8935-7902d6cf31da/4329278b-f8c8-4f63-9d07-bc3ab7e4e6b6"
+storage_version_token = "1796624671393392"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "dvh0smPdessutuJZJkx4X"
+uri = "file://generated-artifacts/drawer-editorial/drawer-state-review.html"
+type = "html"
+title = "Drawer — all desktop and mobile states"
+description = "Open the default, hover or focus, selected, switched-product and closed screenshots. Includes verification notes."
+logical_id = "935bbca6-1584-4f6c-82e7-75a17de0943d"
+content_hash = "sha256:6021fe3f255da6d861b8757d525701da0346969caf6f60b381980eccc1fbbfcd"
+size = 4107729
+mtime_ms = 1796624623394
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/935bbca6-1584-4f6c-82e7-75a17de0943d/df860bf8-eac3-4d87-abd2-30719affb4e1"
+storage_version_token = "1796624672727876"
+content_type = "text/html"

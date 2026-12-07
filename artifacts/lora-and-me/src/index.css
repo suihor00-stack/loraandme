@@ -684,7 +684,9 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
   overflow: visible;
   transition: transform 200ms ease, background-color 200ms ease;
 }
-.home-chat-choice::before {
+.home-chat-choice::before,
+.home-drawer-image .home-hotspot-marker::before,
+.home-drawer-image .drawer-discovery-glint {
   content: "";
   position: absolute;
   z-index: -2;
