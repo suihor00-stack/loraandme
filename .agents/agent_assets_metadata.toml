@@ -28,3 +28,31 @@ mtime_ms = 1796619642086
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/240bdf25-692f-4a0d-81c9-fabb8ab325ca/445a977e-f9c8-498d-a6cb-17ff02967c6a"
 storage_version_token = "1796619708670663"
 content_type = "image/png"
+
+[[outputs]]
+id = "BuLfxVYBPYEFnjqM6j22j"
+uri = "file://generated-artifacts/chat-fixes/desktop.png"
+type = "image"
+title = "Chat fixes — desktop"
+description = "Date reply showing the unchanged welcome avatar, wink reply avatar, two-line heading and three product-photo cards."
+logical_id = "175b60a7-bf88-4b08-a402-0f3137836a62"
+content_hash = "sha256:9db7844f6f55032010cef094f839ae33b94bc9696b4cc390c166cd476a3d3a50"
+size = 361722
+mtime_ms = 1796620603181
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/175b60a7-bf88-4b08-a402-0f3137836a62/42e73abd-c560-4610-81c8-514836cd0d0f"
+storage_version_token = "1796620639556262"
+content_type = "image/png"
+
+[[outputs]]
+id = "KP3JjowAgSecjZd3Pmp9a"
+uri = "file://generated-artifacts/chat-fixes/mobile.png"
+type = "image"
+title = "Chat fixes — mobile"
+description = "Full chat section at 402px, including the opening messages, Date reply and all three recommendation cards."
+logical_id = "834697f4-bd5e-4812-9038-bb4a0b9a8c12"
+content_hash = "sha256:a2df49a18bf28504d23428ba937e5bf474c2abaf388de1d63995349776be21cd"
+size = 150181
+mtime_ms = 1796620604809
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/834697f4-bd5e-4812-9038-bb4a0b9a8c12/80ab4b0a-da67-4e35-b63e-65d0279452e0"
+storage_version_token = "1796620640807679"
+content_type = "image/png"

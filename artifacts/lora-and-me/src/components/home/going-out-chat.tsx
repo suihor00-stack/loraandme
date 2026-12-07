@@ -16,13 +16,13 @@ const occasionExpressions: Record<Occasion, LoraExpression> = {
 };
 const suggestions: Record<Plan, { line: string; products: { id: string; image: string }[] }> = {
   Work: { line: "Let’s keep it polished and easy. I have a few pieces in mind for you.", products: [
-    { id: "dome-ring", image: "v2-hand.jpg" }, { id: "pearl-bracelet", image: "v2-wrist.jpg" }, { id: "name-bar", image: "p-necklace.jpg" },
+    { id: "dome-ring", image: "v2-p-rings.jpg" }, { id: "pearl-bracelet", image: "v2-p-bracelet.jpg" }, { id: "name-bar", image: "v2-p-necklace.jpg" },
   ] },
   Date: { line: "Ooh, a date! A little sparkle sounds right.", products: [
-    { id: "pearl-ring", image: "p-rings.jpg" }, { id: "charm-bundle", image: "p-bracelet.jpg" }, { id: "pearl-drop", image: "p-earrings.jpg" },
+    { id: "pearl-ring", image: "v2-p-rings.jpg" }, { id: "charm-bundle", image: "p-bracelet.jpg" }, { id: "pearl-drop", image: "v2-p-earrings.jpg" },
   ] },
   "Coffee with friends": { line: "Cute and effortless? I’ve got you.", products: [
-    { id: "huggie-hoops", image: "p-earrings.jpg" }, { id: "little-heart", image: "p-necklace.jpg" }, { id: "stack-trio", image: "p-rings.jpg" },
+    { id: "huggie-hoops", image: "p-earrings.jpg" }, { id: "little-heart", image: "v2-p-necklace.jpg" }, { id: "stack-trio", image: "v2-p-rings.jpg" },
   ] },
 };
 
@@ -94,13 +94,13 @@ export function GoingOutChat() {
   return <section ref={section} id="today" className="home-chat home-scroll-reveal scroll-mt-12 overflow-hidden bg-[#4A4D32] py-14 text-[#F7F3EE] md:py-24" data-testid="section-going-out-chat">
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 md:grid-cols-[.65fr_1.35fr] md:gap-12 md:px-[8vw]">
       <div className="home-chat-intro md:pt-8">
-        <h2 className="max-w-[11ch] text-4xl leading-[.96] tracking-[-.04em] md:text-6xl">Where are you going <em>today?</em></h2>
-        <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#F7F3EE]/65">I’m Lora, your virtual jewellery guide.</p>
+        <h2 className="home-chat-heading text-4xl tracking-[-.04em] md:text-6xl"><span>Where are you</span><span>going <em>today?</em></span></h2>
+        <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#F7F3EE]/65">Pick a plan. I'll find three pieces for it.</p>
       </div>
       <motion.div initial={false} animate={{ height: panelHeight ?? "auto" }} transition={{ duration: reducedMotion ? 0 : .35, ease: "easeInOut" }} className="home-chat-window min-w-0 self-start overflow-hidden p-4 sm:p-7 md:p-8" aria-label="Chat with Lora" data-state={choice ? "expanded" : "compact"}>
         <div ref={conversation} className="flex flex-col items-start gap-4">
           {openingStage > 0 && <div className="flex max-w-[92%] items-start gap-3 sm:max-w-[80%]">
-            <LoraAvatar expression={choice ? occasionExpressions[choice] : "welcome"} testId="img-chat-lora-avatar"/>
+            <LoraAvatar expression="welcome" testId="img-chat-lora-avatar"/>
             <div className="flex min-w-0 flex-col items-start gap-3" aria-live="polite" aria-relevant="additions text">
               {openingStage >= 2 && <p className="home-chat-bubble max-w-full bg-[#F8F1E6] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px]" data-testid="text-chat-lora-greeting">Hi, I'm Lora — your jewellery bestie.</p>}
               {openingStage < 3 ? <TypingIndicator/> : <p className="home-chat-bubble max-w-full bg-[#F8F1E6] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px]" data-testid="text-chat-lora-opening">Where are you going today?</p>}
@@ -113,14 +113,14 @@ export function GoingOutChat() {
           {choice && <p className={`home-chat-user-bubble ml-auto max-w-[85%] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px] ${choice === "Date" ? "bg-[#D9B1B3]" : "bg-[#70451F] text-[#F8F1E6]"}`} data-testid="text-chat-user-choice">{choice}</p>}
           <div className={`w-full ${choice ? "min-h-8" : "home-chat-status-empty"}`} aria-live="polite" aria-atomic="true" data-testid="status-chat-reply">
             {choice === "Gift" && <div className="flex max-w-[92%] items-start gap-3 sm:max-w-[80%]">
-              <LoraAvatar expression="idea" testId="img-chat-lora-result"/>
+              <LoraAvatar expression={occasionExpressions.Gift} testId="img-chat-lora-result"/>
               <p className="home-chat-bubble max-w-full bg-[#F8F1E6] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px]" data-testid="text-chat-lora-reply">
                 A little something thoughtful. <Link href="/gift-guide" className="underline underline-offset-4" data-testid="link-chat-gift-guide">Let’s find it.</Link>
               </p>
             </div>}
             {reply && <div className="home-chat-reply">
               <div className="flex max-w-[92%] items-start gap-3 sm:max-w-[80%]">
-                <LoraAvatar expression="idea" testId="img-chat-lora-result"/>
+                <LoraAvatar expression={occasionExpressions[reply]} testId="img-chat-lora-result"/>
                 <p className="home-chat-bubble max-w-full bg-[#F8F1E6] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px]" data-testid="text-chat-lora-reply">{suggestions[reply].line}</p>
               </div>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3" data-testid="list-chat-recommendations">
