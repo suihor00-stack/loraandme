@@ -627,14 +627,35 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
 .home-burgundy-colorway .home-hotspot:focus-visible {
   outline-color: #582D40;
 }
-.home-burgundy-colorway [data-testid="link-open-drawer"] {
+.home-hero .home-hero-cta {
+  background-color: transparent;
+  border: 1px solid #F8F1E6;
+  color: #F8F1E6;
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+.home-hero .home-hero-cta:hover {
   background-color: #F7EBC0;
   border-color: #F7EBC0;
   color: #582D40;
 }
-.home-burgundy-colorway [data-testid="link-open-drawer"]:hover {
-  background-color: #F8F1E6;
-  border-color: #F8F1E6;
+.home-hero .home-hero-cta svg {
+  transition: transform 300ms ease;
+}
+.home-hero .home-hero-cta:hover svg {
+  transform: translate(3px, 3px);
+}
+.home-hero .home-hero-cta:focus-visible {
+  outline: 2px solid #F8F1E6;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero .home-hero-cta,
+  .home-hero .home-hero-cta svg {
+    transition: none;
+  }
+  .home-hero .home-hero-cta:hover svg {
+    transform: none;
+  }
 }
 .home-burgundy-colorway .home-chat {
   background-color: #582D40;

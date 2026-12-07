@@ -53,8 +53,12 @@ export default function Home() {
           <HeroWordmark/>
           <div className="home-hero-copy mt-5 max-w-3xl sm:mt-7">
             <h1 className="text-[clamp(1.4rem,3.1vw,2.8rem)] font-medium leading-tight tracking-[-.035em]">Jewellery for being you.</h1>
-            <a href="#drawer" className="mt-6 inline-flex min-h-12 items-center gap-8 border border-[#F7F3EE]/75 px-5 text-sm text-[#F7F3EE] transition-colors hover:bg-[#F7F3EE] hover:text-[#2E2622] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1BE9D]" data-testid="link-open-drawer">
-              Open my drawer <ArrowDownRight size={16} strokeWidth={1.5}/>
+            <a href="#drawer" className="home-hero-cta mt-6 inline-flex min-h-12 items-center gap-8 border px-5 text-sm" data-testid="link-open-drawer">
+              <span className="relative">
+                <span className="invisible" aria-hidden="true">Open my drawer</span>
+                <span className="absolute inset-0">Take a peek</span>
+              </span>
+              <ArrowDownRight size={16} strokeWidth={1.5} aria-hidden="true"/>
             </a>
           </div>
         </div>
