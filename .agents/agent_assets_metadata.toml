@@ -98,3 +98,31 @@ mtime_ms = 1796624623394
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/935bbca6-1584-4f6c-82e7-75a17de0943d/df860bf8-eac3-4d87-abd2-30719affb4e1"
 storage_version_token = "1796624672727876"
 content_type = "text/html"
+
+[[outputs]]
+id = "ZwG09BIPzRmVTkAWDm5uV"
+uri = "file://generated-artifacts/picks-editorial/desktop.jpg"
+type = "image"
+title = "Lora’s picks — desktop"
+description = "Spacious 3.3-card browsing layout with the editorial heading, aligned prices and minimal outline arrows."
+logical_id = "4ebc5660-66c8-40b6-a8b9-c71c8ab9fcd4"
+content_hash = "sha256:2a3f35b6ef722a2b57598b0f1011b75cc2a7e0215878ef1634b306ae111b7a90"
+size = 107890
+mtime_ms = 1796626182574
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/4ebc5660-66c8-40b6-a8b9-c71c8ab9fcd4/3b694ae8-82ea-4d2b-b779-4a385042d557"
+storage_version_token = "1796626415376399"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "0-nzDrqSMuPZLMuiBJor5"
+uri = "file://generated-artifacts/picks-editorial/mobile.jpg"
+type = "image"
+title = "Lora’s picks — mobile"
+description = "Approximately 1.7 cards at 402px, with touch scrolling and a visible View piece action."
+logical_id = "c2366552-6803-4d24-a1b7-260ad0b79ecc"
+content_hash = "sha256:18d0b5c151306dc28dba0be0d2d8f0cd6f4f0f730188dd72579960aa0195d32b"
+size = 55922
+mtime_ms = 1796626358218
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/c2366552-6803-4d24-a1b7-260ad0b79ecc/68ea6bd5-1f3b-48bf-9f05-f45f9634d018"
+storage_version_token = "1796626416632374"
+content_type = "image/jpeg"

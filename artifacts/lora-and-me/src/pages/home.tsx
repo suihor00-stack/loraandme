@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
-import { Link } from "wouter";
 import { products, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,6 +7,7 @@ import { SiteHeader, BagPanel } from "@/components/site-header";
 import { DrawerEdit } from "@/components/home/drawer-edit";
 import { GoingOutChat } from "@/components/home/going-out-chat";
 import { HeroWordmark } from "@/components/home/hero-wordmark";
+import { LorasPicks } from "@/components/home/loras-picks";
 
 const base = import.meta.env.BASE_URL;
 const image = (file: string) => `${base}images/${file}`;
@@ -67,18 +67,7 @@ export default function Home() {
         </div>
         <DrawerEdit imageSrc={image("drawer.jpg")} price={price} add={bag.add}/>
 
-          <div className="home-picks mt-12 pl-5 md:mt-16 md:pl-[10vw]">
-          <div className="mb-5 flex items-end justify-between gap-4 pr-5 md:pr-[8vw]">
-            <h3 className="text-xl tracking-[-.025em] md:text-2xl">Lora's picks</h3>
-            <Link href="/shop" className="inline-flex shrink-0 items-center gap-2 border-b border-[#4A4D32]/45 pb-1 text-sm hover:border-[#4A4D32]" data-testid="link-shop-all">Shop all <ArrowRight size={14}/></Link>
-          </div>
-          <div className="home-product-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 pr-5 md:gap-6 md:pr-[8vw]" aria-label="Lora's favourite pieces">
-            {featured.map((product) => <Link key={product.id} href={`/products/${product.id}`} className="home-rail-product group w-[42vw] max-w-[250px] shrink-0 snap-start md:w-[22vw]" data-testid={`card-home-product-${product.id}`}>
-              <img src={product.image} alt={product.name} className="aspect-[4/5] w-full object-cover transition-opacity duration-300 group-hover:opacity-90"/>
-              <div className="mt-3 flex items-baseline justify-between gap-2"><span className="text-sm leading-snug">{product.name}</span><span className="shrink-0 text-xs text-[#2E2622]/65">{price(product)}</span></div>
-            </Link>)}
-          </div>
-        </div>
+        <LorasPicks products={featured} price={price}/>
       </section>
 
       <GoingOutChat/>
