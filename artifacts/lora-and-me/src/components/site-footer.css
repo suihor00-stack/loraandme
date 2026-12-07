@@ -219,51 +219,13 @@
 }
 
 .refined-footer .footer-payment-mark {
-  display: inline-flex;
-  min-height: 20px;
-  align-items: center;
-  justify-content: center;
-  color: var(--footer-ivory);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.refined-footer .footer-payment-mark.visa {
-  font-size: 15px;
-  font-style: italic;
-  letter-spacing: -0.07em;
-}
-
-.refined-footer .footer-payment-mark.mastercard {
-  position: relative;
-  width: 31px;
-}
-
-.refined-footer .footer-payment-mark.mastercard::before,
-.refined-footer .footer-payment-mark.mastercard::after {
-  width: 15px;
-  height: 15px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  content: "";
-}
-
-.refined-footer .footer-payment-mark.mastercard::after {
-  margin-left: -5px;
-}
-
-.refined-footer .footer-payment-mark.fpx {
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.refined-footer .footer-payment-mark.tng,
-.refined-footer .footer-payment-mark.grabpay,
-.refined-footer .footer-payment-mark.paynow {
-  font-size: 11px;
+  display: block;
+  flex: 0 0 auto;
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
 }
 
 .refined-footer .footer-preview-note {
