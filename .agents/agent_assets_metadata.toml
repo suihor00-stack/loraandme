@@ -126,3 +126,45 @@ mtime_ms = 1796626358218
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/c2366552-6803-4d24-a1b7-260ad0b79ecc/68ea6bd5-1f3b-48bf-9f05-f45f9634d018"
 storage_version_token = "1796626416632374"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "8FLmbSewm7WYBHyNxXIHz"
+uri = "file://generated-artifacts/day-note/desktop.jpg"
+type = "image"
+title = "Lora’s note and daily moments — desktop"
+description = "Four edge-to-edge daily photos followed by the two-line quote, avatar signature and aligned email signup."
+logical_id = "00e847dd-0025-472a-b80f-4071c82c7c72"
+content_hash = "sha256:a54f379856f244f10d8daf68ea938800da1a9d599a8182113cb6a54efbf33e84"
+size = 221529
+mtime_ms = 1796629618191
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/00e847dd-0025-472a-b80f-4071c82c7c72/cc5ecaa9-2800-410b-81c9-681780841b9b"
+storage_version_token = "1796629669473844"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "2BoZtzXE4LTtLNaBUjJIX"
+uri = "file://generated-artifacts/day-note/mobile.jpg"
+type = "image"
+title = "Lora’s note and daily moments — mobile"
+description = "Swipeable 1.3-photo strip, exact two-line quote and aligned email signup at 402px."
+logical_id = "8fbe563d-1a54-4c3d-866d-09194730d7e0"
+content_hash = "sha256:e4da72eec6f41206eeabc656605e84325e94f4b931c8735de3a8e4f9d2801a52"
+size = 75990
+mtime_ms = 1796629618811
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/8fbe563d-1a54-4c3d-866d-09194730d7e0/10ac022e-c618-41cc-afdc-19a740ddd976"
+storage_version_token = "1796629670766579"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "4Wdl0c3pXztlwCp6FNEDJ"
+uri = "file://generated-artifacts/day-note/mobile-product-panel.jpg"
+type = "image"
+title = "Shoppable daily photo — mobile"
+description = "Accessible product panel with current-currency prices and working Add to bag controls. Photography and styling are clearly marked as placeholders."
+logical_id = "a36b83bd-34e3-4109-8e6f-f3da6a249d51"
+content_hash = "sha256:375328cd2023c4ac51927c7c73cf29ca19d27ed34f8840e8bf118f158c3da9da"
+size = 46350
+mtime_ms = 1796629619259
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/a36b83bd-34e3-4109-8e6f-f3da6a249d51/3973579e-b7d4-4132-a5f2-8502d6d3c035"
+storage_version_token = "1796629672049420"
+content_type = "image/jpeg"
