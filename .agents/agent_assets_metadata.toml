@@ -182,3 +182,45 @@ mtime_ms = 1796631106446
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/cfac7389-53d9-4441-a3d9-3ddde3283780/d1a5c2ce-3a91-496f-9063-104358704703"
 storage_version_token = "1796631244618438"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "FMZAbTfRCj-9Ay1eL6fxU"
+uri = "file://generated-artifacts/editorial-restraint/desktop.jpg"
+type = "image"
+title = "Refined sections — desktop"
+description = "Photo-only campaign followed by the balanced two-line quote and 55:45 newsletter layout."
+logical_id = "bc6f8d9e-ba93-412b-a9ca-c17872904716"
+content_hash = "sha256:2783a7eb0e58c5a814bb8e68c0d459fb0a1fd6f1b987455e4d9793f62e63008f"
+size = 127316
+mtime_ms = 1796632214270
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/bc6f8d9e-ba93-412b-a9ca-c17872904716/d80e010f-a8ba-4352-8fed-53a9181e0580"
+storage_version_token = "1796632263927391"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "1XASG6L5CnUfIzP039cMC"
+uri = "file://generated-artifacts/editorial-restraint/quote-mobile.jpg"
+type = "image"
+title = "Quote and newsletter — mobile"
+description = "Consistent italic quote, subtle original signature and reduced vertical whitespace."
+logical_id = "b8def566-eab0-4979-8020-cc832a94f2d5"
+content_hash = "sha256:d27b4e2ae82ef968125b81c65c7e32633e444edd89debeaf9238215a760481ae"
+size = 31231
+mtime_ms = 1796632216050
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/b8def566-eab0-4979-8020-cc832a94f2d5/c68be21a-1c61-48f3-8166-9ca25cc785d6"
+storage_version_token = "1796632265246413"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "3ljIDW20TpRgtMgn_Tx2X"
+uri = "file://generated-artifacts/editorial-restraint/campaign-mobile.jpg"
+type = "image"
+title = "Photographic campaign — mobile"
+description = "Current photograph without overlay text or dark gradient; necklace remains visible."
+logical_id = "d9d3c594-5f9a-417e-9d96-0586dc6607c0"
+content_hash = "sha256:348464c8d00b7f1d8ccc59af4a0246fab6daaa5afe1ca50074662e0f7c0de21c"
+size = 43172
+mtime_ms = 1796632217794
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/d9d3c594-5f9a-417e-9d96-0586dc6607c0/4b281e88-0b09-4585-b64f-e73712a42a54"
+storage_version_token = "1796632266564056"
+content_type = "image/jpeg"

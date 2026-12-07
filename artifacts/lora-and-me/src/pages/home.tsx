@@ -76,17 +76,16 @@ export default function Home() {
 
       <CampaignBanner/>
 
-      <section id="story" className="home-closing home-scroll-reveal scroll-mt-16 relative overflow-hidden px-5 py-16 md:px-[10vw] md:py-28" data-testid="section-closing">
+      <section id="story" className="home-closing home-scroll-reveal scroll-mt-16 relative overflow-hidden px-5 md:px-[10vw]" data-testid="section-closing">
         <div className="closing-grid">
           <div>
             <blockquote className="closing-quote">
-              <span className="closing-opening">Wear what feels like</span>
-              <em className="closing-you">you.</em>
+              <span className="closing-opening">Wear what feels like you.</span>
               <span className="closing-last-line">The rest can wait.</span>
             </blockquote>
             <div className="closing-signoff">
               <span className="closing-love">Love,</span>
-              <img src={`${base}brand/signature-lora-wine.svg`} alt="Lora" width="83" height="36" className="closing-signature"/>
+              <img src={`${base}brand/signature-lora-wine.svg`} alt="Lora" width="74" height="32" className="closing-signature"/>
             </div>
           </div>
           <div className="closing-newsletter">
