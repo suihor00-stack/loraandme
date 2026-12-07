@@ -22,12 +22,31 @@ function PaymentMarks() {
         </filter>
       </defs>
     </svg>
-    <SiVisa className="footer-payment-visa" viewBox="0 8 24 8" role="img" aria-label="Visa"/>
-    <SiMastercard className="footer-payment-mastercard" viewBox="0 4 24 16" role="img" aria-label="Mastercard"/>
-    <span role="img" aria-label="FPX" className="footer-payment-mask footer-payment-fpx" style={{ maskImage: `url("${paymentAsset("fpx-white.png")}")` }}/>
-    <img className="footer-payment-mark footer-payment-tng" src={paymentAsset("tng-ewallet.svg")} alt="Touch ’n Go eWallet"/>
-    <span role="img" aria-label="GrabPay" className="footer-payment-mask footer-payment-grabpay" style={{ maskImage: `url("${paymentAsset("grabpay-white.svg")}")` }}/>
-    <img className="footer-payment-mark footer-payment-paynow" src={paymentAsset("paynow.svg")} alt="PayNow"/>
+    <span className="footer-payment-chip">
+      <SiVisa className="footer-payment-visa" viewBox="0 8 24 8" role="img" aria-label="Visa"/>
+    </span>
+    <span className="footer-payment-chip">
+      <SiMastercard className="footer-payment-mastercard" viewBox="0 4 24 16" role="img" aria-label="Mastercard"/>
+    </span>
+    <span className="footer-payment-chip">
+      <span role="img" aria-label="FPX" className="footer-payment-mask footer-payment-fpx" style={{ maskImage: `url("${paymentAsset("fpx-wordmark.png")}")` }}/>
+    </span>
+    <span className="footer-payment-chip">
+      <svg className="footer-payment-tng" viewBox="0 0 166 42" role="img" aria-label="Touch ’n Go eWallet">
+        <svg x="0" y="0" width="79.4" height="41.1" viewBox="9.4 19.1 79.4 41.1">
+          <image href={paymentAsset("tng-ewallet.svg")} width="108" height="100"/>
+        </svg>
+        <svg x="84.5" y="12.85" width="81.5" height="15.4" viewBox="9.3 67 81.5 15.4">
+          <image href={paymentAsset("tng-ewallet.svg")} width="108" height="100"/>
+        </svg>
+      </svg>
+    </span>
+    <span className="footer-payment-chip">
+      <span role="img" aria-label="GrabPay" className="footer-payment-mask footer-payment-grabpay" style={{ maskImage: `url("${paymentAsset("grabpay-white.svg")}")` }}/>
+    </span>
+    <span className="footer-payment-chip">
+      <img className="footer-payment-mark footer-payment-paynow" src={paymentAsset("paynow.svg")} alt="PayNow"/>
+    </span>
   </div>;
 }
 

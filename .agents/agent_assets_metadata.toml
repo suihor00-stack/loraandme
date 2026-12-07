@@ -364,3 +364,31 @@ mtime_ms = 1796660907637
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/79560e95-3578-41eb-a1d5-fe5aaa14a873/cee3ba94-6bb5-4419-ae35-1b3a1bdd1cfe"
 storage_version_token = "1796660956331027"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "TayY9-qhK16owWj07ie_Y"
+uri = "file://screenshots/payment-chips-1440.jpg"
+type = "image"
+title = "Payment chips — 1440px"
+description = "Matching 52×32px outline chips with centred ivory marks and 8px spacing."
+logical_id = "9d5f8290-c5c7-4370-8ee4-33e83c610c97"
+content_hash = "sha256:411474c069581bb1cd3af7acdb905faf98011a17d688162d211697c0db178362"
+size = 73756
+mtime_ms = 1796661306860
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/9d5f8290-c5c7-4370-8ee4-33e83c610c97/c1d06c14-c8c0-4220-b595-cb53effae5fb"
+storage_version_token = "1796661339507593"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "0uy0QYkWRxs9BfwL-qjfD"
+uri = "file://screenshots/payment-chips-390.jpg"
+type = "image"
+title = "Payment chips — 390px"
+description = "Mobile wrapping of the same chips, with FPX’s tagline removed and horizontal TNG artwork."
+logical_id = "6175196c-0ddf-4409-a16f-b5dff503ede6"
+content_hash = "sha256:46e330b7b0faeb7c73a399270a4d98974a51075467212675ef6c6ad65b2ade00"
+size = 24142
+mtime_ms = 1796661308570
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/6175196c-0ddf-4409-a16f-b5dff503ede6/8f203ffd-40df-48d4-8731-c9f54e7ce0f6"
+storage_version_token = "1796661340799516"
+content_type = "image/jpeg"
