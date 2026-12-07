@@ -9,12 +9,22 @@ import "./site-footer.css";
 function PaymentMarks() {
   return (
     <div className="footer-payment-marks" aria-label="Payment methods">
-      <span className="footer-payment-mark visa" role="img" aria-label="Visa">VISA</span>
-      <span className="footer-payment-mark mastercard" role="img" aria-label="Mastercard" />
-      <span className="footer-payment-mark fpx" role="img" aria-label="FPX">FPX</span>
-      <span className="footer-payment-mark tng" role="img" aria-label="Touch ’n Go eWallet">TnG eWallet</span>
-      <span className="footer-payment-mark grabpay" role="img" aria-label="GrabPay">GrabPay</span>
-      <span className="footer-payment-mark paynow" role="img" aria-label="PayNow">PayNow</span>
+      {[
+        { file: "visa.svg", name: "Visa" },
+        { file: "mastercard.svg", name: "Mastercard" },
+        { file: "fpx-white.png", name: "FPX" },
+        { file: "tng-ewallet.svg", name: "Touch ’n Go eWallet" },
+        { file: "grabpay-white.svg", name: "GrabPay" },
+        { file: "paynow.svg", name: "PayNow" },
+      ].map(({ file, name }) => (
+        <img
+          key={file}
+          className="footer-payment-mark"
+          src={`${import.meta.env.BASE_URL}brand/payments/${file}`}
+          alt={name}
+          height={22}
+        />
+      ))}
     </div>
   );
 }
