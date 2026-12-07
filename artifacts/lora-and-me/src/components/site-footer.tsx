@@ -9,12 +9,12 @@ import "./site-footer.css";
 function PaymentMarks() {
   return (
     <div className="footer-payment-marks" aria-label="Payment methods">
-      <img className="footer-payment-mark" src={`${import.meta.env.BASE_URL}brand/payments/visa.svg`} alt="Visa" />
-      <img className="footer-payment-mark" src={`${import.meta.env.BASE_URL}brand/payments/mastercard.svg`} alt="Mastercard" />
-      <img className="footer-payment-mark" src={`${import.meta.env.BASE_URL}brand/payments/fpx.png`} alt="FPX" />
-      <img className="footer-payment-mark" src={`${import.meta.env.BASE_URL}brand/payments/tng.svg`} alt="Touch ’n Go eWallet" />
-      <img className="footer-payment-mark" src={`${import.meta.env.BASE_URL}brand/payments/grabpay.svg`} alt="GrabPay" />
-      <img className="footer-payment-mark" src={`${import.meta.env.BASE_URL}brand/payments/paynow.svg`} alt="PayNow" />
+      <span className="footer-payment-mark visa" role="img" aria-label="Visa">VISA</span>
+      <span className="footer-payment-mark mastercard" role="img" aria-label="Mastercard" />
+      <span className="footer-payment-mark fpx" role="img" aria-label="FPX">FPX</span>
+      <span className="footer-payment-mark tng" role="img" aria-label="Touch ’n Go eWallet">TnG eWallet</span>
+      <span className="footer-payment-mark grabpay" role="img" aria-label="GrabPay">GrabPay</span>
+      <span className="footer-payment-mark paynow" role="img" aria-label="PayNow">PayNow</span>
     </div>
   );
 }
