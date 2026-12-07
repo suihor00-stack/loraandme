@@ -294,3 +294,31 @@ mtime_ms = 1796640810373
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/19f95f21-6ea4-42c7-9d40-0c638c091feb/2a058394-92de-459c-a124-8340e862ed9f"
 storage_version_token = "1796640917126601"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "IVbB5BQx_8OSb9O_OL1lh"
+uri = "file://screenshots/footer-desktop.jpg"
+type = "image"
+title = "Footer — desktop"
+description = "Four equal columns with aligned headings and the simplified bottom bar."
+logical_id = "ddf1601f-0564-402d-83c7-bca5b204bce8"
+content_hash = "sha256:35b4065269f26f30a96755ef64b5d2bd768b26fbf9b6138ea641e28180daff20"
+size = 75678
+mtime_ms = 1796647970086
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/ddf1601f-0564-402d-83c7-bca5b204bce8/990b5d2c-c610-4b5c-a780-34dcc6edebbf"
+storage_version_token = "1796647986994150"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "297HUNmYkAvLiIzlMSvrs"
+uri = "file://screenshots/footer-mobile.jpg"
+type = "image"
+title = "Footer — mobile"
+description = "Stacked footer with collapsible sections and Here for you open by default."
+logical_id = "8d59399e-a8c6-4c57-b6c7-99ae45b97fef"
+content_hash = "sha256:2615748d1208b47244cb868e301b149619650cdfab56be01e153600a0843d131"
+size = 26868
+mtime_ms = 1796647971706
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/8d59399e-a8c6-4c57-b6c7-99ae45b97fef/d0cf34f8-80b3-47b5-bc98-f8c9fa2ee60e"
+storage_version_token = "1796647988269211"
+content_type = "image/jpeg"
