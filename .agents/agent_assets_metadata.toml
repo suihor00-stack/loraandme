@@ -252,3 +252,45 @@ mtime_ms = 1796635790929
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/52c2f1ed-ea31-47ac-8d8d-a99d85b737a7/d08c613d-5ba5-4214-ad8c-75559278a64d"
 storage_version_token = "1796635836099797"
 content_type = "image/gif"
+
+[[outputs]]
+id = "5I-QnHd1Vus4xkRtDtyUf"
+uri = "file://generated-artifacts/footer-refinement/desktop.jpg"
+type = "image"
+title = "Refined footer — desktop"
+description = "Aligned wordmark and link columns, consistent payment chips and consolidated launch notes."
+logical_id = "0e5124cc-043c-4705-a9ac-1ced77b41955"
+content_hash = "sha256:4e1670ff374b9a19a0fc6e14aa9cecbe4733ac66ebc6969728d35f3c1c8eb707"
+size = 113185
+mtime_ms = 1796640700498
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/0e5124cc-043c-4705-a9ac-1ced77b41955/bb2092f6-a108-4258-8754-9c8cf36b11d2"
+storage_version_token = "1796640914568579"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "ZbOKh-XWhj6Q6GqzGAdKJ"
+uri = "file://generated-artifacts/footer-refinement/mobile.jpg"
+type = "image"
+title = "Refined footer — mobile"
+description = "Compact accordion columns and neatly wrapped payment marks."
+logical_id = "c5fe3193-3809-4c1f-9656-ebb7bf6a9298"
+content_hash = "sha256:359a5fb1397457fe42ceb6df67582c5a196fd2d6de710e3a437f74badf6f48b7"
+size = 43752
+mtime_ms = 1796640701494
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/c5fe3193-3809-4c1f-9656-ebb7bf6a9298/44c5fced-8ec8-4799-b1fd-d66ac170b776"
+storage_version_token = "1796640915867523"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "PDDdBxUaWvLYXd0lWDCAq"
+uri = "file://generated-artifacts/footer-refinement/mobile-expanded.jpg"
+type = "image"
+title = "Mobile contact accordion"
+description = "Expanded Here for you column with WhatsApp, contact placeholder and response hours."
+logical_id = "19f95f21-6ea4-42c7-9d40-0c638c091feb"
+content_hash = "sha256:459095c9ce30900bc510adbdb93da867f1270e2862c9d81c520ced844c47db6f"
+size = 49689
+mtime_ms = 1796640810373
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/19f95f21-6ea4-42c7-9d40-0c638c091feb/2a058394-92de-459c-a124-8340e862ed9f"
+storage_version_token = "1796640917126601"
+content_type = "image/jpeg"

@@ -50,7 +50,7 @@ Never reuse the same photo twice on the homepage. The drawer image is a clearly 
 - The horizontal homepage product row shows only photo, name and price; shopping actions are available through drawer hotspots, chat recommendations and product pages. Materials, hypoallergenic, water/tarnish resistance, size/length and Lora's note remain on product pages. Until real catalog data is supplied these are sample specs, not verified product claims.
 - Keep Shop navigation with All, Necklaces, Earrings, Rings and Bracelets; Gift guide; Our story; FAQ; and search next to the bag. Header logos are 20% larger than the original 40px mobile/52px desktop sizing, preserving proportions and clear space.
 - Preserve the footer's MY/SG policy context, planned payment methods and SSM registration placeholder without adding a fifth homepage section. Keep sample reviews hidden; do not present them as real or planned payments as integrated.
-- The supplied brief leaves WhatsApp number, checkout provider, and multilingual support undecided. Do not invent these details or present preview forms as live services.
+- Use the approved WhatsApp contact configured in the app. Checkout provider and multilingual support remain undecided. Do not invent contact details or present preview forms as live services.
 
 ## Gotchas
 

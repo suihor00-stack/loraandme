@@ -8,6 +8,8 @@ import Home from '@/pages/home';
 import ProductPage from '@/pages/product-page';
 import ShopPage from '@/pages/shop';
 import GiftGuide from '@/pages/gift-guide';
+import FooterPage from '@/pages/footer-page';
+import { footerPages } from '@/data/footer-pages';
 import { BagProvider } from '@/hooks/use-bag';
 import {
   Route,
@@ -28,6 +30,7 @@ function Router() {
         <Route path="/shop" component={ShopPage} />
         <Route path="/gift-guide" component={GiftGuide} />
         <Route path="/products/:id" component={ProductPage} />
+        {Object.keys(footerPages).map(slug => <Route key={slug} path={`/${slug}`}><FooterPage slug={slug}/></Route>)}
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>

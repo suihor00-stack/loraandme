@@ -1,56 +1,97 @@
-import { Instagram } from "lucide-react";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { ChevronDown, Instagram } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { Link } from "wouter";
-import { useState } from "react";
 import { INSTAGRAM_URL } from "@/data/products";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { WHATSAPP_URL } from "@/data/site-links";
 import { BrandLogo } from "@/components/brand-logo";
-
-export type FooterPreview = "shipping" | "care" | "contact" | "whatsapp" | "ssm";
+import "./site-footer.css";
 
 function PaymentMarks() {
-  return <div className="flex flex-wrap gap-2" aria-label="Planned payment methods">
-    <span aria-label="Visa" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2 text-sm font-extrabold italic text-[#1A1F71]">VISA</span>
-    <span role="img" aria-label="Mastercard" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2"><svg width="30" height="18" viewBox="0 0 30 18" aria-hidden><circle cx="11" cy="9" r="8" fill="#EB001B"/><circle cx="19" cy="9" r="8" fill="#F79E1B"/><path d="M15 2.7a8 8 0 0 1 0 12.6 8 8 0 0 1 0-12.6z" fill="#FF5F00"/></svg></span>
-    <span aria-label="FPX" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2 text-sm font-black"><span><span className="text-[#1B3A6B]">FP</span><span className="text-[#E0A31B]">X</span></span></span>
-    <span role="img" aria-label="Touch 'n Go eWallet" className="inline-flex h-8 min-w-[54px] items-center justify-center gap-1 rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2"><span className="grid h-4 w-4 place-items-center rounded-full bg-[#005ABB] text-[6px] font-bold text-white">TnG</span><span className="text-[9px] font-semibold text-[#005ABB]">eWallet</span></span>
-    <span aria-label="GrabPay" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2 text-xs font-bold text-[#00A957]">GrabPay</span>
-    <span aria-label="PayNow" className="grid h-8 min-w-[54px] place-items-center rounded border border-[#2E2622]/10 bg-[#F7F3EE] px-2 text-xs font-extrabold"><span className="whitespace-nowrap text-[#3D2C29]"><span className="text-[#7B1E7A]">Pay</span>Now</span></span>
+  return <div className="footer-payment-marks" aria-label="Payment methods shown for preview">
+    <span role="img" aria-label="Visa" className="footer-payment-chip"><span className="text-xs font-extrabold italic text-[#1A1F71]">VISA</span></span>
+    <span role="img" aria-label="Mastercard" className="footer-payment-chip"><svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true"><circle cx="11" cy="9" r="8" fill="#EB001B"/><circle cx="19" cy="9" r="8" fill="#F79E1B"/><path d="M15 2.7a8 8 0 0 1 0 12.6 8 8 0 0 1 0-12.6z" fill="#FF5F00"/></svg></span>
+    <span role="img" aria-label="FPX" className="footer-payment-chip"><span className="text-xs font-black"><span className="text-[#1B3A6B]">FP</span><span className="text-[#E0A31B]">X</span></span></span>
+    <span role="img" aria-label="Touch 'n Go eWallet" className="footer-payment-chip"><span className="flex items-center gap-0.5 text-[#005ABB]"><span className="grid h-3 w-3 place-items-center rounded-full bg-[#005ABB] text-[5px] font-bold text-white">TnG</span><span className="text-[8px] font-semibold">eWallet</span></span></span>
+    <span role="img" aria-label="GrabPay" className="footer-payment-chip"><span className="text-[10px] font-bold text-[#00A957]">GrabPay</span></span>
+    <span role="img" aria-label="PayNow" className="footer-payment-chip"><span className="whitespace-nowrap text-[10px] font-extrabold text-[#3D2C29]"><span className="text-[#7B1E7A]">Pay</span>Now</span></span>
   </div>;
 }
 
-const previews: Record<FooterPreview, { title: string; body: string }> = {
-  shipping: { title: "Shipping & returns", body: "Sample policy only: free shipping in Malaysia over RM150, ships to Singapore, and a 7-day exchange. These details are not confirmed or in operation." },
-  care: { title: "Care guide", body: "Sample guidance: keep pieces dry when you can, store them separately, and wipe gently with a soft cloth. Care advice will be verified alongside product specifications." },
-  contact: { title: "Contact Lora", body: "Instagram is the working contact for this preview. Founder photo and other contact details are pending." },
-  whatsapp: { title: "WhatsApp · pending", body: "WhatsApp ordering is not set up and there is no number to message yet. Instagram is available instead." },
-  ssm: { title: "Business registration", body: "SSM registration details will be listed here when confirmed. This preview does not display a registration number." },
-};
+function FooterColumn({ title, area, wide, children }: { title: string; area: string; wide: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return <section className={`footer-column footer-column-${area}`}>
+    <h2 className="footer-column-heading">
+      {wide ? title : <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}>
+        {title}<ChevronDown size={16} aria-hidden="true" className={open ? "is-open" : ""}/>
+      </button>}
+    </h2>
+    <div id={id} hidden={!wide && !open} className="footer-column-content">{children}</div>
+  </section>;
+}
 
-export function SiteFooter({ colourway = false }: { colourway?: boolean }) {
-  const [preview, setPreview] = useState<FooterPreview | null>(null);
-  return <>
-  <footer className={`border-t border-[#2E2622]/10 bg-[#E6E4D6]/50 ${colourway ? "site-footer-burgundy" : ""}`}>
-    <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
-      <div><Link href="/" className="inline-flex"><BrandLogo footer colourway={colourway} /></Link><p className="mt-3 max-w-xs text-sm text-[#2E2622]/65">Little pieces, everyday you. For Malaysia and Singapore.</p><p className="mt-3 max-w-xs text-xs leading-relaxed text-[#2E2622]/55">Sample policies: free MY shipping over RM150, ships to Singapore, 7-day exchange. Not confirmed.</p></div>
-      <div><p className="mb-4 font-semibold">Find your piece</p><div className="flex flex-col gap-3 text-sm"><Link href="/shop">Shop all pieces</Link><Link href="/#picks">Lora’s picks</Link><Link href="/gift-guide">Gift guide</Link><Link href="/#story">Our story</Link></div></div>
-      <div><p className="mb-4 font-semibold">A hand, if you need one</p><div className="flex flex-col items-start gap-3 text-sm">
-         <button onClick={() => setPreview("shipping")}>Shipping &amp; returns</button><button onClick={() => setPreview("care")}>Care guide</button><button onClick={() => setPreview("contact")}>Contact</button>
-        <button onClick={() => setPreview("whatsapp")} className="inline-flex items-center gap-2"><SiWhatsapp className="text-[#6B6E4A]"/> WhatsApp · pending</button>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2"><Instagram size={14}/> Instagram</a>
-      </div></div>
-      <div><p className="mb-4 font-semibold">Payments planned</p><PaymentMarks/><p className="mt-3 text-xs text-[#2E2622]/60">Payment options shown as a preview. Checkout isn’t live.</p></div>
+export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
+  const [wide, setWide] = useState(() => window.matchMedia("(min-width: 768px)").matches);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const update = () => setWide(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return <footer id="site-footer" className={`refined-footer ${colourway ? "site-footer-burgundy" : ""}`}>
+    <div className="footer-main">
+      <div className="footer-brand">
+        <Link href="/" className="footer-brand-logo"><BrandLogo footer colourway={colourway}/></Link>
+        <p className="footer-brand-line">From my drawer to yours.<br/>For Malaysia and Singapore.</p>
+      </div>
+      <FooterColumn title="Find your piece" area="shop" wide={wide}>
+        <nav aria-label="Find your piece"><ul className="footer-links">
+          <li><Link href="/shop">Shop all</Link></li>
+          <li><Link href="/new-in">New in</Link></li>
+          <li><Link href="/necklaces">Necklaces</Link></li>
+          <li><Link href="/earrings">Earrings</Link></li>
+          <li><Link href="/rings">Rings</Link></li>
+          <li><Link href="/bracelets">Bracelets</Link></li>
+          <li><Link href="/gift-guide">Gift guide</Link></li>
+        </ul></nav>
+      </FooterColumn>
+      <FooterColumn title="Here for you" area="help" wide={wide}>
+        <p className="footer-intro">Questions, sizing, or just can't decide? <span className="footer-keep-together">Message me.</span></p>
+        <nav aria-label="Here for you"><ul className="footer-links">
+          <li><Link href="/shipping-delivery">Shipping &amp; delivery</Link></li>
+          <li><Link href="/returns-exchanges">Returns &amp; exchanges</Link></li>
+          <li><Link href="/size-guide">Size guide</Link></li>
+          <li><Link href="/care-guide">Care guide</Link></li>
+          <li><Link href="/faq">FAQ</Link></li>
+        </ul></nav>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="footer-whatsapp"><SiWhatsapp size={15} aria-hidden="true"/> +60 11-2672 1275<span className="sr-only">, opens WhatsApp in a new tab</span></a>
+        <p className="footer-email">Email: [email address placeholder]</p>
+        <p className="footer-response">Mon–Fri, 10am–6pm. I usually reply <span className="footer-keep-together">within a day.</span></p>
+      </FooterColumn>
+      <FooterColumn title="Get to know me" area="about" wide={wide}>
+        <nav aria-label="Get to know me"><ul className="footer-links">
+          <li><a href={`${import.meta.env.BASE_URL}#story`}>Our story</a></li>
+          <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><Instagram size={14} aria-hidden="true"/> Instagram<span className="sr-only">, opens in a new tab</span></a></li>
+          <li><Link href="/tiktok">TikTok</Link></li>
+          <li><Link href="/shopee-store">Shopee store <span className="footer-link-placeholder">[link placeholder]</span></Link></li>
+        </ul></nav>
+      </FooterColumn>
+      <section className="footer-payments" aria-label="Payments">
+        <h2>We accept</h2><PaymentMarks/>
+      </section>
     </div>
-    <div className="border-t border-[#2E2622]/10"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-5 py-5 text-xs text-[#2E2622]/55 sm:flex-row md:px-10">
-      <button onClick={() => setPreview("ssm")} className="text-left underline underline-offset-2">SSM business registration: placeholder, pending</button><span>Design preview. Products, prices and policies are samples.</span>
-    </div></div>
-  </footer>
-  <Dialog open={!!preview} onOpenChange={(open) => !open && setPreview(null)}>
-    <DialogContent className="max-w-md border-none bg-[#F7F3EE] p-8">
-      {preview && <><DialogTitle className="text-2xl font-semibold">{previews[preview].title}</DialogTitle><DialogDescription className="leading-relaxed text-[#2E2622]/70">{previews[preview].body}</DialogDescription>
-        {(preview === "contact" || preview === "whatsapp") && <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"><Instagram size={15}/> Message on Instagram</a>}
-      </>}
-    </DialogContent>
-  </Dialog>
-  </>;
+    <div className="footer-bottom">
+      <div className="footer-bottom-inner">
+        <div className="footer-legal" aria-label="Legal information">
+          <span>© 2026 Lora &amp; Me</span><span aria-hidden="true">·</span>
+          <span>SSM [registration no.]</span><span aria-hidden="true">·</span>
+          <Link href="/privacy-policy">Privacy policy</Link><span aria-hidden="true">·</span>
+          <Link href="/terms">Terms</Link><span aria-hidden="true">·</span>
+          <Link href="/returns-exchanges">Returns</Link>
+        </div>
+        <p className="footer-preview-note">Preview: sample products/prices; MY free shipping over RM150, SG shipping &amp; 7-day exchanges unconfirmed; payment logos illustrative, checkout not live; email/TikTok/Shopee/SSM details pending.</p>
+      </div>
+    </div>
+  </footer>;
 }

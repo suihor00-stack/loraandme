@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, ArrowRight, Instagram } from "lucide-react";
-import { INSTAGRAM_URL, products } from "@/data/products";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { products } from "@/data/products";
+import { WHATSAPP_URL } from "@/data/site-links";
 import { useBag } from "@/hooks/use-bag";
 import { ProductCard } from "@/components/product-card";
 import { SiteFooter } from "@/components/site-footer";
@@ -12,16 +13,10 @@ const asset = (name: string) => `${base}images/${name}`;
 const gallerySrc = (src: string) => src.startsWith("/") || /^https?:\/\//.test(src) ? src : asset(src);
 
 function ContactCard() {
-  const [open, setOpen] = useState(false);
   return <div className="fixed bottom-5 right-5 z-30 w-[min(340px,calc(100vw-40px))]">
-    {open && <div className="mb-3 border border-[#2E2622]/15 bg-[#F7F3EE] p-5 shadow-lg">
-      <div className="flex gap-3"><img src={asset("lora-portrait-sample.jpg")} alt="Illustrative sample portrait, pending real founder photo" className="h-12 w-12 rounded-full object-cover"/><div><p className="font-semibold">A note from Lora</p><p className="text-xs text-[#2E2622]/60">Sample portrait · founder photo pending</p></div></div>
-      <p className="mt-4 text-sm leading-relaxed">I’m happy to help you choose. Instagram is the best place to find me for now.</p>
-      <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"><Instagram size={15}/> Message on Instagram</a>
-    </div>}
-      <button onClick={() => setOpen((v) => !v)} aria-expanded={open} className="ml-auto flex items-center gap-2 rounded-sm bg-[#4A4D32] px-3 py-2.5 text-sm text-[#F7F3EE] shadow-md hover:bg-[#6B6E4A]">
-        <img src={asset("lora-portrait-sample.jpg")} alt="" className="h-7 w-7 rounded-full object-cover"/> {open ? "Close note" : "Ask me anything"}
-    </button>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ml-auto flex w-fit items-center gap-2 rounded-sm bg-[#4A4D32] px-3 py-2.5 text-sm text-[#F7F3EE] shadow-md hover:bg-[#6B6E4A]">
+        <img src={asset("lora-portrait-sample.jpg")} alt="" className="h-7 w-7 rounded-full object-cover"/> Ask me anything<span className="sr-only"> on WhatsApp, opens in a new tab</span>
+    </a>
   </div>;
 }
 
