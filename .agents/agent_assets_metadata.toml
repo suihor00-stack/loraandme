@@ -126,3 +126,59 @@ mtime_ms = 1796626358218
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/c2366552-6803-4d24-a1b7-260ad0b79ecc/68ea6bd5-1f3b-48bf-9f05-f45f9634d018"
 storage_version_token = "1796626416632374"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "lU9tRFH4iNB_NtZs_mXU1"
+uri = "file://generated-artifacts/closing-refinement/quote-desktop.jpg"
+type = "image"
+title = "Quote & newsletter — desktop"
+description = "60:40 editorial layout with the supplied Lora signature."
+logical_id = "bea65c1a-189a-4770-8bf8-5adbd2e5ed1a"
+content_hash = "sha256:ea11a8da71ca626bfa3b00f9e57cbb276a43c0ccaa1e4d140979c4ffeb19dcee"
+size = 67963
+mtime_ms = 1796631100814
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/bea65c1a-189a-4770-8bf8-5adbd2e5ed1a/453df409-1644-45b5-8598-33938d7ee8d5"
+storage_version_token = "1796631240759723"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Chfwz2Qd0u-ATAj_lqsOK"
+uri = "file://generated-artifacts/closing-refinement/quote-mobile.jpg"
+type = "image"
+title = "Quote & newsletter — mobile"
+description = "Stacked quote and newsletter at 402px."
+logical_id = "8fa9f1c0-edef-4c86-84a8-0650990b2e0c"
+content_hash = "sha256:9ba92658f2ec8347910858ec8e2c9f8c7ffed9debd37ff7aa0767807e08bdc8c"
+size = 23583
+mtime_ms = 1796631102694
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/8fa9f1c0-edef-4c86-84a8-0650990b2e0c/c5b93b6e-51c0-42bb-980d-1a00a05198a5"
+storage_version_token = "1796631242035655"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "hrXzIEWxZM2q4oJSBKV5R"
+uri = "file://generated-artifacts/closing-refinement/banner-desktop.jpg"
+type = "image"
+title = "Campaign banner — desktop"
+description = "Current photograph, two typefaces and scroll-fading second line."
+logical_id = "1510df5f-8714-4cdb-8549-7d90aba8015f"
+content_hash = "sha256:f9e7474cd5f80c364142875984dafee2cd57f810b8e9e78965152d0d5d3f0eab"
+size = 93052
+mtime_ms = 1796631104698
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/1510df5f-8714-4cdb-8549-7d90aba8015f/47bc6cef-105d-4271-a6a5-af32e1283f63"
+storage_version_token = "1796631243330465"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "D9PoyWo3-G54WrJvzOev1"
+uri = "file://generated-artifacts/closing-refinement/banner-mobile.jpg"
+type = "image"
+title = "Campaign banner — mobile"
+description = "Preserved mobile crop with the new two-line copy."
+logical_id = "cfac7389-53d9-4441-a3d9-3ddde3283780"
+content_hash = "sha256:959d4d2d6973a0129571be70739cb037b247c78e87043cd6695f4383ebc6470e"
+size = 35957
+mtime_ms = 1796631106446
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/cfac7389-53d9-4441-a3d9-3ddde3283780/d1a5c2ce-3a91-496f-9063-104358704703"
+storage_version_token = "1796631244618438"
+content_type = "image/jpeg"

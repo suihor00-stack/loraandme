@@ -8,6 +8,8 @@ import { DrawerEdit } from "@/components/home/drawer-edit";
 import { GoingOutChat } from "@/components/home/going-out-chat";
 import { HeroWordmark } from "@/components/home/hero-wordmark";
 import { LorasPicks } from "@/components/home/loras-picks";
+import { CampaignBanner } from "@/components/home/campaign-banner";
+import "@/components/home/editorial-closing.css";
 
 const base = import.meta.env.BASE_URL;
 const image = (file: string) => `${base}images/${file}`;
@@ -72,22 +74,23 @@ export default function Home() {
 
       <GoingOutChat/>
 
-      <section id="campaign" className="home-campaign relative isolate flex h-[65svh] items-end overflow-hidden px-5 py-12 text-[#F8F1E6] md:h-[65vh] md:px-[8vw] md:py-16" aria-label="Everyday jewellery" data-testid="section-campaign">
-        <img src={image("v2-hero.jpg")} alt="A fine gold pendant worn with an open ivory shirt in natural light" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_45%] md:object-[center_42%]"/>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(61,44,41,.66),transparent_65%)]"/>
-        <h2 className="max-w-[20ch] text-4xl leading-tight tracking-[-.035em] md:text-6xl">Put it on in the morning. Forget it's there.</h2>
-      </section>
+      <CampaignBanner/>
 
       <section id="story" className="home-closing home-scroll-reveal scroll-mt-16 relative overflow-hidden px-5 py-16 md:px-[10vw] md:py-28" data-testid="section-closing">
-        <div className="grid gap-9 md:grid-cols-[1.15fr_.85fr] md:items-end md:gap-16">
+        <div className="closing-grid">
           <div>
-            <p className="label text-[#6B6E4A]">A note from Lora</p>
-            <blockquote className="serif-accent mt-4 max-w-4xl text-[clamp(2.7rem,7.6vw,7.4rem)] italic leading-[.9] tracking-[-.035em]">
-              “Wear what feels like <span className="text-[#6B6E4A]">you.</span> The rest can wait.”
+            <blockquote className="closing-quote">
+              <span className="closing-opening">Wear what feels like</span>
+              <em className="closing-you">you.</em>
+              <span className="closing-last-line">The rest can wait.</span>
             </blockquote>
-            <p className="mt-5 text-sm text-[#2E2622]/60">— Lora</p>
+            <div className="closing-signoff">
+              <span className="closing-love">Love,</span>
+              <img src={`${base}brand/signature-lora-wine.svg`} alt="Lora" width="83" height="36" className="closing-signature"/>
+            </div>
           </div>
-          <div className="border-t border-[#4A4D32]/20 pt-5 md:justify-self-end md:w-full md:max-w-md">
+          <div className="closing-newsletter">
+            <h3 className="closing-newsletter-title">Let's stay close.</h3>
             <p className="text-sm text-[#2E2622]/75">A small note from me, now and then.</p>
             {newsletterPreview ? <p role="status" aria-live="polite" className="mt-4 text-sm text-[#4A4D32]" data-testid="status-newsletter-preview">Preview only. Your email wasn’t saved or sent.</p> : <form onSubmit={(event) => { event.preventDefault(); setNewsletterPreview(true); }} className="mt-3 flex items-center gap-3 border-b border-[#4A4D32]/45">
               <label htmlFor="letters-email" className="sr-only">Email address</label>
