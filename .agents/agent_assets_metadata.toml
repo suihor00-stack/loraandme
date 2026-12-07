@@ -84,3 +84,31 @@ mtime_ms = 1796622284734
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/8eac2009-56f2-4e2c-af62-c162d6bceb6c/f90b3b4f-6680-46b0-9a4b-0f6c57c9f539"
 storage_version_token = "1796622389942257"
 content_type = "image/png"
+
+[[outputs]]
+id = "zBInVYnsGUlBMOVvsSlfG"
+uri = "file://generated-artifacts/drawer-applied/desktop.png"
+type = "image"
+title = "Updated website drawer — desktop"
+description = "Approved spotlight, anchored product card and expanded editorial product row, now applied to the website."
+logical_id = "09ba9698-2310-4f6b-8421-192233ce491f"
+content_hash = "sha256:1b0ffd675809812dd08275f2f6af4d5317b7a333376411f12bdcf848e9dfd6d2"
+size = 832732
+mtime_ms = 1796622833374
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/09ba9698-2310-4f6b-8421-192233ce491f/874d7a3e-5a93-4269-942a-39b96feebadb"
+storage_version_token = "1796622960308229"
+content_type = "image/png"
+
+[[outputs]]
+id = "Qy0wd9yNzd1_mASzRkv0B"
+uri = "file://generated-artifacts/drawer-applied/mobile.png"
+type = "image"
+title = "Updated website drawer — mobile"
+description = "Mobile bottom sheet connected to the existing bag, with the selected jewellery remaining visible above it."
+logical_id = "b3b5035c-abaf-4ac7-ace8-c310b49cfcc1"
+content_hash = "sha256:743d4a03ac4d750e3f23a98271e4eaec44b5d9d53ad9c05e9960cbe25df6d3ef"
+size = 285531
+mtime_ms = 1796622837362
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/b3b5035c-abaf-4ac7-ace8-c310b49cfcc1/b99cb6ad-538c-4b92-a627-74294029c23a"
+storage_version_token = "1796622961569881"
+content_type = "image/png"

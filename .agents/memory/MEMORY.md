@@ -1,2 +1,3 @@
 - [Colour exploration intent](colour-exploration-intent.md) — Lora & Me palette refinements should feel 70% sophisticated and 30% playful, without redesigning the site.
 - [Lora character identity](lora-character-identity.md) — Fictional virtual jewellery bestie: 70% effortlessly chic, 20% playful, 10% cheeky; use supplied portraits only.
+- [Drawer interaction boundaries](drawer-interaction-boundaries.md) — Preserve the drawer photo, layout, hotspot positions and products; mobile details must not hide the selected piece.
