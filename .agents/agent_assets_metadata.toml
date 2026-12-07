@@ -322,3 +322,87 @@ mtime_ms = 1796647971706
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/8d59399e-a8c6-4c57-b6c7-99ae45b97fef/d0cf34f8-80b3-47b5-bc98-f8c9fa2ee60e"
 storage_version_token = "1796647988269211"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "b2kIJGFk3BffNnNHdDDBX"
+uri = "file://attached_assets/testing_screenshot/1xye1j.jpg"
+type = "image"
+title = "Footer — desktop 1440px"
+description = "Actual implemented website footer, captured during responsive browser verification."
+logical_id = "be31b1cc-59a2-4f80-9bc7-e1e300693c7e"
+content_hash = "sha256:207cb563f9b8bbdeeaf8f7bb754970c24dc6e77bf8e15c54241a1aac65211973"
+size = 85778
+mtime_ms = 1796654920734
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/be31b1cc-59a2-4f80-9bc7-e1e300693c7e/4ab5188c-cbdb-44d9-b535-97e35ca69705"
+storage_version_token = "1796654982845738"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "odPgD-LzH7pRvy9ub-8YA"
+uri = "file://attached_assets/testing_screenshot/yb7kxr.jpg"
+type = "image"
+title = "Footer — laptop 1280px"
+description = "Actual implemented website footer, captured during responsive browser verification."
+logical_id = "760a4775-c23c-43fb-b06c-3ff8653d871a"
+content_hash = "sha256:6c60a28490a8594f3057c6bf19983781602dff1bf1319f85766a530e0eef3d6f"
+size = 78390
+mtime_ms = 1796654920734
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/760a4775-c23c-43fb-b06c-3ff8653d871a/36435f47-6488-4403-ac66-1dc3bdba8fcf"
+storage_version_token = "1796654984118179"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "v1GmajoEhibMCuAU6ko-p"
+uri = "file://attached_assets/testing_screenshot/y4op27.jpg"
+type = "image"
+title = "Footer — mobile 375px"
+description = "Actual implemented website footer, captured during responsive browser verification."
+logical_id = "6230b8c7-0bf8-447f-9d39-be7822d1e229"
+content_hash = "sha256:c0aa26ab7baee3bf0e67ba25bfc0554ca8c55264bf796781327d7d202cafde70"
+size = 26424
+mtime_ms = 1796654920734
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/6230b8c7-0bf8-447f-9d39-be7822d1e229/f9f0a012-ecb9-4392-8d48-eeacd6fc9483"
+storage_version_token = "1796654985349247"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "SnCgLlK8gKrhQQEmgXPBP"
+uri = "file://attached_assets/testing_screenshot/yn5xjc.jpg"
+type = "image"
+title = "Footer — mobile 390px"
+description = "Actual implemented website footer, captured during responsive browser verification."
+logical_id = "ba566586-bd01-4762-a04f-35d51b518c9e"
+content_hash = "sha256:5694c3e84cd1efe80991ec7b137d7f7f1198613a8017540e323930ee9d7049cb"
+size = 32020
+mtime_ms = 1796654920739
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/ba566586-bd01-4762-a04f-35d51b518c9e/5a21db30-b805-406e-85d3-31e7de4e1b89"
+storage_version_token = "1796654986620145"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "J1a6GlJJcFFpTytkYCo7_"
+uri = "file://attached_assets/testing_screenshot/20vot2.jpg"
+type = "image"
+title = "Footer — mobile 430px"
+description = "Actual implemented website footer, captured during responsive browser verification."
+logical_id = "ff49a545-81c2-4bd9-b446-a2f5c77f6ea4"
+content_hash = "sha256:06c72468cf89297ea47ae578d2445f8f0f36f22e5305d841cb6d2b632bfcfc29"
+size = 32132
+mtime_ms = 1796654920740
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/ff49a545-81c2-4bd9-b446-a2f5c77f6ea4/24a15a43-be77-4a2f-b66d-9bf356da2c30"
+storage_version_token = "1796654987859992"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "GhIPqzaaBqjod8k81lFnP"
+uri = "file://attached_assets/testing_screenshot/i027x1.jpg"
+type = "image"
+title = "Footer — expanded mobile menus"
+description = "Actual implemented website footer, captured during responsive browser verification."
+logical_id = "e77ed7ee-fe2e-4764-a5da-d5cd4feb63c5"
+content_hash = "sha256:d7db936fc301b218d1421e5ee38f0e609f46d34b5d96b39e3380bf85ea97705e"
+size = 28390
+mtime_ms = 1796654920739
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/e77ed7ee-fe2e-4764-a5da-d5cd4feb63c5/44df3c03-181f-4ab0-b8aa-045f9e335451"
+storage_version_token = "1796654989116757"
+content_type = "image/jpeg"
