@@ -653,7 +653,7 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
   color: #582D40;
 }
 .home-burgundy-colorway .home-chat-choice:hover {
-  background-color: #F0E1AE;
+  background-color: #FBF2D8;
 }
 .home-burgundy-colorway .home-chat-choice[aria-pressed="true"] {
   --tw-ring-color: #F7EBC0;
@@ -666,6 +666,62 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
   border: none;
 }
 .home-chat-status-empty { display: none; }
+.home-chat-choices { animation: chat-choices-in 200ms ease-out both; }
+.home-chat-choice {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+.home-chat-choice::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -12px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--chat-aura-angle, 0deg), #F7EBC0, #D9B1B3, #F8F1E6, #F7EBC0);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+/* An opaque inner layer keeps the halo behind the fill, never behind the text. */
+.home-chat-choice::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  pointer-events: none;
+}
+.home-chat-choice[aria-pressed="true"]::before { opacity: .25; }
+.home-chat-choice:is(:focus-visible, :active) {
+  transform: scale(1.04);
+  background-color: #FBF2D8;
+}
+.home-chat-choice:is(:focus-visible, :active)::before {
+  opacity: .45;
+  animation: chat-aura-flow 3s linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-chat-choice:hover { transform: scale(1.04); background-color: #FBF2D8; }
+  .home-chat-choice:hover::before { opacity: .45; animation: chat-aura-flow 3s linear infinite; }
+}
+@property --chat-aura-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes chat-aura-flow { to { --chat-aura-angle: 360deg; } }
+@keyframes chat-choices-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-chat-choices,
+  .home-chat-choice::before { animation: none !important; }
+  .home-chat-choice,
+  .home-chat-choice::before { transition: none; }
+  .home-chat-choice:is(:hover, :focus-visible, :active) { transform: none; }
+}
 .home-lora-avatar {
   display: inline-grid;
   width: 44px;

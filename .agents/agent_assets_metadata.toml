@@ -1,0 +1,30 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "gQuN47WLoWo8RqYsQ1Erg"
+uri = "file://generated-artifacts/chat-refinement/desktop.png"
+type = "image"
+title = "Chat refinement — desktop"
+description = "Completed opening at 1440px, with the Work pill focused to show its soft aura."
+logical_id = "bf4b232f-466d-4a79-96d1-bca053a38c90"
+content_hash = "sha256:63aab9603a34dd982f59130140e50f4f8cb6679074ccba210321016b410a30e9"
+size = 545279
+mtime_ms = 1796619677882
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/bf4b232f-466d-4a79-96d1-bca053a38c90/603d9faf-0dea-44b6-8812-73d1707e1aa9"
+storage_version_token = "1796619707377812"
+content_type = "image/png"
+
+[[outputs]]
+id = "sLaALyZQK8d0SSSLIjJf2"
+uri = "file://generated-artifacts/chat-refinement/mobile.png"
+type = "image"
+title = "Chat refinement — mobile"
+description = "Completed opening at 402px, with wrapped reply pills and the Work focus aura."
+logical_id = "240bdf25-692f-4a0d-81c9-fabb8ab325ca"
+content_hash = "sha256:de854fc733b00cdbb19cf07ac7cf65646facf2e344348e5c75483c9b097b816f"
+size = 129320
+mtime_ms = 1796619642086
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/240bdf25-692f-4a0d-81c9-fabb8ab325ca/445a977e-f9c8-498d-a6cb-17ff02967c6a"
+storage_version_token = "1796619708670663"
+content_type = "image/png"

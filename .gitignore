@@ -54,3 +54,4 @@ Thumbs.db
 .cache/
 .local/
 /brand-assets/lora/masters/
+/generated-artifacts/

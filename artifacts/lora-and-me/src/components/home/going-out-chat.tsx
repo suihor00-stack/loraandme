@@ -32,8 +32,45 @@ export function GoingOutChat() {
   const reply = choice && choice !== "Gift" ? choice : null;
   usePrepareLoraPortraits();
   const reducedMotion = useReducedMotion();
+  const section = useRef<HTMLElement>(null);
+  const [openingStage, setOpeningStage] = useState(0);
   const conversation = useRef<HTMLDivElement>(null);
   const [panelHeight, setPanelHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const target = section.current;
+    if (!target) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let started = false;
+    const finish = () => {
+      timers.forEach(clearTimeout);
+      setOpeningStage(3);
+    };
+    const start = () => {
+      if (started) return;
+      started = true;
+      if (preference.matches) return finish();
+      setOpeningStage(1);
+      timers.push(setTimeout(() => setOpeningStage(2), 800));
+      timers.push(setTimeout(finish, 1600));
+    };
+    const onPreferenceChange = () => {
+      if (started && preference.matches) finish();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      start();
+      observer.disconnect();
+    }, { threshold: 0.15 });
+    observer.observe(target);
+    preference.addEventListener("change", onPreferenceChange);
+    return () => {
+      observer.disconnect();
+      timers.forEach(clearTimeout);
+      preference.removeEventListener("change", onPreferenceChange);
+    };
+  }, []);
 
   useEffect(() => {
     const content = conversation.current;
@@ -54,7 +91,7 @@ export function GoingOutChat() {
   // Recommendations are local and synchronous: no artificial loading state.
   const choose = (plan: Occasion) => setChoice(plan);
 
-  return <section id="today" className="home-chat home-scroll-reveal scroll-mt-12 overflow-hidden bg-[#4A4D32] py-14 text-[#F7F3EE] md:py-24" data-testid="section-going-out-chat">
+  return <section ref={section} id="today" className="home-chat home-scroll-reveal scroll-mt-12 overflow-hidden bg-[#4A4D32] py-14 text-[#F7F3EE] md:py-24" data-testid="section-going-out-chat">
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 md:grid-cols-[.65fr_1.35fr] md:gap-12 md:px-[8vw]">
       <div className="home-chat-intro md:pt-8">
         <h2 className="max-w-[11ch] text-4xl leading-[.96] tracking-[-.04em] md:text-6xl">Where are you going <em>today?</em></h2>
@@ -62,14 +99,17 @@ export function GoingOutChat() {
       </div>
       <motion.div initial={false} animate={{ height: panelHeight ?? "auto" }} transition={{ duration: reducedMotion ? 0 : .35, ease: "easeInOut" }} className="home-chat-window min-w-0 self-start overflow-hidden p-4 sm:p-7 md:p-8" aria-label="Chat with Lora" data-state={choice ? "expanded" : "compact"}>
         <div ref={conversation} className="flex flex-col items-start gap-4">
-          <div className="flex max-w-[92%] items-start gap-3 sm:max-w-[80%]">
+          {openingStage > 0 && <div className="flex max-w-[92%] items-start gap-3 sm:max-w-[80%]">
             <LoraAvatar expression={choice ? occasionExpressions[choice] : "welcome"} testId="img-chat-lora-avatar"/>
-            <p className="home-chat-bubble max-w-full bg-[#F8F1E6] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px]" data-testid="text-chat-lora-opening">hey, where are you going today?</p>
-          </div>
-          <div className="flex max-w-full flex-wrap justify-end gap-2 self-end" role="group" aria-label="Choose your plans">
+            <div className="flex min-w-0 flex-col items-start gap-3" aria-live="polite" aria-relevant="additions text">
+              {openingStage >= 2 && <p className="home-chat-bubble max-w-full bg-[#F8F1E6] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px]" data-testid="text-chat-lora-greeting">Hi, I'm Lora — your jewellery bestie.</p>}
+              {openingStage < 3 ? <TypingIndicator/> : <p className="home-chat-bubble max-w-full bg-[#F8F1E6] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px]" data-testid="text-chat-lora-opening">Where are you going today?</p>}
+            </div>
+          </div>}
+          {openingStage === 3 && <div className="home-chat-choices flex max-w-full flex-wrap justify-end gap-2 self-end" role="group" aria-label="Choose your plans">
             {plans.map((plan) => <button key={plan} type="button" onClick={() => choose(plan)} aria-pressed={choice === plan} className={`home-chat-choice inline-flex min-h-12 items-center rounded-full border border-[#F8F1E6] bg-[#F8F1E6] px-5 text-[17px] text-[#2E2622] transition-colors hover:bg-[#E6E4D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8F1E6] ${choice === plan ? "ring-2 ring-[#B8976A] ring-offset-2 ring-offset-[#4A4D32]" : ""}`} data-testid={`button-chat-choice-${plan.toLowerCase().replaceAll(" ", "-")}`}>{plan}</button>)}
             <button type="button" onClick={() => choose("Gift")} aria-pressed={choice === "Gift"} className={`home-chat-choice inline-flex min-h-12 items-center rounded-full border border-[#F8F1E6] bg-[#F8F1E6] px-5 text-[17px] text-[#2E2622] transition-colors hover:bg-[#E6E4D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8F1E6] ${choice === "Gift" ? "ring-2 ring-[#B8976A] ring-offset-2 ring-offset-[#4A4D32]" : ""}`} data-testid="link-chat-gift">Gift</button>
-          </div>
+          </div>}
           {choice && <p className={`home-chat-user-bubble ml-auto max-w-[85%] px-5 py-3.5 text-[17px] leading-relaxed text-[#2E2622] sm:text-[18px] ${choice === "Date" ? "bg-[#D9B1B3]" : "bg-[#70451F] text-[#F8F1E6]"}`} data-testid="text-chat-user-choice">{choice}</p>}
           <div className={`w-full ${choice ? "min-h-8" : "home-chat-status-empty"}`} aria-live="polite" aria-atomic="true" data-testid="status-chat-reply">
             {choice === "Gift" && <div className="flex max-w-[92%] items-start gap-3 sm:max-w-[80%]">
@@ -95,6 +135,15 @@ export function GoingOutChat() {
       </motion.div>
     </div>
   </section>;
+}
+
+function TypingIndicator() {
+  return <div className="home-chat-bubble home-chat-typing bg-[#F8F1E6] px-5 py-3.5 text-[#3D2C29]" role="status" data-testid="status-chat-opening-typing">
+    <span className="sr-only">Lora is typing</span>
+    <span aria-hidden="true" className="flex h-7 items-center gap-1.5">
+      <span className="home-chat-dot"/><span className="home-chat-dot"/><span className="home-chat-dot"/>
+    </span>
+  </div>;
 }
 
 function Recommendation({ product, image, price, add }: { product: Product; image: string; price: string; add: () => void }) {
