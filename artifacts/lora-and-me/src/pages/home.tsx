@@ -85,7 +85,7 @@ export default function Home() {
             </blockquote>
             <div className="closing-signoff">
               <span className="closing-love">Love,</span>
-              <img src={`${base}brand/signature-lora-wine.svg`} alt="Lora" width="74" height="32" className="closing-signature"/>
+              <img src={`${base}brand/signature-lora-wine.svg`} alt="Lora" width="102" height="44" className="closing-signature"/>
             </div>
           </div>
           <div className="closing-newsletter">

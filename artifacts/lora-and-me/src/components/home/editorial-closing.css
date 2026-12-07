@@ -18,21 +18,24 @@
 .home-closing .closing-signoff {
   display: flex;
   align-items: baseline;
-  gap: 13px;
+  gap: 12px;
   margin-top: 24px;
   color: #582D40;
 }
 .home-closing .closing-love {
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 18px;
+  font-size: 22px;
   font-style: italic;
   line-height: 1;
 }
 .home-closing .closing-signature {
   display: block;
   width: auto;
-  height: 32px;
+  height: 44px;
   max-width: none;
+  /* The lettering baseline is ~7px above this SVG's bottom at 44px tall.
+     Lower the artwork so Love aligns with the letters, not the l loop. */
+  transform: translateY(7px);
 }
 .home-closing .closing-newsletter {
   width: 100%;
