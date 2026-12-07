@@ -1,10 +1,12 @@
 ---
 name: Payment artwork policy
-description: Why payment marks may retain white or full-colour artwork on the Deep Wine footer.
+description: Preview payment display versus unconfirmed launch support.
 ---
 
-Use official monochrome or reversed artwork only where the payment brand permits it. If approval is unavailable, preserve the official payment icon rather than tinting it ivory or recreating it with text or CSS.
+The user stated on 2026-12-08 that launch payment methods are “not confirmed yet,” then explicitly requested all six marks be shown as monochrome Warm Ivory preview artwork.
 
-**Why:** The user explicitly prioritised each payment brand's guidelines and recognisability over a uniform ivory appearance. Reversed white is not automatically permission to substitute Warm Ivory.
+**Why:** The later spacing request overrides the earlier instruction to hide the row. Displaying preview marks is not confirmation that any payment method is integrated or supported at launch.
 
-**How to apply:** On future footer-payment refinements, consult the recorded artwork provenance and brand restrictions before changing colours, deleting asset-internal backgrounds or substituting icons. External CSS containers can be transparent without altering supplied artwork.
+**How to apply:** Keep the requested six preview marks visible, with the preview disclaimer. Reconfirm actual supported methods and brand permissions before launch; do not describe recoloured preview artwork as officially approved.
+
+Reversed-white artwork is not automatically permission to substitute ivory. Refer to the recorded source and brand guidance when preparing final launch artwork.

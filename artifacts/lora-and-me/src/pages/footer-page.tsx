@@ -26,6 +26,13 @@ export default function FooterPage({ slug }: { slug: string }) {
       <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-sm text-[#582D40] underline underline-offset-4"><ArrowLeft size={15}/> Back home</Link>
       <h1 className="mt-7 text-4xl font-medium tracking-[-.035em] text-[#582D40] md:text-6xl">{page.title}</h1>
       <p className="mt-6 max-w-xl text-base leading-relaxed">{page.description}</p>
+      {slug === "contact" && <div className="mt-8 text-base leading-relaxed">
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-[#582D40] underline underline-offset-4">
+          WhatsApp: +60 11-2672 1275 <ArrowUpRight size={14} aria-hidden="true"/>
+          <span className="sr-only">, opens in a new tab</span>
+        </a>
+        <p className="mt-4">Mon–Fri, 10am–6pm. I usually reply within a day.</p>
+      </div>}
       <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#582D40]">
         <Link href={shopHref} className="inline-flex min-h-11 items-center underline underline-offset-4">{page.shopCategory ? `Browse ${page.title.toLowerCase()}` : "Browse all pieces"}</Link>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">Message me <ArrowUpRight size={14}/><span className="sr-only"> on WhatsApp, opens in a new tab</span></a>

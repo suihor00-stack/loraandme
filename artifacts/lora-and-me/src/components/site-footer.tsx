@@ -1,77 +1,78 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
-import { SiInstagram, SiTiktok, SiWhatsapp } from "react-icons/si";
+import { SiInstagram, SiMastercard, SiVisa, SiWhatsapp } from "react-icons/si";
 import { Link } from "wouter";
 import { INSTAGRAM_URL } from "@/data/products";
 import { WHATSAPP_URL } from "@/data/site-links";
 import "./site-footer.css";
 
 function PaymentMarks() {
-  return (
-    <div className="footer-payment-marks" aria-label="Payment methods">
-      {[
-        { file: "visa.svg", name: "Visa" },
-        { file: "mastercard.svg", name: "Mastercard" },
-        { file: "fpx-white.png", name: "FPX" },
-        { file: "tng-ewallet.svg", name: "Touch ’n Go eWallet" },
-        { file: "grabpay-white.svg", name: "GrabPay" },
-        { file: "paynow.svg", name: "PayNow" },
-      ].map(({ file, name }) => (
-        <img
-          key={file}
-          className="footer-payment-mark"
-          src={`${import.meta.env.BASE_URL}brand/payments/${file}`}
-          alt={name}
-          height={22}
-        />
-      ))}
-    </div>
-  );
+  const paymentAsset = (file: string) => `${import.meta.env.BASE_URL}brand/payments/${file}`;
+  return <div className="footer-payment-marks" aria-label="Payment methods shown for preview">
+    <svg className="footer-payment-filters" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="footer-payment-dark-ink" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 .97255 0 0 0 0 .94510 0 0 0 0 .90196 -.2126 -.7152 -.0722 0 1"/>
+          <feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1"/></feComponentTransfer>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+        <filter id="footer-payment-light-ink" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 .97255 0 0 0 0 .94510 0 0 0 0 .90196 .2126 .7152 .0722 0 0"/>
+          <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+      </defs>
+    </svg>
+    <SiVisa className="footer-payment-visa" viewBox="0 8 24 8" role="img" aria-label="Visa"/>
+    <SiMastercard className="footer-payment-mastercard" viewBox="0 4 24 16" role="img" aria-label="Mastercard"/>
+    <span role="img" aria-label="FPX" className="footer-payment-mask footer-payment-fpx" style={{ maskImage: `url("${paymentAsset("fpx-white.png")}")` }}/>
+    <img className="footer-payment-mark footer-payment-tng" src={paymentAsset("tng-ewallet.svg")} alt="Touch ’n Go eWallet"/>
+    <span role="img" aria-label="GrabPay" className="footer-payment-mask footer-payment-grabpay" style={{ maskImage: `url("${paymentAsset("grabpay-white.svg")}")` }}/>
+    <img className="footer-payment-mark footer-payment-paynow" src={paymentAsset("paynow.svg")} alt="PayNow"/>
+  </div>;
 }
 
 function FooterColumn({
   title,
   area,
   wide,
-  defaultOpen = false,
+  collapsible = true,
   children,
 }: {
   title: string;
   area: string;
   wide: boolean;
-  defaultOpen?: boolean;
+  collapsible?: boolean;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const [open, setOpen] = useState(false);
   const id = useId();
+  const expanded = wide || !collapsible || open;
 
   return (
     <section className={`footer-column footer-column-${area}`}>
       <h2 className="footer-column-heading">
-        {wide ? title : <button
+        {wide || !collapsible ? title : <button
           type="button"
-          aria-expanded={wide || open}
+          aria-expanded={open}
           aria-controls={id}
-          onClick={() => {
-            if (!wide) setOpen(value => !value);
-          }}
+          onClick={() => setOpen(value => !value)}
         >
           {title}
-          <ChevronDown size={16} aria-hidden="true" className={open ? "is-open" : ""} />
+          <span className="footer-accordion-indicator" aria-hidden="true">{open ? "−" : "+"}</span>
         </button>}
       </h2>
-      <div id={id} hidden={!wide && !open} className="footer-column-content">
-        {children}
+      <div id={id} className={`footer-column-panel ${expanded ? "is-expanded" : ""}`} inert={!expanded} aria-hidden={!expanded}>
+        <div className="footer-column-clip"><div className="footer-column-content">{children}</div></div>
       </div>
     </section>
   );
 }
 
 export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
-  const [wide, setWide] = useState(() => window.matchMedia("(min-width: 768px)").matches);
+  const [wide, setWide] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px)");
+    const media = window.matchMedia("(min-width: 1024px)");
     const update = () => setWide(media.matches);
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
@@ -98,9 +99,6 @@ export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
             >
               <SiInstagram aria-hidden="true" />
             </a>
-            <Link className="footer-social-link" href="/tiktok" aria-label="TikTok">
-              <SiTiktok aria-hidden="true" />
-            </Link>
           </nav>
         </div>
 
@@ -109,8 +107,8 @@ export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
             <ul className="footer-links">
               <li><Link href="/shop">Shop all</Link></li>
               <li><Link href="/new-in">New in</Link></li>
+              <li><a href={`${import.meta.env.BASE_URL}#loras-picks`}>Lora's picks</a></li>
               <li><Link href="/gift-guide">Gift guide</Link></li>
-              <li><a href={`${import.meta.env.BASE_URL}#story`}>Our story</a></li>
             </ul>
           </nav>
         </FooterColumn>
@@ -127,19 +125,18 @@ export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
           </nav>
         </FooterColumn>
 
-        <FooterColumn title="Here for you" area="help" wide={wide} defaultOpen>
-          <p className="footer-intro">Questions, sizing, or just can't decide? Message me.</p>
+        <FooterColumn title="Here for you" area="help" wide={wide} collapsible={false}>
+          <p className="footer-intro">I'm just a message away.</p>
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="footer-whatsapp"
+            className="footer-contact-link"
+            aria-label="Say hello! Message Lora on WhatsApp"
           >
             <SiWhatsapp aria-hidden="true" />
-            <span>+60 11-2672 1275</span>
-            <span className="sr-only">, opens WhatsApp in a new tab</span>
+            <span>Say hello!</span>
           </a>
-          <p className="footer-response">Mon–Fri, 10am–6pm. I usually reply within a day.</p>
         </FooterColumn>
       </div>
 
@@ -153,7 +150,7 @@ export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
               <span aria-hidden="true">·</span>
               <Link href="/terms">Terms</Link>
             </div>
-            <PaymentMarks />
+            <PaymentMarks/>
           </div>
           <p className="footer-preview-note">Preview site — details not final.</p>
         </div>

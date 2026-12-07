@@ -2,4 +2,5 @@
 - [Lora character identity](lora-character-identity.md) — Fictional virtual jewellery bestie: 70% effortlessly chic, 20% playful, 10% cheeky; use supplied portraits only.
 - [Drawer thumbnail fidelity](drawer-thumbnail-policy.md) — Use drawer-photo close-ups while product associations are locked; catalogue substitutions can show different jewellery.
 - [Product photo pairing](product-photo-pairing.md) — Worn-photo crossfades require a reliable one-to-one product match; keep original photos when uncertain.
-- [Payment artwork policy](payment-artwork-policy.md) — Approved brand artwork takes priority over matching every payment mark to the footer's ivory.
+- [Payment artwork policy](payment-artwork-policy.md) — User requested all six ivory preview marks despite unconfirmed launch methods; do not imply live payment support.
+- [Footer design intent](footer-design-intent.md) — The final footer brief supersedes earlier layouts: brand first, utility second; hide unconfirmed contact channels.

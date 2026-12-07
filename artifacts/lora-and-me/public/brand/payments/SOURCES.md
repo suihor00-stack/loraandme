@@ -1,7 +1,11 @@
 # Payment artwork
 
-These assets are displayed without recolouring, filters, reshaping or extra containers.
-Official artwork takes precedence over matching the footer's ivory colour.
+The files in this directory preserve the downloaded source artwork. The current
+footer presents monochrome ivory preview marks at the user's explicit request:
+Visa and Mastercard use the existing Simple Icons library, FPX and GrabPay use
+alpha masks, and TNG and PayNow use colour-to-alpha filters to remove background
+fields. These preview treatments are not a claim of official brand approval.
+Review artwork permissions and actual accepted methods before launch.
 
 - **FPX:** official reversed-white PNG from the logo archive linked by
   https://docs.paynet.my/docs/fpx/branding-guidelines
@@ -20,10 +24,8 @@ Official artwork takes precedence over matching the footer's ivory colour.
 - **PayNow:** original acceptance artwork distributed through Adyen:
   https://media.ffycdn.net/eu/adyen/4sM3YmmLjg2ARgfxJAcS.svg
 
-The white fields embedded in the Visa, Mastercard and PayNow acceptance assets
-belong to the supplied artwork; CSS adds no background or border. Keep them unless
-a suitable approved transparent variant is supplied. Do not recreate logos with
-text or CSS circles.
+The white fields embedded in the downloaded Visa, Mastercard and PayNow assets
+belong to those source files. The current footer adds no containers or borders.
 
 Mastercard's digital acceptance symbol must remain full colour; its solid mark
 is restricted to cases where full-colour reproduction is unavailable:

@@ -350,3 +350,17 @@ mtime_ms = 1796659168134
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/d7386528-34f2-4809-a016-ffef261bfbc4/22a59d54-46b1-4185-bde5-54099bab3d2d"
 storage_version_token = "1796659208129785"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "qYNdgmmE_MpBfM8DBw3Ol"
+uri = "file://screenshots/footer-spacing-1440.jpg"
+type = "image"
+title = "Updated footer — 1440px"
+description = "Revised spacing and column widths, six ivory payment marks, and one inline WhatsApp Say hello! link."
+logical_id = "79560e95-3578-41eb-a1d5-fe5aaa14a873"
+content_hash = "sha256:7e1303f42285b01e9e3d1cc6a404e37c4939d46695962cd63843f252d21a6296"
+size = 73537
+mtime_ms = 1796660907637
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/79560e95-3578-41eb-a1d5-fe5aaa14a873/cee3ba94-6bb5-4419-ae35-1b3a1bdd1cfe"
+storage_version_token = "1796660956331027"
+content_type = "image/jpeg"

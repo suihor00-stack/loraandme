@@ -1,6 +1,10 @@
 type FooterPageInfo = { title: string; description: string; shopCategory?: string };
 
 export const footerPages: Record<string, FooterPageInfo> = {
+  contact: {
+    title: "Say hello",
+    description: "I'm just a message away. If you have a question about a piece, need a little sizing advice, or can't decide, I'd love to help.",
+  },
   "new-in": {
     title: "New in",
     description: "A space for the newest pieces. This edit will be added before launch; for now, you can explore the current collection.",
