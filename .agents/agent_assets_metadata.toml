@@ -56,3 +56,31 @@ mtime_ms = 1796620604809
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/834697f4-bd5e-4812-9038-bb4a0b9a8c12/80ab4b0a-da67-4e35-b63e-65d0279452e0"
 storage_version_token = "1796620640807679"
 content_type = "image/png"
+
+[[outputs]]
+id = "YwIZZ0itR5n33NQ6oB022"
+uri = "file://generated-artifacts/drawer-refinement/desktop.png"
+type = "image"
+title = "Drawer selection — desktop preview"
+description = "Anchored Pearl Drop Earrings card, soft spotlight and expanded numbered row. Interactive canvas prototype; main website unchanged."
+logical_id = "5bcc11f6-64e5-498b-8978-b390918bfd72"
+content_hash = "sha256:612abac46fcb89c79efcaf6835190447ba46e3dee30fcebbeb5459f8a4473b6b"
+size = 836408
+mtime_ms = 1796622281258
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/5bcc11f6-64e5-498b-8978-b390918bfd72/4077e059-002a-4b5e-9cda-a3a39f10ac39"
+storage_version_token = "1796622388673141"
+content_type = "image/png"
+
+[[outputs]]
+id = "z5zG6HD8dsbOwm7lS4eqS"
+uri = "file://generated-artifacts/drawer-refinement/mobile.png"
+type = "image"
+title = "Drawer selection — mobile preview"
+description = "Stacking Ring Trio selected above its sliding bottom sheet. Interactive prototype with local preview-only add feedback."
+logical_id = "8eac2009-56f2-4e2c-af62-c162d6bceb6c"
+content_hash = "sha256:6a83ec6d73aefb81eb5186503b41e754498257d7f6b6560254f9a6d55d2c371e"
+size = 268382
+mtime_ms = 1796622284734
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/8eac2009-56f2-4e2c-af62-c162d6bceb6c/f90b3b4f-6680-46b0-9a4b-0f6c57c9f539"
+storage_version_token = "1796622389942257"
+content_type = "image/png"
