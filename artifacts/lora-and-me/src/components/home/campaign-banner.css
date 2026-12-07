@@ -1,18 +1,18 @@
 .home-campaign .campaign-photo {
-  --campaign-final-scale: 1.04;
+  --campaign-final-scale: 1.08;
   transform: scale(1);
   /* The pendant sits lower in the wide crop than in the mobile crop. */
   transform-origin: 49% 85%;
 }
 @media (max-width: 767px) {
   .home-campaign .campaign-photo {
-    --campaign-final-scale: 1.02;
+    --campaign-final-scale: 1.05;
     transform-origin: 49% 64%;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .home-campaign .campaign-photo[data-push-in="true"][data-hold-final="false"] {
-    animation: campaign-camera-push 8s ease-out 1 forwards;
+    animation: campaign-camera-push 6s linear 1 forwards;
   }
   .home-campaign .campaign-photo[data-hold-final="true"] {
     transform: scale(var(--campaign-final-scale));

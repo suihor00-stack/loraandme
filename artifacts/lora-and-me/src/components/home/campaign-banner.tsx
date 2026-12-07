@@ -20,12 +20,12 @@ export function CampaignBanner() {
   useEffect(() => {
     if (!imageLoaded || hasEntered || !banner.current) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= .3) {
+      if (entry.isIntersecting && entry.intersectionRatio >= .5) {
         campaignEnteredThisPage = true;
         setHasEntered(true);
         observer.disconnect();
       }
-    }, { threshold: .3 });
+    }, { threshold: .5 });
     observer.observe(banner.current);
     return () => observer.disconnect();
   }, [imageLoaded, hasEntered]);

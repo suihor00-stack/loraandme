@@ -224,3 +224,31 @@ mtime_ms = 1796632217794
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/d9d3c594-5f9a-417e-9d96-0586dc6607c0/4b281e88-0b09-4585-b64f-e73712a42a54"
 storage_version_token = "1796632266564056"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "mCyBdDp5JKrn8cDdyDW4T"
+uri = "file://generated-artifacts/campaign-motion/desktop-motion.gif"
+type = "image"
+title = "Verified desktop banner motion"
+description = "Sampled live-preview frames across six seconds: scale 1.00 to 1.08. The website animates continuously."
+logical_id = "555065c0-14fc-437b-8faf-a317cc3b14c8"
+content_hash = "sha256:5aa9c6a88b6d221a4a84a7e3705c48f79788e3d50bc24e5bf9081a59d1d8fcfa"
+size = 1456341
+mtime_ms = 1796635790057
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/555065c0-14fc-437b-8faf-a317cc3b14c8/0509deb2-145a-470e-af14-9322d78cdbfd"
+storage_version_token = "1796635834784930"
+content_type = "image/gif"
+
+[[outputs]]
+id = "vW9yljmEFUVr1mJ3AO11e"
+uri = "file://generated-artifacts/campaign-motion/mobile-motion.gif"
+type = "image"
+title = "Verified mobile banner motion"
+description = "Sampled live-preview frames across six seconds: scale 1.00 to 1.05. The website animates continuously."
+logical_id = "52c2f1ed-ea31-47ac-8d8d-a99d85b737a7"
+content_hash = "sha256:197f38d00a6d8a62d8743990a7ab8b5deaa38bf5ce9a6cc755e8e4adffc72197"
+size = 907377
+mtime_ms = 1796635790929
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:024460bb-c5c5-4d32-9f1e-09cb95b5abd9/52c2f1ed-ea31-47ac-8d8d-a99d85b737a7/d08c613d-5ba5-4214-ad8c-75559278a64d"
+storage_version_token = "1796635836099797"
+content_type = "image/gif"
