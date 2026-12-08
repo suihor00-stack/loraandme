@@ -1,7 +1,7 @@
-export function BrandLogo({ footer = false, inverse = false, colourway = false }: { footer?: boolean; inverse?: boolean; colourway?: boolean }) {
+export function BrandLogo({ footer = false, inverse = false, colourway = true }: { footer?: boolean; inverse?: boolean; colourway?: boolean }) {
   const logoColour = colourway ? (footer ? "butter" : inverse ? "ivory" : "wine") : footer || inverse ? "ivory" : "olive";
   return (
-    <span className={`${footer ? "inline-flex shrink-0 bg-[#4A4D32] p-10" : "inline-flex shrink-0 p-6 md:p-[31.2px]"} ${colourway && footer ? "brand-logo-burgundy-footer" : ""}`}>
+    <span className={`${footer ? "inline-flex shrink-0 bg-[#582D40] p-10" : "inline-flex shrink-0 p-6 md:p-[31.2px]"} ${colourway && footer ? "brand-logo-burgundy-footer" : ""}`}>
       <img
         src={`${import.meta.env.BASE_URL}brand/logo-stacked-${logoColour}.svg`}
         alt="Lora & Me"

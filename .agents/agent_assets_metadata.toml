@@ -980,3 +980,73 @@ mtime_ms = 1796733270686
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/54156c08-4d83-4836-905a-04ad92b5dda9/18ba5366-0016-4dc5-89d1-1d2cb9e33e1c"
 storage_version_token = "1796733297554188"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "VC8DhkY4cFssHClEoAI6X"
+uri = "file://screenshots/header-fix-home-scrolled-1440.jpg"
+type = "image"
+title = "Homepage Header — Scrolled Solid State (1440px)"
+description = "Source-of-truth Homepage solid header with Deep Wine wordmark, navigation, RM/SGD selector, and icons on Warm Ivory."
+logical_id = "24a5e426-8c92-476a-bbcf-96cadc6f2595"
+content_hash = "sha256:8e23ace8aeeb6581619e7717de71f5975a7e1ab993eacdc7c5c04dd590a014b2"
+size = 40358
+mtime_ms = 1796733719714
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/24a5e426-8c92-476a-bbcf-96cadc6f2595/420c0fb5-a3b1-4507-8a0d-63c32433fbff"
+storage_version_token = "1796733751400953"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "tcdzGCedb3K_gbzF_uOu3"
+uri = "file://screenshots/header-fix-our-story-1440.jpg"
+type = "image"
+title = "Our Story Header — Solid State (1440px)"
+description = "Our Story header now matching the Homepage solid header identically across wordmark, navigation, RM/SGD selector, icons, background, and border."
+logical_id = "1d0d2f79-a9b5-458a-88bc-89f58d8ec10a"
+content_hash = "sha256:dea08e2c8480822175e7a869060beb5713b1d3c6cf8894859804a9943bd4562e"
+size = 31525
+mtime_ms = 1796733721494
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/1d0d2f79-a9b5-458a-88bc-89f58d8ec10a/c384f34e-0fd4-4d22-aaa5-80dec7938c9b"
+storage_version_token = "1796733752663713"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "QY1UhpVHOrVnB8jG-ihHP"
+uri = "file://screenshots/header-fix-shop-1440.jpg"
+type = "image"
+title = "Shop Header — Solid State (1440px)"
+description = "Shop page inheriting the exact same shared Burgundy/Warm Ivory header."
+logical_id = "5829d0a7-23cf-4788-91d6-37a2f3300fcd"
+content_hash = "sha256:2ebfe34953a0c594cbffaa1865531244c4cda8467c2f9c640bfeb53e13b8f2fb"
+size = 28002
+mtime_ms = 1796733722986
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/5829d0a7-23cf-4788-91d6-37a2f3300fcd/bce0a157-d42b-4de3-b99e-7e4919b471ac"
+storage_version_token = "1796733753941399"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "8MG-t99BwQQ93Cs5k4HY6"
+uri = "file://screenshots/header-fix-home-hero-1440.jpg"
+type = "image"
+title = "Homepage Header — Transparent Hero Overlay (1440px)"
+description = "Preserved transparent overlay header over the Homepage Hero."
+logical_id = "cdfcee75-4216-41f8-aa1e-65fb8b529d59"
+content_hash = "sha256:07ee8742974621fbc70a0f1afbc4d9d17643a7222d53b77e71f4c3a8fe5d9024"
+size = 49657
+mtime_ms = 1796733717678
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cdfcee75-4216-41f8-aa1e-65fb8b529d59/5f07b68c-434e-4554-9d60-f4c505ac60c0"
+storage_version_token = "1796733755224812"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "NKXc8umbpY2_NfilTg6WR"
+uri = "file://screenshots/header-fix-our-story-mobile-390.jpg"
+type = "image"
+title = "Our Story Header — Mobile (390px)"
+description = "Consistent Deep Wine wordmark and icons on Warm Ivory on mobile."
+logical_id = "aaae8827-d13e-4b28-a448-16ee07892fea"
+content_hash = "sha256:e658b37e01e7bf633b51f8264b4eb7508a09b2f17c1327174aaa25dcc93c1d07"
+size = 21746
+mtime_ms = 1796733724602
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/aaae8827-d13e-4b28-a448-16ee07892fea/2b6f58da-505c-4d8e-9de5-f91461a64c4e"
+storage_version_token = "1796733756480753"
+content_type = "image/jpeg"

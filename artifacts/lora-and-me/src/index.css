@@ -823,14 +823,6 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
   background-image: none;
   color: #F7F3EE;
 }
-.home-burgundy-colorway .site-header-home[data-compact="true"] nav a:hover,
-.home-burgundy-colorway .site-header-home[data-compact="true"] nav button:hover,
-.home-burgundy-colorway .site-header-home[data-compact="true"] > div > div > button:hover {
-  color: #582D40;
-}
-.home-burgundy-colorway .site-header-home .bg-\[\#4A4D32\] {
-  background-color: #582D40;
-}
 .brand-logo-burgundy-footer {
   background-color: #582D40;
 }
