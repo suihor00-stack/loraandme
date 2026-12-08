@@ -41,7 +41,7 @@ export default function Home() {
   }, []);
 
   const featured = featuredIds.map((id) => products.find((product) => product.id === id)).filter((product): product is Product => !!product);
-  const price = (product: Product) => bag.fmt(bag.priceOf(product));
+  const price = (product: Product) => bag.formatPrice(product);
 
   return <div className={`min-h-[100dvh] overflow-x-clip bg-[#F7F3EE] text-[#2E2622] ${burgundyColourway ? "home-burgundy-colorway" : "home-original-colorway"}`} data-colourway={burgundyColourway ? "burgundy" : "original"}>
     <SiteHeader overlay/>

@@ -1148,3 +1148,45 @@ mtime_ms = 1796736263370
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/3e76df24-a016-4360-b293-61412c2cb30f/519d843f-2e31-4d31-886c-c7b1f1fb6791"
 storage_version_token = "1796736290758767"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "dKRFLQQ8sWqDw28NlqQSE"
+uri = "file://screenshots/stage02-product-my-1440.jpg"
+type = "image"
+title = "Malaysia Market (MY) — RM49.00"
+description = "Product detail page under Malaysia market with confirmed MYR pricing and MY header selector."
+logical_id = "6cfc7be7-3139-4c76-85ab-75de624c5a7c"
+content_hash = "sha256:ba2be5a46b7b5e9431cece4fc8f306376e9951e36fcd2210786e0fbd5ed9608c"
+size = 104731
+mtime_ms = 1796736841062
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/6cfc7be7-3139-4c76-85ab-75de624c5a7c/43c867a9-0212-4a0e-9e4d-498ad9a41833"
+storage_version_token = "1796736869017454"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "A-x01PteGcqH7ont-2k-o"
+uri = "file://screenshots/stage02-product-sg-1440.jpg"
+type = "image"
+title = "Singapore Market (SG) — S$15.00"
+description = "Product detail page under Singapore market with independent confirmed SGD pricing and SG header selector."
+logical_id = "02f44985-27aa-4faa-909f-cbbb99abcc80"
+content_hash = "sha256:e986897bf43f6a664b7e4609e7bd011e945142df18649fa1854c832d69ae0061"
+size = 104546
+mtime_ms = 1796736842950
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/02f44985-27aa-4faa-909f-cbbb99abcc80/7665c397-8472-4685-9235-cea3ac2cad4c"
+storage_version_token = "1796736870300141"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "dAv3gTEgfraPFO7zyRb1l"
+uri = "file://screenshots/stage02-product-intl-1440.jpg"
+type = "image"
+title = "International Market (INTL) — USD Price TBC"
+description = "Product detail page under International market showing honest unconfirmed USD status without fabricated retail prices."
+logical_id = "798f4dc9-9749-46cf-8b15-527329e78163"
+content_hash = "sha256:6c7be607fecd7f9460c3a4f4385362ea5b51279e184c2ff22557b04e4880821b"
+size = 105195
+mtime_ms = 1796736844866
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/798f4dc9-9749-46cf-8b15-527329e78163/61461157-1cbd-477d-b75b-0514dec1f408"
+storage_version_token = "1796736871607967"
+content_type = "image/jpeg"

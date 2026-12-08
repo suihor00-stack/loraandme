@@ -126,7 +126,7 @@ export function GoingOutChat() {
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3" data-testid="list-chat-recommendations">
                 {suggestions[reply].products.map(({ id, image }) => {
                   const product = products.find((item) => item.id === id)!;
-                  return <Recommendation key={id} product={product} image={`${import.meta.env.BASE_URL}images/${image}`} price={bag.fmt(bag.priceOf(product))} add={() => bag.add(product.id)}/>;
+                  return <Recommendation key={id} product={product} image={`${import.meta.env.BASE_URL}images/${image}`} price={bag.formatPrice(product)} add={() => bag.add(product.id)}/>;
                 })}
               </div>
             </div>}

@@ -37,7 +37,7 @@ export default function ProductPage() {
       meta.setAttribute("content", `${product.name} — ${product.note} Explore sample details from Lora & Me.`);
     } else document.title = "Piece not found | Lora & Me";
   }, [id, product]);
-  const price = product ? bag.fmt(bag.priceOf(product)) : "";
+  const price = product ? bag.formatPrice(product) : "";
   const detailSpecs = product ? [
     ["Material", product.specs.material],
     ["Hypoallergenic", product.specs.hypoallergenic ? "Yes" : "No"],
@@ -87,12 +87,12 @@ export default function ProductPage() {
           </div>
           <button onClick={add} className="mt-8 w-full bg-[#4A4D32] px-6 py-4 font-medium text-[#F7F3EE] transition-colors hover:bg-[#6B6E4A]" data-testid={`button-add-product-${product.id}`}>Add to bag · {price}</button>
           <p role="status" aria-live="polite" className="mt-3 min-h-6 text-sm text-[#4A4D32]">{status}</p>
-          <p className="mt-2 text-xs text-[#2E2622]/55">Design preview only — this piece can’t be ordered yet.</p>
+          <p className="mt-2 text-xs text-[#2E2622]/55">{bag.market.checkout.reason === "international_launch_restricted" ? bag.market.checkout.customerMessage : "Design preview only — this piece can’t be ordered yet."}</p>
         </div>
       </section>
        <section className="bg-[#E6E4D6] py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-10"><div className="flex items-end justify-between gap-5"><div><p className="text-sm text-[#6B6E4A]">A little company</p><h2 className="mt-2 text-4xl font-bold md:text-5xl">Wear it with <em>these</em></h2></div><Link href="/shop" className="hidden items-center gap-2 text-sm md:flex">See all pieces <ArrowRight size={15}/></Link></div>
-          <div className="mt-9 grid grid-cols-2 gap-5 md:grid-cols-3 md:gap-8">{pairs.map((piece) => <ProductCard key={piece.id} p={piece} price={bag.fmt(bag.priceOf(piece))} onAdd={() => bag.add(piece.id)}/>)}</div>
+          <div className="mt-9 grid grid-cols-2 gap-5 md:grid-cols-3 md:gap-8">{pairs.map((piece) => <ProductCard key={piece.id} p={piece} price={bag.formatPrice(piece)} onAdd={() => bag.add(piece.id)}/>)}</div>
         </div>
       </section>
     </main>

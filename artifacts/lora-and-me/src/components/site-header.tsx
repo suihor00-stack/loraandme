@@ -4,17 +4,12 @@ import { Check, ChevronDown, Menu, Search, ShoppingCart } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { BrandLogo } from "@/components/brand-logo";
-import { useBag, type Region } from "@/hooks/use-bag";
+import { MARKET_LIST } from "@/config/markets";
+import { useBag } from "@/hooks/use-bag";
 import { useFaqDrawer } from "@/hooks/use-faq-drawer";
 import { GiftCardEditor } from "@/components/gift-card-editor";
 
 const categories = [["All", ""], ["Necklaces", "necklaces"], ["Earrings", "earrings"], ["Rings", "rings"], ["Bracelets", "bracelets"]] as const;
-
-const REGION_OPTIONS: readonly { code: Region; name: string; detail: string; mobileLabel: string }[] = [
-  { code: "MY", name: "Malaysia", detail: "MYR · RM", mobileLabel: "Malaysia (MYR)" },
-  { code: "SG", name: "Singapore", detail: "SGD · S$", mobileLabel: "Singapore (SGD)" },
-  { code: "INTL", name: "International", detail: "USD · US$", mobileLabel: "International (USD)" },
-];
 
 function getDevHeaderPreview() {
   if (!import.meta.env.DEV || typeof window === "undefined") return null;
@@ -56,7 +51,7 @@ function RegionDropdown({ inverse = false, initialOpen = false }: { inverse?: bo
         event.preventDefault();
         setOpen(true);
         requestAnimationFrame(() => {
-          const activeIndex = REGION_OPTIONS.findIndex((opt) => opt.code === bag.region);
+          const activeIndex = MARKET_LIST.findIndex((opt) => opt.code === bag.region);
           optionRefs.current[activeIndex >= 0 ? activeIndex : 0]?.focus();
         });
       }
@@ -66,16 +61,16 @@ function RegionDropdown({ inverse = false, initialOpen = false }: { inverse?: bo
   const handleOptionKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      optionRefs.current[(index + 1) % REGION_OPTIONS.length]?.focus();
+      optionRefs.current[(index + 1) % MARKET_LIST.length]?.focus();
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      optionRefs.current[(index - 1 + REGION_OPTIONS.length) % REGION_OPTIONS.length]?.focus();
+      optionRefs.current[(index - 1 + MARKET_LIST.length) % MARKET_LIST.length]?.focus();
     } else if (event.key === "Home") {
       event.preventDefault();
       optionRefs.current[0]?.focus();
     } else if (event.key === "End") {
       event.preventDefault();
-      optionRefs.current[REGION_OPTIONS.length - 1]?.focus();
+      optionRefs.current[MARKET_LIST.length - 1]?.focus();
     }
   };
 
@@ -111,7 +106,7 @@ function RegionDropdown({ inverse = false, initialOpen = false }: { inverse?: bo
             Shopping region
           </p>
           <div className="pt-1">
-            {REGION_OPTIONS.map((option, index) => {
+            {MARKET_LIST.map((option, index) => {
               const selected = bag.region === option.code;
               return (
                 <button
@@ -130,8 +125,8 @@ function RegionDropdown({ inverse = false, initialOpen = false }: { inverse?: bo
                   className={`flex w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-[#582D40]/[0.05] focus-visible:bg-[#582D40]/[0.06] focus-visible:outline-none ${selected ? "bg-[#582D40]/[0.03]" : ""}`}
                 >
                   <span className="flex flex-col">
-                    <span className="text-[14px] font-medium leading-snug text-[#582D40]">{option.name}</span>
-                    <span className="text-[12px] font-normal leading-snug text-[#582D40]/65">{option.detail}</span>
+                    <span className="text-[14px] font-medium leading-snug text-[#582D40]">{option.displayName}</span>
+                    <span className="text-[12px] font-normal leading-snug text-[#582D40]/65">{option.dropdownDetail}</span>
                   </span>
                   {selected && <Check size={14} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-[#582D40]" />}
                 </button>
@@ -270,7 +265,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <div className="mt-7 border-t border-[#582D40]/[0.14] pt-5" role="radiogroup" aria-label="Shopping region">
           <p className="mb-2 px-2 text-xs font-normal text-[#582D40]/65">Shopping region</p>
           <div className="grid gap-1">
-            {REGION_OPTIONS.map((option) => {
+            {MARKET_LIST.map((option) => {
               const selected = bag.region === option.code;
               return (
                 <button
@@ -303,13 +298,57 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
 export function BagPanel() {
   const bag = useBag();
+  const hasUnavailable = bag.checkout.unavailableItems.length > 0;
+  const hasUnpriced = bag.checkout.unpricedItems.length > 0;
   return <Sheet open={bag.open} onOpenChange={bag.setOpen}>
     <SheetContent side="right" className="flex w-[92vw] max-w-md flex-col border-[#582D40]/[0.14] bg-[#F8F1E6] text-[#3D2C29]">
-      <SheetTitle className="font-serif text-3xl font-normal text-[#582D40]">Your bag</SheetTitle><SheetDescription>Saved in this browser only. Checkout is not live.</SheetDescription>
+      <SheetTitle className="font-serif text-3xl font-normal text-[#582D40]">Your bag</SheetTitle>
+      <SheetDescription>
+        Shopping in {bag.market.displayName} ({bag.market.currency}). Saved in this browser only.
+      </SheetDescription>
       {bag.lines.length ? <>
-        <ul className="mt-4 flex-1 divide-y divide-[#582D40]/[0.14] overflow-y-auto">{bag.lines.map((line) => <li key={line.id} className="flex gap-3 py-4"><img src={line.product.image} alt="" className="h-20 w-20 object-cover"/><div className="min-w-0 flex-1"><p className="font-medium">{line.product.name}</p><p className="mt-1 text-xs text-[#3D2C29]/65">{bag.fmt(bag.priceOf(line.product))}</p><div className="mt-3 flex items-center gap-3"><button aria-label={`Decrease ${line.product.name} quantity`} onClick={() => bag.setQty(line.id, line.qty - 1)}>−</button><span>{line.qty}</span><button aria-label={`Increase ${line.product.name} quantity`} onClick={() => bag.setQty(line.id, line.qty + 1)}>+</button><button aria-label={`Remove ${line.product.name}`} className="ml-auto underline" onClick={() => bag.setQty(line.id, 0)}>Remove</button></div></div><span className="text-sm">{bag.fmt(bag.priceOf(line.product) * line.qty)}</span></li>)}</ul>
-        <GiftCardEditor idPrefix="shared-bag"/><div className="border-t border-[#582D40]/15 pt-4"><div className="flex justify-between font-medium"><span>Subtotal</span><span>{bag.fmt(bag.total)}</span></div><p className="mt-3 text-xs text-[#3D2C29]/60">Checkout is not available in this preview.</p></div>
-      </> : <div className="flex-1 pt-8"><p className="font-serif text-2xl text-[#582D40]">A little room for something lovely.</p><Link href="/shop" onClick={() => bag.setOpen(false)} className="mt-4 inline-block text-[#582D40] underline underline-offset-4">Browse the collection</Link></div>}
+        <ul className="mt-4 flex-1 divide-y divide-[#582D40]/[0.14] overflow-y-auto">
+          {bag.lines.map((line) => (
+            <li key={line.id} className="flex gap-3 py-4">
+              <img src={line.product.image} alt="" className="h-20 w-20 object-cover"/>
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">{line.product.name}</p>
+                <p className="mt-1 text-xs text-[#3D2C29]/65">{line.pricing.formatted}</p>
+                <div className="mt-3 flex items-center gap-3">
+                  <button aria-label={`Decrease ${line.product.name} quantity`} onClick={() => bag.setQty(line.id, line.qty - 1)}>−</button>
+                  <span>{line.qty}</span>
+                  <button aria-label={`Increase ${line.product.name} quantity`} onClick={() => bag.setQty(line.id, line.qty + 1)}>+</button>
+                  <button aria-label={`Remove ${line.product.name}`} className="ml-auto underline" onClick={() => bag.setQty(line.id, 0)}>Remove</button>
+                </div>
+              </div>
+              <span className="text-sm whitespace-nowrap">{line.lineTotal !== null ? bag.fmt(line.lineTotal) : line.pricing.formatted}</span>
+            </li>
+          ))}
+        </ul>
+        {(hasUnavailable || hasUnpriced) && (
+          <div className="mb-3 rounded-[2px] border border-[#582D40]/15 bg-[#582D40]/[0.04] px-3.5 py-2.5 text-xs leading-relaxed text-[#582D40]">
+            {hasUnavailable
+              ? `Some items in your bag are not available in ${bag.market.displayName}. Your items remain saved here if you switch back.`
+              : `${bag.market.currency} pricing is not yet confirmed for ${bag.checkout.unpricedItems.length === bag.lines.length ? "these items" : "some items in your bag"}. Your saved items have not been removed.`}
+          </div>
+        )}
+        <GiftCardEditor idPrefix="shared-bag"/>
+        <div className="border-t border-[#582D40]/15 pt-4">
+          <div className="flex justify-between font-medium">
+            <span>Subtotal</span>
+            <span data-testid="bag-subtotal">{bag.total !== null ? bag.fmt(bag.total) : `${bag.market.currency} price TBC`}</span>
+          </div>
+          <p className="mt-3 text-xs text-[#3D2C29]/65" data-testid="bag-checkout-notice">
+            {bag.checkout.customerMessage}
+          </p>
+        </div>
+      </> : <div className="flex-1 pt-8">
+        <p className="font-serif text-2xl text-[#582D40]">A little room for something lovely.</p>
+        <Link href="/shop" onClick={() => bag.setOpen(false)} className="mt-4 inline-block text-[#582D40] underline underline-offset-4">Browse the collection</Link>
+        {bag.market.checkout.reason === "international_launch_restricted" && (
+          <p className="mt-6 text-xs text-[#3D2C29]/65" data-testid="bag-checkout-notice">{bag.market.checkout.customerMessage}</p>
+        )}
+      </div>}
     </SheetContent>
   </Sheet>;
 }
