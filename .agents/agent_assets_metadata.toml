@@ -504,3 +504,59 @@ mtime_ms = 1796715717378
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/403af8f2-8d8b-4f88-8a68-cc78168c8e94/84601c2a-b97c-417e-813a-2930238dd178"
 storage_version_token = "1796715826058194"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "3E7gWP43N_JiP6A9g_6Cx"
+uri = "file://screenshots/our-story-desktop-top-1440.jpg"
+type = "image"
+title = "Our Story — Desktop above-the-fold (1440px)"
+description = "Chapter One opening heading and 16:9 candid morning still life photograph on Warm Ivory with unchanged site header."
+logical_id = "a51310d0-cb1b-43fe-8134-95f2e5c7c7ae"
+content_hash = "sha256:5b6cf1c364fdce877a968c7baea08545d125e74c9281c2087d05c0ffb52fcd78"
+size = 151572
+mtime_ms = 1796717714353
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/a51310d0-cb1b-43fe-8134-95f2e5c7c7ae/26669c4f-4331-4e5a-b158-58e8f141c341"
+storage_version_token = "1796717778606653"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "tKDbaBsyoZSDYLyRMv9v_"
+uri = "file://screenshots/our-story-desktop-full-1440.jpg"
+type = "image"
+title = "Our Story — Desktop full page (1440px)"
+description = "All four editorial chapters: The beginning, The connection on Soft Butter Yellow, The belief asymmetrical split and statement, and The little note stationery card with Ghost Button CTA."
+logical_id = "4fe00c8f-2f0a-4f57-b629-63c7194d5d30"
+content_hash = "sha256:c5f224a857f73407f667454fff23b9a03d051f7dc98ab595dfc33d27bb26c00d"
+size = 345852
+mtime_ms = 1796717750337
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/4fe00c8f-2f0a-4f57-b629-63c7194d5d30/a098ae92-636c-4df3-8d30-574f1a67d591"
+storage_version_token = "1796717779890082"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "a7iFaHn9n4b0whe69SQox"
+uri = "file://screenshots/our-story-mobile-top-390.jpg"
+type = "image"
+title = "Our Story — Mobile above-the-fold (390px)"
+description = "Mobile Chapter One with centred heading, 16:9 morning photograph, and left-aligned introduction."
+logical_id = "4a837544-5ffe-47b8-a493-668ea5019eb4"
+content_hash = "sha256:6ff1a3bbde86e70b8a4f405d6e9eaae70a19b93403fd987f874966f1a5e16a08"
+size = 36053
+mtime_ms = 1796717718181
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/4a837544-5ffe-47b8-a493-668ea5019eb4/45edafb8-cc52-4ebc-9a2d-d7644c5d6331"
+storage_version_token = "1796717781183480"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "62U_Mz0fU0mt7_MnCwdsq"
+uri = "file://screenshots/our-story-mobile-full-390.jpg"
+type = "image"
+title = "Our Story — Mobile full page (390px)"
+description = "Full responsive mobile layout with Lora & Me on one line, stacked portrait in Chapter Three, centred closing stationery note, and unchanged footer."
+logical_id = "4ecae3ea-915b-4707-8db1-5b4767b4acc7"
+content_hash = "sha256:607dceb4411d4556de465cd963409fb099ceb092573f9a319293673c3193d404"
+size = 129054
+mtime_ms = 1796717752105
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/4ecae3ea-915b-4707-8db1-5b4767b4acc7/7383b2e9-da7d-436b-880f-ca91dd3853b7"
+storage_version_token = "1796717782446023"
+content_type = "image/jpeg"

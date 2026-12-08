@@ -54,7 +54,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             </div>
           </div>
           <Link href="/gift-guide" className="hover:text-[#6B6E4A]">Gift guide</Link>
-          <a href={`${import.meta.env.BASE_URL}#story`} className="hover:text-[#6B6E4A]">Our story</a>
+          <Link href="/our-story" className="hover:text-[#6B6E4A]">Our story</Link>
           <a
             href={`${import.meta.env.BASE_URL}faq`}
             onClick={(event) => {
@@ -88,7 +88,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           <p className="px-2 pb-1 text-xs uppercase tracking-[.12em] text-[#2E2622]/50">Shop</p>
           {categories.map(([label, category]) => <Link key={label} href={category ? `/shop?category=${category}` : "/shop"} onClick={() => setMenu(false)} className="px-2 py-2.5 text-lg">{label}</Link>)}
           <Link href="/gift-guide" onClick={() => setMenu(false)} className="mt-2 border-t border-[#2E2622]/10 px-2 pt-4 text-lg">Gift guide</Link>
-          <a href={`${import.meta.env.BASE_URL}#story`} onClick={() => setMenu(false)} className="px-2 py-2.5 text-lg">Our story</a>
+          <Link href="/our-story" onClick={() => setMenu(false)} className="px-2 py-2.5 text-lg">Our story</Link>
           <a
             href={`${import.meta.env.BASE_URL}faq`}
             onClick={(event) => {

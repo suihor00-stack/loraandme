@@ -1,0 +1,466 @@
+/* Lora & Me — Our Story (Stage 01: Foundation & Editorial Layout) */
+/* Strictly isolated to .our-story-page */
+
+.our-story-page {
+  --story-ivory: #F8F1E6;
+  --story-butter: #F7EBC0;
+  --story-wine: #582D40;
+  --story-espresso: #3D2C29;
+  --story-max: 1220px;
+
+  min-height: 100vh;
+  background-color: var(--story-ivory);
+  color: var(--story-espresso);
+  font-family: "Satoshi", sans-serif;
+  overflow-x: clip;
+}
+
+.our-story-container {
+  width: 100%;
+  max-width: var(--story-max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.our-story-eyebrow {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(88, 45, 64, 0.72);
+}
+
+/* ── Chapter One: The beginning ────────────────────────────────────────── */
+
+.our-story-ch1 {
+  padding-top: clamp(48px, 7vw, 88px);
+  padding-bottom: clamp(72px, 10vw, 128px);
+}
+
+.our-story-ch1-header {
+  text-align: center;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.our-story-ch1-title {
+  margin: 18px 0 0;
+  color: var(--story-wine);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.our-story-ch1-line1 {
+  display: block;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(2rem, 4.1vw, 3.75rem); /* ~60px desktop */
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.our-story-ch1-line2 {
+  display: block;
+  margin-top: 2px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.85rem, 5.9vw, 5.25rem); /* ~84px desktop */
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.our-story-hero-figure {
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #EFE6D8;
+}
+
+.our-story-hero-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: var(--img-pos-mobile, 50% 48%);
+  border-radius: 0;
+}
+
+.our-story-intro {
+  margin-top: clamp(36px, 5vw, 64px);
+  max-width: 600px;
+}
+
+.our-story-intro p {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(1rem, 1.25vw, 1.125rem); /* 16–18px */
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--story-espresso);
+}
+
+.our-story-intro p + p {
+  margin-top: 1.15em;
+}
+
+.our-story-intro-emphasis {
+  font-weight: 500 !important;
+  color: var(--story-wine) !important;
+  margin-top: 1.55em !important;
+}
+
+/* ── Chapter Two: The connection ───────────────────────────────────────── */
+
+.our-story-ch2 {
+  width: 100%;
+  background-color: var(--story-butter);
+  padding-block: clamp(72px, 9.5vw, 124px);
+  text-align: center;
+}
+
+.our-story-ch2-inner {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.our-story-name-trio {
+  margin: clamp(24px, 3.5vw, 36px) 0 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(20px, 5.5vw, 72px);
+  flex-wrap: nowrap;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 7.6vw, 6.75rem); /* 90–120px desktop, stays one line mobile */
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.our-story-name-muted {
+  color: rgba(88, 45, 64, 0.38);
+}
+
+.our-story-name-active {
+  color: var(--story-wine);
+  text-decoration: underline;
+  text-decoration-color: rgba(88, 45, 64, 0.52);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.14em;
+}
+
+.our-story-ch2-copy {
+  margin: clamp(28px, 4vw, 44px) auto 0;
+  max-width: 480px;
+}
+
+.our-story-ch2-lead {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--story-wine);
+}
+
+.our-story-ch2-sub {
+  margin: 10px 0 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(0.975rem, 1.2vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: var(--story-espresso);
+}
+
+.our-story-ch2-divider {
+  width: 48px;
+  height: 1px;
+  margin: clamp(32px, 4.5vw, 48px) auto;
+  border: 0;
+  background-color: rgba(88, 45, 64, 0.24);
+}
+
+.our-story-ch2-closing {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.our-story-ch2-closing-sans {
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--story-espresso);
+}
+
+.our-story-ch2-closing-serif {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  color: var(--story-wine);
+}
+
+/* ── Chapter Three: The belief ─────────────────────────────────────────── */
+
+.our-story-ch3 {
+  padding-top: clamp(76px, 10vw, 136px);
+  padding-bottom: clamp(76px, 10vw, 132px);
+}
+
+.our-story-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 52px);
+  align-items: center;
+}
+
+.our-story-portrait-figure {
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #EFE6D8;
+}
+
+.our-story-portrait-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: var(--img-pos-mobile, 52% 24%);
+  border-radius: 0;
+}
+
+.our-story-split-text {
+  max-width: 420px;
+}
+
+.our-story-ch3-heading {
+  margin: 0;
+  color: var(--story-wine);
+  font-weight: 400;
+}
+
+.our-story-ch3-heading-sans {
+  display: block;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3.125rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.our-story-ch3-heading-serif {
+  display: block;
+  margin-top: 2px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.9vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.our-story-ch3-body {
+  margin: clamp(20px, 2.8vw, 28px) 0 0;
+  max-width: 390px;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--story-espresso);
+}
+
+.our-story-statement {
+  margin: clamp(80px, 11vw, 148px) auto 0;
+  max-width: 660px;
+  text-align: center;
+}
+
+.our-story-statement-lead {
+  margin: 0 auto;
+  max-width: 540px;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--story-espresso);
+}
+
+.our-story-statement-focal {
+  margin: clamp(22px, 3vw, 32px) 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 6.2vw, 5.375rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--story-wine);
+}
+
+.our-story-statement-tail {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--story-espresso);
+}
+
+/* ── Chapter Four: The little note ─────────────────────────────────────── */
+
+.our-story-ch4 {
+  padding-top: clamp(12px, 2vw, 24px);
+  padding-bottom: clamp(88px, 11vw, 148px);
+}
+
+.our-story-note-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.our-story-note-card {
+  width: 100%;
+  max-width: 580px;
+  background-color: var(--story-butter);
+  border-radius: 0;
+  padding: clamp(36px, 5.5vw, 60px) clamp(28px, 5.5vw, 64px) clamp(32px, 5vw, 52px);
+  text-align: center;
+  border: 1px solid rgba(88, 45, 64, 0.08);
+}
+
+.our-story-note-message {
+  margin: clamp(24px, 3.5vw, 36px) 0 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.35rem, 4.6vw, 3.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--story-wine);
+}
+
+.our-story-note-message span {
+  display: block;
+}
+
+.our-story-note-signoff {
+  margin-top: clamp(32px, 4.5vw, 48px);
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 10px;
+  color: var(--story-wine);
+}
+
+.our-story-note-love {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1;
+}
+
+.our-story-note-signature {
+  display: block;
+  width: auto;
+  height: clamp(34px, 4vw, 42px);
+  max-width: none;
+  transform: translateY(6px);
+}
+
+.our-story-cta-wrap {
+  margin-top: clamp(40px, 5.5vw, 56px);
+  text-align: center;
+}
+
+.our-story-ghost-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 28px;
+  background-color: transparent;
+  border: 1px solid var(--story-wine);
+  border-radius: 0;
+  color: var(--story-wine);
+  font-family: "Satoshi", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+.our-story-ghost-cta:hover {
+  background-color: var(--story-wine);
+  color: var(--story-ivory);
+}
+
+.our-story-ghost-cta:focus-visible {
+  outline: 2px solid var(--story-wine);
+  outline-offset: 4px;
+}
+
+.our-story-ghost-cta-arrow {
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 260ms ease;
+}
+
+.our-story-ghost-cta:hover .our-story-ghost-cta-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ── Desktop & Tablet Editorial Grid Refinements ───────────────────────── */
+
+@media (min-width: 768px) {
+  .our-story-container {
+    padding-inline: 40px;
+  }
+
+  .our-story-hero-img {
+    object-position: var(--img-pos-desktop, 50% 48%);
+  }
+
+  .our-story-portrait-img {
+    object-position: var(--img-pos-desktop, 52% 28%);
+  }
+
+  .our-story-intro {
+    margin-left: clamp(32px, 11%, 144px);
+  }
+
+  .our-story-split {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: clamp(44px, 6vw, 96px);
+  }
+
+  .our-story-split-text {
+    padding-left: clamp(0px, 2vw, 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .our-story-ghost-cta,
+  .our-story-ghost-cta-arrow {
+    transition: none;
+  }
+
+  .our-story-ghost-cta:hover .our-story-ghost-cta-arrow {
+    transform: none;
+  }
+}

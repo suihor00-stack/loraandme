@@ -10,6 +10,7 @@ import ShopPage from '@/pages/shop';
 import GiftGuide from '@/pages/gift-guide';
 import FooterPage from '@/pages/footer-page';
 import FaqPage from '@/pages/faq';
+import OurStoryPage from '@/pages/our-story';
 import { footerPages } from '@/data/footer-pages';
 import { BagProvider } from '@/hooks/use-bag';
 import { FaqDrawerProvider } from '@/hooks/use-faq-drawer';
@@ -33,6 +34,7 @@ function Router() {
         <Route path="/shop" component={ShopPage} />
         <Route path="/gift-guide" component={GiftGuide} />
         <Route path="/products/:id" component={ProductPage} />
+        <Route path="/our-story" component={OurStoryPage} />
         <Route path="/faq" component={FaqPage} />
         {Object.keys(footerPages).map(slug => <Route key={slug} path={`/${slug}`}><FooterPage slug={slug}/></Route>)}
         <Route component={NotFound} />
