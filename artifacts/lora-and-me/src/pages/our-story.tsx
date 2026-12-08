@@ -232,12 +232,10 @@ export default function OurStoryPage() {
               <p>The ring that makes a simple outfit feel a little more like me.</p>
               <p>The pieces I love enough to tell a friend about.</p>
               <p>
-                I wanted to create a space for pieces like these — thoughtfully chosen, easy to
-                wear, and easy to love.
+                I wanted to create a space to share pieces like these — thoughtfully chosen, easy
+                to wear, and easy to love.
               </p>
-              <p className="our-story-intro-emphasis">
-                And that&apos;s how Lora &amp; Me came to be.
-              </p>
+              <p className="our-story-intro-emphasis">That&apos;s what Lora &amp; Me is all about.</p>
             </div>
           </div>
         </section>
@@ -363,9 +361,8 @@ export default function OurStoryPage() {
                 </h2>
                 <div className="our-story-ch3-copy">
                   <p className="our-story-ch3-body">
-                    When I choose a piece, I think about the little details. How it feels, how it
-                    fits into everyday life, and whether it&apos;s something you&apos;d keep
-                    reaching for.
+                    I choose pieces with the little details in mind — how they feel, how they fit
+                    into your day, and how naturally they become part of your everyday life.
                   </p>
                   <p className="our-story-ch3-body">
                     Something beautiful shouldn&apos;t have to feel out of reach.
@@ -376,8 +373,11 @@ export default function OurStoryPage() {
 
             <div className="our-story-statement our-story-reveal">
               <p className="our-story-statement-lead">
-                You don&apos;t need a special occasion to wear something you love.
+                You don&apos;t need a special occasion, a perfect outfit, or a reason to wear
+                something you love.
               </p>
+              <p className="our-story-statement-focal">Just be you.</p>
+              <p className="our-story-statement-tail">That&apos;s always been enough.</p>
             </div>
           </div>
         </section>

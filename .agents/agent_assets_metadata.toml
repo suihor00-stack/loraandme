@@ -938,3 +938,45 @@ mtime_ms = 1796727836786
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cf66de4d-2922-464f-8b12-da5c279a35e2/bd921f18-ba94-48e9-96bb-2583291af96d"
 storage_version_token = "1796727866855148"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "KyZ0VX_tChRoQt7joozQK"
+uri = "file://screenshots/our-story-emotional-desktop-1440.jpg"
+type = "image"
+title = "Our Story — Desktop 1440px (Emotional Refinement)"
+description = "Updated 1440px desktop preview with refined intro copy, softened My favourites. Your way. copy, and restored Just be you. closing with tighter spacing into the personal note."
+logical_id = "324065d8-f7a1-4b54-9b4a-40d447e42a5a"
+content_hash = "sha256:54b929249b91f381d13749c312b626b83a08f231df3d6c27b5965fbef7edd3b0"
+size = 347305
+mtime_ms = 1796733266078
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/324065d8-f7a1-4b54-9b4a-40d447e42a5a/e792ab68-64aa-40be-ae0c-c4828d29c24c"
+storage_version_token = "1796733294945416"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "wydTqMlbRJzwqThaKAkwA"
+uri = "file://screenshots/our-story-emotional-desktop-1280.jpg"
+type = "image"
+title = "Our Story — Desktop 1280px (Emotional Refinement)"
+description = "Updated 1280px desktop preview confirming all three emotional refinements."
+logical_id = "7b9ea6e9-b8fa-47d9-b363-98498dfc9ccc"
+content_hash = "sha256:a454d4a1c6814afc7e66505fdf6268bd646298df4427e7872bee3203d413d1fe"
+size = 337395
+mtime_ms = 1796733268862
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/7b9ea6e9-b8fa-47d9-b363-98498dfc9ccc/81bceed3-77ef-41c8-ba63-550d09d95263"
+storage_version_token = "1796733296229636"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "I39FW7UsX5z28FddLKLFe"
+uri = "file://screenshots/our-story-emotional-mobile-390.jpg"
+type = "image"
+title = "Our Story — Mobile 390px (Emotional Refinement)"
+description = "Updated 390px mobile preview confirming natural paragraph flow and connected emotional ending."
+logical_id = "54156c08-4d83-4836-905a-04ad92b5dda9"
+content_hash = "sha256:b8630cbad5261f79d1fc7c116db200c39c21d1e6dd9f554158b6eb48219531a5"
+size = 139531
+mtime_ms = 1796733270686
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/54156c08-4d83-4836-905a-04ad92b5dda9/18ba5366-0016-4dc5-89d1-1d2cb9e33e1c"
+storage_version_token = "1796733297554188"
+content_type = "image/jpeg"
