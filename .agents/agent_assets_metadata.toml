@@ -560,3 +560,101 @@ mtime_ms = 1796717752105
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/4ecae3ea-915b-4707-8db1-5b4767b4acc7/7383b2e9-da7d-436b-880f-ca91dd3853b7"
 storage_version_token = "1796717782446023"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "mPEkk_U9_rE2l27BQEeiU"
+uri = "file://screenshots/our-story-s2-ch2-me-desktop.jpg"
+type = "image"
+title = "Our Story Stage 02 — Desktop default Me state"
+description = "Chapter Two with Me selected in full Deep Wine, organic handwritten-style underline, and inactive words at 62% opacity."
+logical_id = "443f5734-7c66-429f-91d7-bc5dff1af404"
+content_hash = "sha256:e559a33a2b0d95572339bc6905f4fb540dceae3b2a0dc2b94a672d14dda75ef1"
+size = 35892
+mtime_ms = 1796718029233
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/443f5734-7c66-429f-91d7-bc5dff1af404/5f433733-4723-433b-935f-ead66b2b091a"
+storage_version_token = "1796718094213381"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "adfdZRRyazXH7gDKjL4IU"
+uri = "file://screenshots/our-story-s2-ch2-lora-desktop.jpg"
+type = "image"
+title = "Our Story Stage 02 — Desktop Lora selected"
+description = "Lora selected with crossfaded meaning and zero surrounding layout shift."
+logical_id = "65c62a1d-74ba-48e2-935d-659a90ff325d"
+content_hash = "sha256:283d5e969ec6949d9493160dfb836c6af44ff16947e368efa66a705ec67c55e4"
+size = 37073
+mtime_ms = 1796718030933
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/65c62a1d-74ba-48e2-935d-659a90ff325d/651bfdc0-edca-4cdc-839c-3f294400ff8f"
+storage_version_token = "1796718095771613"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "faAiBrCGVvUGEt_4-hScG"
+uri = "file://screenshots/our-story-s2-ch2-and-desktop.jpg"
+type = "image"
+title = "Our Story Stage 02 — Desktop & selected"
+description = "& selected with crossfaded meaning and identical vertical alignment of the divider and permanent closing lines."
+logical_id = "0c052129-ddb5-4572-94de-64cdfef50480"
+content_hash = "sha256:4d23f011eabee3a0041afd24b79a95a5d244f96a12611e219df43929fd2338e3"
+size = 36425
+mtime_ms = 1796718032685
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/0c052129-ddb5-4572-94de-64cdfef50480/9dfce4e8-11d4-498e-8842-35d1adab36aa"
+storage_version_token = "1796718097041345"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "BDNE6pRX_RA5Q6vADp879"
+uri = "file://screenshots/our-story-s2-ch4-default-desktop.jpg"
+type = "image"
+title = "Our Story Stage 02 — Desktop rotated stationery note & default CTA"
+description = "Rotated -2deg Soft Butter Yellow stationery card (456px, ~1.6:1) and transparent Deep Wine Ghost Button CTA."
+logical_id = "16187fce-b5ba-4904-8ec7-c424cd046775"
+content_hash = "sha256:c461e99afab839f2e865bd07d9ac03f1263ad6464f291ce53626d4968626d05a"
+size = 39128
+mtime_ms = 1796718049453
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/16187fce-b5ba-4904-8ec7-c424cd046775/d76855bf-68e7-46f0-8479-92dc6593c605"
+storage_version_token = "1796718098309221"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "zKHYn80Xq7c8e1K73mtzP"
+uri = "file://screenshots/our-story-s2-ch4-hover-desktop.jpg"
+type = "image"
+title = "Our Story Stage 02 — Desktop CTA hover state"
+description = "Deep Wine filled hover state with Warm Ivory text and arrow shifted 3px upper-right."
+logical_id = "ca0554b2-6a2f-4edc-a6df-a1b995f7f1f1"
+content_hash = "sha256:95501f1a404020e85d800790639adcad87c2137f55c4f5c91717a8f682a487bd"
+size = 39831
+mtime_ms = 1796718071160
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/ca0554b2-6a2f-4edc-a6df-a1b995f7f1f1/ea82d3d3-1702-4a4d-a303-ae9448e8e621"
+storage_version_token = "1796718099545916"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "GaLWoRj43df1FYhH8wUBK"
+uri = "file://screenshots/our-story-s2-mobile-ch2-lora-390.jpg"
+type = "image"
+title = "Our Story Stage 02 — Mobile tap state (Lora selected, 390px)"
+description = "Mobile Chapter Two with Lora tapped/selected, staying on one line with zero layout shift."
+logical_id = "fd8eb436-f507-4d91-8e32-407883f8ec49"
+content_hash = "sha256:8956f823702931502067518a234a1161c8ba51cd2c0b0da1903daf72b6b75646"
+size = 26557
+mtime_ms = 1796718052801
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/fd8eb436-f507-4d91-8e32-407883f8ec49/402e4062-971e-424a-aa74-32beb7f5adcc"
+storage_version_token = "1796718100812747"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "BXbseM_fPnbe1aAYwRsO-"
+uri = "file://screenshots/our-story-s2-mobile-ch4-390.jpg"
+type = "image"
+title = "Our Story Stage 02 — Mobile rotated stationery note & CTA (390px)"
+description = "Proportionally scaled -2deg stationery card on 390px mobile with zero horizontal overflow."
+logical_id = "96a1ad58-c6a3-4ebb-bf49-a1260ac440ee"
+content_hash = "sha256:f62d6b0536ebc7983b9f00a92dc4863c0cbb65b91b608cc986de1deb5591b501"
+size = 22620
+mtime_ms = 1796718055922
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/96a1ad58-c6a3-4ebb-bf49-a1260ac440ee/2c4b657c-a24e-4a11-af02-7859b485ce58"
+storage_version_token = "1796718102067093"
+content_type = "image/jpeg"

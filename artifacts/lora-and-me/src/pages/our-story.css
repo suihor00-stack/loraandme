@@ -1,4 +1,4 @@
-/* Lora & Me — Our Story (Stage 01: Foundation & Editorial Layout) */
+/* Lora & Me — Our Story (Stage 01 + Stage 02: Signature Details & Micro-interactions) */
 /* Strictly isolated to .our-story-page */
 
 .our-story-page {
@@ -31,6 +31,24 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(88, 45, 64, 0.72);
+}
+
+/* ── Subtle, progressive-enhancement scroll reveal (opacity + max 8px, once) ── */
+
+.our-story-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.our-story-page.is-motion-ready .our-story-reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 460ms ease-out, transform 460ms ease-out;
+}
+
+.our-story-page.is-motion-ready .our-story-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ── Chapter One: The beginning ────────────────────────────────────────── */
@@ -113,7 +131,7 @@
   margin-top: 1.55em !important;
 }
 
-/* ── Chapter Two: The connection ───────────────────────────────────────── */
+/* ── Chapter Two: The connection (Interactive Brand-Name Experience) ────── */
 
 .our-story-ch2 {
   width: 100%;
@@ -132,31 +150,84 @@
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: clamp(20px, 5.5vw, 72px);
+  gap: clamp(18px, 5.2vw, 70px);
   flex-wrap: nowrap;
+}
+
+.our-story-name-word {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 6px 14px;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
   font-size: clamp(3rem, 7.6vw, 6.75rem); /* 90–120px desktop, stays one line mobile */
   line-height: 1;
   letter-spacing: -0.015em;
-}
-
-.our-story-name-muted {
-  color: rgba(88, 45, 64, 0.38);
-}
-
-.our-story-name-active {
   color: var(--story-wine);
-  text-decoration: underline;
-  text-decoration-color: rgba(88, 45, 64, 0.52);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.14em;
+  opacity: 0.62;
+  transition: opacity 220ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.our-story-ch2-copy {
-  margin: clamp(28px, 4vw, 44px) auto 0;
-  max-width: 480px;
+.our-story-name-word:hover {
+  opacity: 0.88;
+}
+
+.our-story-name-word.is-active {
+  opacity: 1;
+}
+
+.our-story-name-word:focus-visible {
+  outline: 2px solid var(--story-wine);
+  outline-offset: 6px;
+}
+
+.our-story-name-underline {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  width: calc(100% - 8px);
+  height: 10px;
+  color: var(--story-wine);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.our-story-name-word.is-active .our-story-name-underline {
+  opacity: 0.85;
+}
+
+/* Stacked grid cell guarantees constant height across all 3 explanations (zero layout shift) */
+.our-story-ch2-copy-stack {
+  margin: clamp(24px, 3.5vw, 38px) auto 0;
+  max-width: 500px;
+  display: grid;
+  align-items: start;
+}
+
+.our-story-ch2-copy-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.our-story-ch2-copy-item.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .our-story-ch2-lead {
@@ -317,10 +388,10 @@
   color: var(--story-espresso);
 }
 
-/* ── Chapter Four: The little note ─────────────────────────────────────── */
+/* ── Chapter Four: The little note (Rotated Personal Stationery Card) ──── */
 
 .our-story-ch4 {
-  padding-top: clamp(12px, 2vw, 24px);
+  padding-top: clamp(16px, 2.5vw, 32px);
   padding-bottom: clamp(88px, 11vw, 148px);
 }
 
@@ -328,25 +399,33 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-inline: 8px;
 }
 
 .our-story-note-card {
   width: 100%;
-  max-width: 580px;
+  max-width: 316px;
+  min-height: 204px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background-color: var(--story-butter);
   border-radius: 0;
-  padding: clamp(36px, 5.5vw, 60px) clamp(28px, 5.5vw, 64px) clamp(32px, 5vw, 52px);
+  padding: 26px 24px 22px;
   text-align: center;
   border: 1px solid rgba(88, 45, 64, 0.08);
+  box-shadow: 0 2px 10px rgba(61, 44, 41, 0.045);
+  transform: rotate(-2deg);
+  transform-origin: center center;
 }
 
 .our-story-note-message {
-  margin: clamp(24px, 3.5vw, 36px) 0 0;
+  margin: 20px 0 0;
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2.35rem, 4.6vw, 3.625rem);
-  line-height: 1.1;
+  font-size: clamp(2.15rem, 6.5vw, 3.125rem);
+  line-height: 1.08;
   letter-spacing: -0.01em;
   color: var(--story-wine);
 }
@@ -356,11 +435,11 @@
 }
 
 .our-story-note-signoff {
-  margin-top: clamp(32px, 4.5vw, 48px);
+  margin-top: 24px;
   display: flex;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
   color: var(--story-wine);
 }
 
@@ -368,20 +447,20 @@
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
   line-height: 1;
 }
 
 .our-story-note-signature {
   display: block;
   width: auto;
-  height: clamp(34px, 4vw, 42px);
+  height: clamp(30px, 3.8vw, 38px);
   max-width: none;
-  transform: translateY(6px);
+  transform: translateY(5px);
 }
 
 .our-story-cta-wrap {
-  margin-top: clamp(40px, 5.5vw, 56px);
+  margin-top: clamp(44px, 6vw, 60px);
   text-align: center;
 }
 
@@ -401,11 +480,13 @@
   font-weight: 500;
   letter-spacing: 0.01em;
   text-decoration: none;
-  transition: background-color 260ms ease, color 260ms ease;
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
 }
 
-.our-story-ghost-cta:hover {
+.our-story-ghost-cta:hover,
+.our-story-ghost-cta.is-preview-hover {
   background-color: var(--story-wine);
+  border-color: var(--story-wine);
   color: var(--story-ivory);
 }
 
@@ -418,14 +499,31 @@
   display: inline-block;
   font-size: 15px;
   line-height: 1;
-  transition: transform 260ms ease;
+  transition: transform 280ms ease;
 }
 
-.our-story-ghost-cta:hover .our-story-ghost-cta-arrow {
-  transform: translate(2px, -2px);
+.our-story-ghost-cta:hover .our-story-ghost-cta-arrow,
+.our-story-ghost-cta.is-preview-hover .our-story-ghost-cta-arrow {
+  transform: translate(3px, -3px);
 }
 
 /* ── Desktop & Tablet Editorial Grid Refinements ───────────────────────── */
+
+@media (min-width: 640px) {
+  .our-story-note-card {
+    max-width: 456px;
+    min-height: 285px; /* ~1.6:1 target stationery aspect ratio, grows naturally if needed */
+    padding: 36px 40px 32px;
+  }
+
+  .our-story-note-message {
+    margin-top: 24px;
+  }
+
+  .our-story-note-signoff {
+    margin-top: 28px;
+  }
+}
 
 @media (min-width: 768px) {
   .our-story-container {
@@ -455,12 +553,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .our-story-page.is-motion-ready .our-story-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .our-story-name-word,
+  .our-story-name-underline,
+  .our-story-ch2-copy-item,
   .our-story-ghost-cta,
   .our-story-ghost-cta-arrow {
     transition: none;
   }
 
-  .our-story-ghost-cta:hover .our-story-ghost-cta-arrow {
+  .our-story-ghost-cta:hover .our-story-ghost-cta-arrow,
+  .our-story-ghost-cta.is-preview-hover .our-story-ghost-cta-arrow {
     transform: none;
   }
 }

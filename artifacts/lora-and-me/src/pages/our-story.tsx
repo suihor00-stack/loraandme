@@ -1,26 +1,176 @@
-import { useEffect, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link } from 'wouter';
 import { BagPanel, SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { OUR_STORY_IMAGES } from '@/data/our-story-images';
 import './our-story.css';
 
+type NamePartKey = 'lora' | 'and' | 'me';
+
+const NAME_PARTS: Array<{
+  key: NamePartKey;
+  label: string;
+  ariaLabel: string;
+  lead: string;
+  sub: string;
+}> = [
+  {
+    key: 'lora',
+    label: 'Lora',
+    ariaLabel: 'Lora',
+    lead: 'The one who shares.',
+    sub: 'My little favourites, thoughtfully chosen and shared with you.',
+  },
+  {
+    key: 'and',
+    label: '&',
+    ariaLabel: 'And',
+    lead: 'The connection between us.',
+    sub: 'Because good things are even better when shared.',
+  },
+  {
+    key: 'me',
+    label: 'Me',
+    ariaLabel: 'Me',
+    lead: 'The one who makes it hers.',
+    sub: 'Your style. Your little rituals. Your way of being you.',
+  },
+];
+
+function getInitialDevPreview(): {
+  initialSelected: NamePartKey;
+  ctaHover: boolean;
+  scrollTarget: string | null;
+} {
+  if (!import.meta.env.DEV || typeof window === 'undefined') {
+    return { initialSelected: 'me', ctaHover: false, scrollTarget: null };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const nameParam = params.get('storyName');
+  const initialSelected: NamePartKey =
+    nameParam === 'lora' || nameParam === 'and' || nameParam === 'me' ? nameParam : 'me';
+  const ctaHover = params.get('storyCtaHover') === '1';
+  const scrollTarget = params.get('storyScroll');
+  return { initialSelected, ctaHover, scrollTarget };
+}
+
+function HandwrittenUnderline() {
+  return (
+    <svg
+      className="our-story-name-underline"
+      viewBox="0 0 120 10"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M2 6.8 C 28 3.6, 74 8.0, 118 4.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
 export default function OurStoryPage() {
+  const devPreview = getInitialDevPreview();
+  const [selectedKey, setSelectedKey] = useState<NamePartKey>(devPreview.initialSelected);
+  const [hoveredKey, setHoveredKey] = useState<NamePartKey | null>(null);
+  const [motionReady, setMotionReady] = useState(false);
+  const tabRefs = useRef<Record<NamePartKey, HTMLButtonElement | null>>({
+    lora: null,
+    and: null,
+    me: null,
+  });
+
+  const activeKey: NamePartKey = hoveredKey ?? selectedKey;
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
     const previousTitle = document.title;
     document.title = 'Our Story | Lora & Me';
+
+    if (devPreview.scrollTarget) {
+      const targetEl = document.getElementById(devPreview.scrollTarget);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
     return () => {
       document.title = previousTitle;
     };
-  }, []);
+  }, [devPreview.scrollTarget]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || devPreview.scrollTarget) {
+      return;
+    }
+
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('.our-story-reveal'));
+    if (!targets.length) return;
+
+    setMotionReady(true);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' },
+    );
+
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add('is-visible');
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [devPreview.scrollTarget]);
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % NAME_PARTS.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + NAME_PARTS.length) % NAME_PARTS.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = NAME_PARTS.length - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      const nextPart = NAME_PARTS[nextIndex];
+      setHoveredKey(null);
+      setSelectedKey(nextPart.key);
+      tabRefs.current[nextPart.key]?.focus();
+    }
+  };
 
   const morning = OUR_STORY_IMAGES.morning;
   const wearing = OUR_STORY_IMAGES.wearing;
   const signatureSrc = `${import.meta.env.BASE_URL}brand/signature-lora-with-heart-wine.svg`;
 
   return (
-    <div className="our-story-page">
+    <div className={`our-story-page${motionReady ? ' is-motion-ready' : ''}`}>
       <SiteHeader />
 
       <main>
@@ -53,7 +203,7 @@ export default function OurStoryPage() {
               />
             </figure>
 
-            <div className="our-story-intro">
+            <div className="our-story-intro our-story-reveal">
               <p>The earrings I reach for on an ordinary Monday.</p>
               <p>The ring that makes a simple outfit feel a little more like me.</p>
               <p>The pieces I love enough to tell a friend about.</p>
@@ -63,26 +213,84 @@ export default function OurStoryPage() {
         </section>
 
         {/* Chapter Two — The connection */}
-        <section className="our-story-ch2" aria-labelledby="our-story-ch2-heading">
+        <section
+          id="our-story-chapter-two"
+          className="our-story-ch2"
+          aria-labelledby="our-story-ch2-heading"
+        >
           <div className="our-story-container">
-            <div className="our-story-ch2-inner">
+            <div className="our-story-ch2-inner our-story-reveal">
               <h2 id="our-story-ch2-heading" className="our-story-eyebrow">
                 A LITTLE MEANING BEHIND OUR NAME
               </h2>
 
-              <p className="our-story-name-trio" aria-label="Lora & Me — Me highlighted">
-                <span className="our-story-name-muted">Lora</span>
-                <span className="our-story-name-muted" aria-hidden="true">
-                  &amp;
-                </span>
-                <span className="our-story-name-active">Me</span>
-              </p>
+              <div
+                className="our-story-name-trio"
+                role="tablist"
+                aria-label="Meaning behind the name Lora & Me"
+                onPointerLeave={(event) => {
+                  if (event.pointerType === 'mouse') {
+                    setHoveredKey(null);
+                  }
+                }}
+              >
+                {NAME_PARTS.map((part, index) => {
+                  const isActive = activeKey === part.key;
+                  const isSelected = selectedKey === part.key;
+                  return (
+                    <button
+                      key={part.key}
+                      ref={(el) => {
+                        tabRefs.current[part.key] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`our-story-tab-${part.key}`}
+                      aria-selected={isSelected}
+                      aria-controls="our-story-name-meaning-panel"
+                      aria-label={part.ariaLabel}
+                      tabIndex={isSelected ? 0 : -1}
+                      className={`our-story-name-word${isActive ? ' is-active' : ''}`}
+                      data-testid={`our-story-name-${part.key}`}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === 'mouse') {
+                          setHoveredKey(part.key);
+                        }
+                      }}
+                      onClick={() => {
+                        setHoveredKey(null);
+                        setSelectedKey(part.key);
+                      }}
+                      onKeyDown={(event) => handleTabKeyDown(event, index)}
+                    >
+                      <span>{part.label}</span>
+                      <HandwrittenUnderline />
+                    </button>
+                  );
+                })}
+              </div>
 
-              <div className="our-story-ch2-copy">
-                <p className="our-story-ch2-lead">The one who makes it hers.</p>
-                <p className="our-story-ch2-sub">
-                  Your style. Your little rituals. Your way of being you.
-                </p>
+              <div
+                id="our-story-name-meaning-panel"
+                role="tabpanel"
+                aria-labelledby={`our-story-tab-${selectedKey}`}
+                aria-live="polite"
+                className="our-story-ch2-copy-stack"
+                data-active-meaning={activeKey}
+              >
+                {NAME_PARTS.map((part) => {
+                  const isActive = activeKey === part.key;
+                  return (
+                    <div
+                      key={part.key}
+                      className={`our-story-ch2-copy-item${isActive ? ' is-active' : ''}`}
+                      aria-hidden={!isActive}
+                    >
+                      <p className="our-story-ch2-lead">{part.lead}</p>
+                      <p className="our-story-ch2-sub">{part.sub}</p>
+                    </div>
+                  );
+                })}
               </div>
 
               <hr className="our-story-ch2-divider" />
@@ -98,7 +306,7 @@ export default function OurStoryPage() {
         {/* Chapter Three — The belief */}
         <section className="our-story-ch3" aria-labelledby="our-story-ch3-heading">
           <div className="our-story-container">
-            <div className="our-story-split">
+            <div className="our-story-split our-story-reveal">
               <figure className="our-story-portrait-figure">
                 <img
                   src={wearing.src}
@@ -129,7 +337,7 @@ export default function OurStoryPage() {
               </div>
             </div>
 
-            <div className="our-story-statement">
+            <div className="our-story-statement our-story-reveal">
               <p className="our-story-statement-lead">
                 You don&apos;t need a special occasion, a perfect outfit, or a reason to wear
                 something you love.
@@ -141,9 +349,13 @@ export default function OurStoryPage() {
         </section>
 
         {/* Chapter Four — The little note */}
-        <section className="our-story-ch4" aria-labelledby="our-story-ch4-heading">
+        <section
+          id="our-story-chapter-four"
+          className="our-story-ch4"
+          aria-labelledby="our-story-ch4-heading"
+        >
           <div className="our-story-container">
-            <div className="our-story-note-wrap">
+            <div className="our-story-note-wrap our-story-reveal">
               <article className="our-story-note-card">
                 <h2 id="our-story-ch4-heading" className="our-story-eyebrow">
                   A LITTLE NOTE FOR YOU
@@ -167,7 +379,7 @@ export default function OurStoryPage() {
               <div className="our-story-cta-wrap">
                 <Link
                   href="/shop"
-                  className="our-story-ghost-cta"
+                  className={`our-story-ghost-cta${devPreview.ctaHover ? ' is-preview-hover' : ''}`}
                   data-testid="our-story-shop-cta"
                 >
                   <span>Find something you love</span>
