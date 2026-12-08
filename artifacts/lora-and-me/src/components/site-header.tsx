@@ -95,46 +95,47 @@ function RegionDropdown({ inverse = false, initialOpen = false }: { inverse?: bo
           className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
         />
       </button>
-      {open && (
-        <div
-          role="listbox"
-          aria-label="Shopping region"
-          data-testid="region-dropdown-menu"
-          className="absolute right-0 top-full z-50 mt-3 w-[236px] rounded-[2px] border border-[#582D40]/[0.16] bg-[#F8F1E6] py-2 text-[#582D40] shadow-[0_6px_18px_rgba(88,45,64,0.06)]"
-        >
-          <p className="border-b border-[#582D40]/[0.1] px-4 pb-2 pt-1 text-xs font-normal text-[#582D40]/65">
-            Shopping region
-          </p>
-          <div className="pt-1">
-            {MARKET_LIST.map((option, index) => {
-              const selected = bag.region === option.code;
-              return (
-                <button
-                  key={option.code}
-                  ref={(el) => { optionRefs.current[index] = el; }}
-                  type="button"
-                  role="option"
-                  aria-selected={selected}
-                  data-testid={`region-option-${option.code.toLowerCase()}`}
-                  onClick={() => {
-                    bag.setRegion(option.code);
-                    setOpen(false);
-                    triggerRef.current?.focus();
-                  }}
-                  onKeyDown={(event) => handleOptionKeyDown(event, index)}
-                  className={`flex w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-[#582D40]/[0.05] focus-visible:bg-[#582D40]/[0.06] focus-visible:outline-none ${selected ? "bg-[#582D40]/[0.03]" : ""}`}
-                >
-                  <span className="flex flex-col">
-                    <span className="text-[14px] font-medium leading-snug text-[#582D40]">{option.displayName}</span>
-                    <span className="text-[12px] font-normal leading-snug text-[#582D40]/65">{option.dropdownDetail}</span>
-                  </span>
-                  {selected && <Check size={14} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-[#582D40]" />}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
+      <div
+        role="listbox"
+        aria-label="Shopping region"
+        aria-hidden={!open}
+        data-testid="region-dropdown-menu"
+        className={`absolute right-0 top-full z-50 mt-2 w-[200px] rounded-[2px] border border-[#582D40]/[0.12] bg-[#F8F1E6] py-1.5 text-[#582D40] shadow-[0_4px_12px_rgba(88,45,64,0.05)] transition-[opacity,transform,visibility] duration-[165ms] ease-out motion-reduce:transition-none motion-reduce:translate-y-0 ${open ? "pointer-events-auto visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1 opacity-0"}`}
+      >
+        {MARKET_LIST.map((option, index) => {
+          const selected = bag.region === option.code;
+          return (
+            <button
+              key={option.code}
+              ref={(el) => { optionRefs.current[index] = el; }}
+              type="button"
+              role="option"
+              tabIndex={open ? 0 : -1}
+              aria-selected={selected}
+              data-testid={`region-option-${option.code.toLowerCase()}`}
+              onClick={() => {
+                bag.setRegion(option.code);
+                setOpen(false);
+                triggerRef.current?.focus();
+              }}
+              onKeyDown={(event) => handleOptionKeyDown(event, index)}
+              className="flex h-[40px] w-full items-center justify-between px-4 text-left transition-colors duration-150 hover:bg-[#582D40]/[0.04] focus-visible:bg-[#582D40]/[0.05] focus-visible:outline-none"
+            >
+              <span className={`text-[14px] leading-none text-[#582D40] ${selected ? "font-medium" : "font-normal"}`}>
+                {option.displayName}
+              </span>
+              <span className="ml-3 flex shrink-0 items-center gap-2.5">
+                <span className="text-[13px] font-normal leading-none text-[#582D40]/70">
+                  {option.currencySymbol}
+                </span>
+                <span className="inline-flex w-3.5 items-center justify-center">
+                  {selected && <Check size={13} strokeWidth={1.75} aria-hidden="true" className="text-[#582D40]" />}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -263,8 +264,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           </a>
         </nav>
         <div className="mt-7 border-t border-[#582D40]/[0.14] pt-5" role="radiogroup" aria-label="Shopping region">
-          <p className="mb-2 px-2 text-xs font-normal text-[#582D40]/65">Shopping region</p>
-          <div className="grid gap-1">
+          <p className="mb-1.5 px-2 text-xs font-normal text-[#582D40]/65">Shopping region</p>
+          <div className="grid">
             {MARKET_LIST.map((option) => {
               const selected = bag.region === option.code;
               return (
@@ -275,10 +276,19 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                   aria-checked={selected}
                   data-testid={`mobile-region-option-${option.code.toLowerCase()}`}
                   onClick={() => bag.setRegion(option.code)}
-                  className={`flex min-h-[44px] w-full items-center justify-between rounded-[2px] px-2.5 text-left text-[15px] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#582D40] focus-visible:outline-offset-2 ${selected ? "bg-[#582D40]/[0.07] font-medium text-[#582D40]" : "font-normal text-[#582D40]/80 hover:bg-[#582D40]/[0.04]"}`}
+                  className="flex min-h-[44px] w-full items-center justify-between rounded-[2px] px-2 text-left transition-colors duration-150 hover:bg-[#582D40]/[0.04] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#582D40] focus-visible:outline-offset-2"
                 >
-                  <span>{option.mobileLabel}</span>
-                  {selected && <Check size={15} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-[#582D40]" />}
+                  <span className={`text-[15px] leading-none text-[#582D40] ${selected ? "font-medium" : "font-normal"}`}>
+                    {option.displayName}
+                  </span>
+                  <span className="ml-3 flex shrink-0 items-center gap-3">
+                    <span className="text-[13px] font-normal leading-none text-[#582D40]/70">
+                      {option.currencySymbol}
+                    </span>
+                    <span className="inline-flex w-4 items-center justify-center">
+                      {selected && <Check size={14} strokeWidth={1.75} aria-hidden="true" className="text-[#582D40]" />}
+                    </span>
+                  </span>
                 </button>
               );
             })}

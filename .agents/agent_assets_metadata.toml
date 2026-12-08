@@ -1190,3 +1190,45 @@ mtime_ms = 1796736844866
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/798f4dc9-9749-46cf-8b15-527329e78163/61461157-1cbd-477d-b75b-0514dec1f408"
 storage_version_token = "1796736871607967"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "MdhkQqucOmGnIQdYrWTe5"
+uri = "file://screenshots/region-dropdown-transparent-1440.jpg"
+type = "image"
+title = "Region Dropdown — Transparent Homepage Header (1440px)"
+description = "Compact Warm Ivory single-line region dropdown anchored beneath MY over the transparent Hero header."
+logical_id = "c0460c0b-ebaa-4968-9935-aec00224be47"
+content_hash = "sha256:9d7edc5c8ba4cb0ed8dfc8c8f498b1c8fb7ecda0e8c15e63ecb494ce81c2cbc2"
+size = 56664
+mtime_ms = 1796738551894
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/c0460c0b-ebaa-4968-9935-aec00224be47/12085c7a-121b-4884-a045-332e064c28f5"
+storage_version_token = "1796738576374426"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "pWGCibMNuMBivKhug4ZCO"
+uri = "file://screenshots/region-dropdown-solid-1440.jpg"
+type = "image"
+title = "Region Dropdown — Solid Header (1440px)"
+description = "Compact Warm Ivory single-line region dropdown anchored beneath MY on the solid Our Story header."
+logical_id = "188ca964-cfd3-49f7-86a6-20777c1aa14b"
+content_hash = "sha256:e67776bcda01fd64e3f6ff9723791683d5e8b3c98609df99ac29aa58f803b76c"
+size = 44501
+mtime_ms = 1796738553742
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/188ca964-cfd3-49f7-86a6-20777c1aa14b/985e4a8b-cd1b-4a33-be83-caa634fa2ec5"
+storage_version_token = "1796738577686693"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "FUoA8aXYWnW5-xmAtVBmF"
+uri = "file://screenshots/region-dropdown-mobile-menu-390.jpg"
+type = "image"
+title = "Region Selector — Mobile Navigation Drawer (390px)"
+description = "Simplified single-line region options with 44px touch targets inside the mobile menu drawer."
+logical_id = "c3752b15-2b4c-4153-8f85-398c3165a6a8"
+content_hash = "sha256:d8e9cc442a4f094d13b2ef8d08cd4dc7ef9c07a45194bb50fb86dd4a86dc7cb5"
+size = 18616
+mtime_ms = 1796738555398
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/c3752b15-2b4c-4153-8f85-398c3165a6a8/49ec9d6e-6c6d-48d4-8d73-423c12158c1d"
+storage_version_token = "1796738578956107"
+content_type = "image/jpeg"
