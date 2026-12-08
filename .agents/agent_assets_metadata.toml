@@ -658,3 +658,73 @@ mtime_ms = 1796718055922
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/96a1ad58-c6a3-4ebb-bf49-a1260ac440ee/2c4b657c-a24e-4a11-af02-7859b485ce58"
 storage_version_token = "1796718102067093"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "xVSU0PDTfH6KoACo6Rwwe"
+uri = "file://screenshots/our-story-final-desktop-1440.jpg"
+type = "image"
+title = "Our Story Final — Desktop (1440px)"
+description = "Complete four-chapter editorial layout with refined spacing, fluid typography, interactive Lora & Me section, rotated stationery note, Ghost Button CTA, and unchanged header and footer."
+logical_id = "59c8d8bc-224c-4747-9eb0-7a64583d38dc"
+content_hash = "sha256:8275d0ee66d1868aacb19227c698c1962b154a7f0aca42a56534c15733029264"
+size = 335671
+mtime_ms = 1796718814421
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/59c8d8bc-224c-4747-9eb0-7a64583d38dc/d34e8473-2d10-4165-9ea0-058172c92e4c"
+storage_version_token = "1796718844606920"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "TCb11OOfKdwSIe8DvrGoQ"
+uri = "file://screenshots/our-story-final-desktop-1280.jpg"
+type = "image"
+title = "Our Story Final — Desktop (1280px)"
+description = "Verified desktop composition at 1280px showing consistent editorial rhythm and asymmetrical 46/54 split."
+logical_id = "08a03631-01ba-4e78-af6e-a6183689d8ad"
+content_hash = "sha256:79dd432ca0c3b60ab2e5778256f007df048d52652dc1d8141d9ef99b9bc75ada"
+size = 323551
+mtime_ms = 1796718816845
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/08a03631-01ba-4e78-af6e-a6183689d8ad/7618b788-8967-45dd-836c-b8af05448e55"
+storage_version_token = "1796718845921559"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "tizwOaEy2L1AMl6gJkAWQ"
+uri = "file://screenshots/our-story-final-mobile-375.jpg"
+type = "image"
+title = "Our Story Final — Mobile (375px)"
+description = "Mobile layout at 375px with 24px horizontal padding, single-line Lora & Me, 88%-width rotated stationery note, and zero overflow."
+logical_id = "125d1667-28b4-43d7-ae23-52bf0c982fc7"
+content_hash = "sha256:da41ff39f3edcbae578ddcc5b26cce47b19a0e8d93b059a1571750cd6d4e99c3"
+size = 126812
+mtime_ms = 1796718750492
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/125d1667-28b4-43d7-ae23-52bf0c982fc7/672c1c32-4406-40e7-92e1-203378bb79ac"
+storage_version_token = "1796718847220643"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "rH8_zi4NeInbllj59iVrp"
+uri = "file://screenshots/our-story-final-mobile-390.jpg"
+type = "image"
+title = "Our Story Final — Mobile (390px)"
+description = "Mobile layout at 390px showing stacked portrait, refined vertical rhythm, and centred Ghost Button CTA."
+logical_id = "5e14966f-d93e-4484-9a05-7d8037895b37"
+content_hash = "sha256:a9ee265137a386e7985aa49275c14da4d081fbebc503a7b212fdb75e58e31bad"
+size = 127248
+mtime_ms = 1796718818561
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/5e14966f-d93e-4484-9a05-7d8037895b37/67c3f964-d281-40d6-ac2c-9e919f3d8fd9"
+storage_version_token = "1796718848631903"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "XsOJ8jygY5rBQ6RkrKvhs"
+uri = "file://screenshots/our-story-final-mobile-430.jpg"
+type = "image"
+title = "Our Story Final — Mobile (430px)"
+description = "Mobile layout at 430px confirming responsive typography and balanced spacing."
+logical_id = "2b3c7431-924d-4bff-a7d8-8290d72cad6c"
+content_hash = "sha256:00eebf75ce8fbecc55818b994c14e4760fb997e057efcd24dd2c5f869b0d8a58"
+size = 137104
+mtime_ms = 1796718754176
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/2b3c7431-924d-4bff-a7d8-8290d72cad6c/fe31ad56-71cf-40ed-b29b-e1eaafd1ba8b"
+storage_version_token = "1796718849948904"
+content_type = "image/jpeg"

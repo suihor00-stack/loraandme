@@ -7,6 +7,12 @@ import './our-story.css';
 
 type NamePartKey = 'lora' | 'and' | 'me';
 
+const OUR_STORY_SEO = {
+  title: 'Our Story | Lora & Me',
+  description:
+    'Meet Lora & Me. Thoughtfully chosen jewellery for everyday moments, personal style and the little things that make you feel more like yourself.',
+} as const;
+
 const NAME_PARTS: Array<{
   key: NamePartKey;
   label: string;
@@ -41,9 +47,10 @@ function getInitialDevPreview(): {
   initialSelected: NamePartKey;
   ctaHover: boolean;
   scrollTarget: string | null;
+  eagerAll: boolean;
 } {
   if (!import.meta.env.DEV || typeof window === 'undefined') {
-    return { initialSelected: 'me', ctaHover: false, scrollTarget: null };
+    return { initialSelected: 'me', ctaHover: false, scrollTarget: null, eagerAll: false };
   }
   const params = new URLSearchParams(window.location.search);
   const nameParam = params.get('storyName');
@@ -51,7 +58,8 @@ function getInitialDevPreview(): {
     nameParam === 'lora' || nameParam === 'and' || nameParam === 'me' ? nameParam : 'me';
   const ctaHover = params.get('storyCtaHover') === '1';
   const scrollTarget = params.get('storyScroll');
-  return { initialSelected, ctaHover, scrollTarget };
+  const eagerAll = params.get('storyFullPage') === '1';
+  return { initialSelected, ctaHover, scrollTarget, eagerAll };
 }
 
 function HandwrittenUnderline() {
@@ -90,7 +98,17 @@ export default function OurStoryPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Our Story | Lora & Me';
+    document.title = OUR_STORY_SEO.title;
+
+    let descMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const createdMeta = !descMeta;
+    const previousDesc = descMeta?.getAttribute('content') ?? null;
+    if (!descMeta) {
+      descMeta = document.createElement('meta');
+      descMeta.name = 'description';
+      document.head.appendChild(descMeta);
+    }
+    descMeta.setAttribute('content', OUR_STORY_SEO.description);
 
     if (devPreview.scrollTarget) {
       const targetEl = document.getElementById(devPreview.scrollTarget);
@@ -103,6 +121,11 @@ export default function OurStoryPage() {
 
     return () => {
       document.title = previousTitle;
+      if (createdMeta) {
+        descMeta?.remove();
+      } else if (descMeta && previousDesc !== null) {
+        descMeta.setAttribute('content', previousDesc);
+      }
     };
   }, [devPreview.scrollTarget]);
 
@@ -111,7 +134,7 @@ export default function OurStoryPage() {
       return;
     }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || devPreview.scrollTarget) {
+    if (reduced || devPreview.scrollTarget || devPreview.eagerAll) {
       return;
     }
 
@@ -142,7 +165,7 @@ export default function OurStoryPage() {
     });
 
     return () => observer.disconnect();
-  }, [devPreview.scrollTarget]);
+  }, [devPreview.scrollTarget, devPreview.eagerAll]);
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
@@ -192,10 +215,12 @@ export default function OurStoryPage() {
                 width={morning.width}
                 height={morning.height}
                 loading="eager"
+                fetchPriority="high"
                 decoding="async"
                 className="our-story-hero-img"
                 style={
                   {
+                    aspectRatio: morning.aspectRatio,
                     '--img-pos-desktop': morning.objectPosition.desktop,
                     '--img-pos-mobile': morning.objectPosition.mobile,
                   } as CSSProperties
@@ -313,11 +338,12 @@ export default function OurStoryPage() {
                   alt={wearing.alt}
                   width={wearing.width}
                   height={wearing.height}
-                  loading="eager"
-                  decoding="async"
+                  loading={devPreview.eagerAll ? 'eager' : 'lazy'}
+                  decoding={devPreview.eagerAll ? 'sync' : 'async'}
                   className="our-story-portrait-img"
                   style={
                     {
+                      aspectRatio: wearing.aspectRatio,
                       '--img-pos-desktop': wearing.objectPosition.desktop,
                       '--img-pos-mobile': wearing.objectPosition.mobile,
                     } as CSSProperties
