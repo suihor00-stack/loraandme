@@ -24,22 +24,22 @@ const NAME_PARTS: Array<{
     key: 'lora',
     label: 'Lora',
     ariaLabel: 'Lora',
-    lead: 'The one who shares.',
-    sub: 'My little favourites, thoughtfully chosen and shared with you.',
+    lead: "That's me.",
+    sub: 'Sharing the pieces I love with you.',
   },
   {
     key: 'and',
     label: '&',
     ariaLabel: 'And',
-    lead: 'The connection between us.',
-    sub: 'Because good things are even better when shared.',
+    lead: "That's what connects us.",
+    sub: "A shared love for life's little things.",
   },
   {
     key: 'me',
     label: 'Me',
     ariaLabel: 'Me',
-    lead: 'The one who makes it hers.',
-    sub: 'Your style. Your little rituals. Your way of being you.',
+    lead: "That's you.",
+    sub: 'Your style. Your moments. Your stories.',
   },
 ];
 
@@ -201,7 +201,6 @@ export default function OurStoryPage() {
         <section className="our-story-ch1" aria-labelledby="our-story-ch1-heading">
           <div className="our-story-container">
             <header className="our-story-ch1-header">
-              <p className="our-story-eyebrow">A LITTLE ABOUT US</p>
               <h1 id="our-story-ch1-heading" className="our-story-ch1-title">
                 <span className="our-story-ch1-line1">It started with</span>
                 <span className="our-story-ch1-line2">the little things.</span>
@@ -232,7 +231,13 @@ export default function OurStoryPage() {
               <p>The earrings I reach for on an ordinary Monday.</p>
               <p>The ring that makes a simple outfit feel a little more like me.</p>
               <p>The pieces I love enough to tell a friend about.</p>
-              <p className="our-story-intro-emphasis">That&apos;s what Lora &amp; Me is all about.</p>
+              <p>
+                I wanted to create a space for pieces like these — thoughtfully chosen, easy to
+                wear, and easy to love.
+              </p>
+              <p className="our-story-intro-emphasis">
+                And that&apos;s how Lora &amp; Me came to be.
+              </p>
             </div>
           </div>
         </section>
@@ -245,8 +250,8 @@ export default function OurStoryPage() {
         >
           <div className="our-story-container">
             <div className="our-story-ch2-inner our-story-reveal">
-              <h2 id="our-story-ch2-heading" className="our-story-eyebrow">
-                A LITTLE MEANING BEHIND OUR NAME
+              <h2 id="our-story-ch2-heading" className="our-story-ch2-label">
+                Behind the name
               </h2>
 
               <div
@@ -356,20 +361,23 @@ export default function OurStoryPage() {
                   <span className="our-story-ch3-heading-sans">My favourites.</span>
                   <span className="our-story-ch3-heading-serif">Your way.</span>
                 </h2>
-                <p className="our-story-ch3-body">
-                  Thoughtfully chosen, not to tell you who to be, but to give you more ways to be
-                  yourself.
-                </p>
+                <div className="our-story-ch3-copy">
+                  <p className="our-story-ch3-body">
+                    When I choose a piece, I think about the little details. How it feels, how it
+                    fits into everyday life, and whether it&apos;s something you&apos;d keep
+                    reaching for.
+                  </p>
+                  <p className="our-story-ch3-body">
+                    Something beautiful shouldn&apos;t have to feel out of reach.
+                  </p>
+                </div>
               </div>
             </div>
 
             <div className="our-story-statement our-story-reveal">
               <p className="our-story-statement-lead">
-                You don&apos;t need a special occasion, a perfect outfit, or a reason to wear
-                something you love.
+                You don&apos;t need a special occasion to wear something you love.
               </p>
-              <p className="our-story-statement-focal">Just be you.</p>
-              <p className="our-story-statement-tail">That&apos;s always been enough.</p>
             </div>
           </div>
         </section>

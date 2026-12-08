@@ -868,3 +868,73 @@ mtime_ms = 1796724852231
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/599f1d7e-811b-4b2f-bddd-b3776244def2/dc06fe9f-40df-42f6-9635-c9cfabd55c94"
 storage_version_token = "1796724894910887"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "FSbfJ7bjeiAiWWTGtlVX1"
+uri = "file://screenshots/our-story-content-desktop-1440.jpg"
+type = "image"
+title = "Our Story — Desktop 1440px (Content Refinement)"
+description = "Updated 1440px desktop preview with eyebrow removed, expanded founding-intention intro, Behind the name section, refined My favourites. Your way. copy, and simplified closing transition."
+logical_id = "6ce45941-68f2-4240-b321-6ff871ce0edb"
+content_hash = "sha256:cf2865d224232addfe957bfb94cc5ef850c16cd4b9946f55bc4923a161b99a61"
+size = 334251
+mtime_ms = 1796727829210
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/6ce45941-68f2-4240-b321-6ff871ce0edb/21d80327-5905-4e77-bc37-bb3b5b519d18"
+storage_version_token = "1796727861607392"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Tc2VYlPHSVUGFEZI61uHh"
+uri = "file://screenshots/our-story-content-desktop-1280.jpg"
+type = "image"
+title = "Our Story — Desktop 1280px (Content Refinement)"
+description = "Updated 1280px desktop preview confirming the concise reading rhythm and preserved personal note."
+logical_id = "cad272cd-165e-404d-bb47-cc6e8f7c195b"
+content_hash = "sha256:5109fc4bcdf77839454ae0cfe7fdcf8383443327ebe336c26ea456feccba1fac"
+size = 320741
+mtime_ms = 1796727831478
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cad272cd-165e-404d-bb47-cc6e8f7c195b/7ad3fa40-156f-4b15-9a1b-56402f7977f9"
+storage_version_token = "1796727862910143"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "RTMfCpG32hYO9JmGzXdQt"
+uri = "file://screenshots/our-story-content-mobile-390.jpg"
+type = "image"
+title = "Our Story — Mobile 390px (Content Refinement)"
+description = "Updated 390px mobile preview confirming natural paragraph wrapping, compact closing transition, and zero overflow."
+logical_id = "1770f864-5a3b-472d-a356-6a38938bdcf5"
+content_hash = "sha256:d50352448744041e62cafbef89a8e8a24dabd5338cfcbc212d4ca421ad11070d"
+size = 132923
+mtime_ms = 1796727833162
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/1770f864-5a3b-472d-a356-6a38938bdcf5/27a62af8-99fe-4a4d-b77a-979f1f739886"
+storage_version_token = "1796727864236550"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "a0hoQjqX7A3n6S-6Sv-nv"
+uri = "file://screenshots/our-story-content-name-lora.jpg"
+type = "image"
+title = "Our Story — Behind the name (Lora state)"
+description = "Desktop preview of the updated Lora state: That's me. / Sharing the pieces I love with you."
+logical_id = "a9327fe3-d871-4b95-a313-8ed77ae8425f"
+content_hash = "sha256:db92a9d76fc40963166b7c49cbd5536eaabedb804f5a10646e6036d3c10d3c74"
+size = 31376
+mtime_ms = 1796727834954
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/a9327fe3-d871-4b95-a313-8ed77ae8425f/0eed5532-42f7-44ad-9fba-28e5ccf93542"
+storage_version_token = "1796727865559427"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "1xKTI1Tcgmq_neFL29E-T"
+uri = "file://screenshots/our-story-content-name-and.jpg"
+type = "image"
+title = "Our Story — Behind the name (& state)"
+description = "Desktop preview of the updated & state: That's what connects us. / A shared love for life's little things."
+logical_id = "cf66de4d-2922-464f-8b12-da5c279a35e2"
+content_hash = "sha256:53d5b0f3d3130cac4a3015de472bda385ae6b3af098c50aba82039b62fcfc6af"
+size = 32125
+mtime_ms = 1796727836786
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cf66de4d-2922-464f-8b12-da5c279a35e2/bd921f18-ba94-48e9-96bb-2583291af96d"
+storage_version_token = "1796727866855148"
+content_type = "image/jpeg"
