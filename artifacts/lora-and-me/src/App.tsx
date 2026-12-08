@@ -15,6 +15,8 @@ import { footerPages } from '@/data/footer-pages';
 import { BagProvider } from '@/hooks/use-bag';
 import { FaqDrawerProvider } from '@/hooks/use-faq-drawer';
 import { FaqDrawer } from '@/components/faq-drawer';
+import { CareGuideDrawerProvider } from '@/hooks/use-care-guide-drawer';
+import { CareGuideDrawer } from '@/components/care-guide-drawer';
 import {
   Route,
   Switch,
@@ -55,8 +57,11 @@ function App() {
         <BagProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
             <FaqDrawerProvider>
-              <Router />
-              <FaqDrawer />
+              <CareGuideDrawerProvider>
+                <Router />
+                <FaqDrawer />
+                <CareGuideDrawer />
+              </CareGuideDrawerProvider>
             </FaqDrawerProvider>
           </WouterRouter>
           <Toaster />

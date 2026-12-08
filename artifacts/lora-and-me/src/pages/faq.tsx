@@ -9,9 +9,11 @@ import {
 import { SiteHeader, BagPanel } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { FaqContactSection } from "@/components/faq-contact-section";
+import { useCareGuideDrawer } from "@/hooks/use-care-guide-drawer";
 import "@/components/faq-drawer.css";
 
 export default function FaqPage() {
+  const { openCareGuide } = useCareGuideDrawer();
   const categories = useMemo(() => getVisibleFaqCategories(), []);
   const contentComplete = useMemo(() => isFaqContentComplete(), []);
   const [openQuestionId, setOpenQuestionId] = useState<string | null>(null);
@@ -135,12 +137,27 @@ export default function FaqPage() {
                             <div className="faq-answer-body">
                               <p>{item.answer}</p>
                               {item.relatedLink && (
-                                <Link
-                                  href={item.relatedLink.href}
-                                  className="faq-answer-link"
-                                >
-                                  {item.relatedLink.label}
-                                </Link>
+                                item.relatedLink.href === "/care-guide" ? (
+                                  <a
+                                    href={`${import.meta.env.BASE_URL}care-guide`}
+                                    className="faq-answer-link"
+                                    onClick={(event) => {
+                                      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                                        event.preventDefault();
+                                        openCareGuide(event.currentTarget);
+                                      }
+                                    }}
+                                  >
+                                    {item.relatedLink.label}
+                                  </a>
+                                ) : (
+                                  <Link
+                                    href={item.relatedLink.href}
+                                    className="faq-answer-link"
+                                  >
+                                    {item.relatedLink.label}
+                                  </Link>
+                                )
                               )}
                             </div>
                           </div>

@@ -798,3 +798,73 @@ mtime_ms = 1796723775395
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/72317759-6aad-48fc-b105-9d5381dc0434/afbce980-7993-4eb9-aa1e-3404fb078248"
 storage_version_token = "1796723800806001"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "zB5YwXvOtYdHpAaJhWE60"
+uri = "file://screenshots/care-guide-drawer-desktop-1440-top.jpg"
+type = "image"
+title = "Care Guide Drawer — Desktop 1440px (Top)"
+description = "Desktop Care Guide Side Drawer matching the FAQ drawer layout, showing the header, three everyday care steps, and collapsed material-specific accordions."
+logical_id = "53a5b08f-b732-4e7b-a7b3-e01e6f759ecb"
+content_hash = "sha256:20ff1f1fd7ca312cfdc925fbbe998606313820d1e5293179f985f6ed3f53d807"
+size = 88389
+mtime_ms = 1796724844335
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/53a5b08f-b732-4e7b-a7b3-e01e6f759ecb/45f4f125-03a2-4825-be68-d2d307e02ab4"
+storage_version_token = "1796724889863728"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "mUbl_vFni6YlMi-FiUovs"
+uri = "file://screenshots/care-guide-drawer-desktop-1440-bottom.jpg"
+type = "image"
+title = "Care Guide Drawer — Desktop 1440px (Expanded & Reminder)"
+description = "Desktop Care Guide Side Drawer showing an expanded material accordion, Lora's compact Soft Butter Yellow reminder, and the compact contact section."
+logical_id = "84577f6d-ce88-4ccc-9767-d2fcfe92cf4d"
+content_hash = "sha256:98d0a7ef19c8771be1f7bdeba09de18ecfa0f3d329b3c2318dc818b222ffb981"
+size = 79522
+mtime_ms = 1796724846287
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/84577f6d-ce88-4ccc-9767-d2fcfe92cf4d/33b5f14a-370d-4371-8447-9058f2a2a104"
+storage_version_token = "1796724891138342"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "W9P6ZQyy3SxvZecyXQ0sz"
+uri = "file://screenshots/care-guide-drawer-mobile-375-top.jpg"
+type = "image"
+title = "Care Guide Drawer — Mobile 375px"
+description = "Full-screen mobile Care Guide Side Drawer at 375px showing the header, everyday care instructions, and material care section."
+logical_id = "f4c0f2d0-2f44-4d38-92c7-6f8bb2fb2c55"
+content_hash = "sha256:d23d2feaad43f652cb592a49ad652c7cb5184bad66248612f8f4ae8fdc221c66"
+size = 36381
+mtime_ms = 1796724848167
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/f4c0f2d0-2f44-4d38-92c7-6f8bb2fb2c55/b2ad6fc1-3611-4026-8e25-cafcbb9f1da7"
+storage_version_token = "1796724892418024"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Ex5HebtV7i9DgOr_AJdSl"
+uri = "file://screenshots/care-guide-drawer-mobile-390-bottom.jpg"
+type = "image"
+title = "Care Guide Drawer — Mobile 390px (Expanded & Reminder)"
+description = "Full-screen mobile Care Guide Side Drawer at 390px showing expanded material care, Lora's reminder card, and compact contact section."
+logical_id = "778b9aca-a759-4db3-aebe-cef32b73a170"
+content_hash = "sha256:7b6f8c16c9a988dfc70aaf33fdf20544ff6cda1997c50156f2d5e0d11409667c"
+size = 33679
+mtime_ms = 1796724850175
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/778b9aca-a759-4db3-aebe-cef32b73a170/06efcdc7-65b2-418f-a6be-3601c88e3db3"
+storage_version_token = "1796724893670697"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "CWAaEwgK_J63Dk1EOV9hS"
+uri = "file://screenshots/care-guide-drawer-mobile-430-top.jpg"
+type = "image"
+title = "Care Guide Drawer — Mobile 430px"
+description = "Full-screen mobile Care Guide Side Drawer at 430px confirming comfortable spacing and zero overflow."
+logical_id = "599f1d7e-811b-4b2f-bddd-b3776244def2"
+content_hash = "sha256:efcc0e36b33abc9f3ad42a79ed2b48050353f530dbe2d105779d114d848d4ea8"
+size = 40631
+mtime_ms = 1796724852231
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/599f1d7e-811b-4b2f-bddd-b3776244def2/dc06fe9f-40df-42f6-9635-c9cfabd55c94"
+storage_version_token = "1796724894910887"
+content_type = "image/jpeg"

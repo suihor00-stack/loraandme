@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { INSTAGRAM_URL } from "@/data/products";
 import { WHATSAPP_URL } from "@/data/site-links";
 import { useFaqDrawer } from "@/hooks/use-faq-drawer";
+import { useCareGuideDrawer } from "@/hooks/use-care-guide-drawer";
 import "./site-footer.css";
 
 function PaymentMarks() {
@@ -78,6 +79,7 @@ function FooterColumn({
 
 export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
   const { openFaq } = useFaqDrawer();
+  const { openCareGuide } = useCareGuideDrawer();
   const [wide, setWide] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
 
   useEffect(() => {
@@ -128,7 +130,20 @@ export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
               <li><Link href="/shipping-delivery">Shipping &amp; delivery</Link></li>
               <li><Link href="/returns-exchanges">Returns &amp; exchanges</Link></li>
               <li><Link href="/size-guide">Size guide</Link></li>
-              <li><Link href="/care-guide">Care guide</Link></li>
+              <li>
+                <a
+                  href={`${import.meta.env.BASE_URL}care-guide`}
+                  onClick={(event) => {
+                    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                      event.preventDefault();
+                      openCareGuide(event.currentTarget);
+                    }
+                  }}
+                  data-testid="footer-care-guide-trigger"
+                >
+                  Care guide
+                </a>
+              </li>
               <li>
                 <a
                   href={`${import.meta.env.BASE_URL}faq`}

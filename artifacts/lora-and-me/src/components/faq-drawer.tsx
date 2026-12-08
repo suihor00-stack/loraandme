@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { ChevronDown, Minus, Plus, X } from "lucide-react";
 import { FAQ_COPY, getVisibleFaqCategories } from "@/data/faq";
 import { useFaqDrawer } from "@/hooks/use-faq-drawer";
+import { useCareGuideDrawer } from "@/hooks/use-care-guide-drawer";
 import { FaqContactSection } from "@/components/faq-contact-section";
 import "./faq-drawer.css";
 
@@ -25,6 +26,7 @@ function prefersReducedMotion(): boolean {
 
 export function FaqDrawer() {
   const { isOpen, closeFaq, restoreFocus } = useFaqDrawer();
+  const { openCareGuide } = useCareGuideDrawer();
   const categories = useMemo(() => getVisibleFaqCategories(), []);
 
   const [mounted, setMounted] = useState(false);
@@ -326,13 +328,30 @@ export function FaqDrawer() {
                                     <div className="faq-answer-body">
                                       <p>{item.answer}</p>
                                       {item.relatedLink && (
-                                        <Link
-                                          href={item.relatedLink.href}
-                                          className="faq-answer-link"
-                                          onClick={closeFaq}
-                                        >
-                                          {item.relatedLink.label}
-                                        </Link>
+                                        item.relatedLink.href === "/care-guide" ? (
+                                          <a
+                                            href={`${import.meta.env.BASE_URL}care-guide`}
+                                            className="faq-answer-link"
+                                            onClick={(event) => {
+                                              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                                                event.preventDefault();
+                                                openCareGuide(event.currentTarget);
+                                              } else {
+                                                closeFaq();
+                                              }
+                                            }}
+                                          >
+                                            {item.relatedLink.label}
+                                          </a>
+                                        ) : (
+                                          <Link
+                                            href={item.relatedLink.href}
+                                            className="faq-answer-link"
+                                            onClick={closeFaq}
+                                          >
+                                            {item.relatedLink.label}
+                                          </Link>
+                                        )
                                       )}
                                     </div>
                                   </div>

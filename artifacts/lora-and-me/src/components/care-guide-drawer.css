@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Lora & Me — Care Guide Side Drawer
+   Reuses the FAQ Side Drawer shell (.faq-drawer-*) and adds strictly scoped
+   Care Guide interior styles (.care-guide-*).
+   Palette: Warm Ivory (#F8F1E6), Soft Butter Yellow (#F7EBC0),
+            Deep Wine (#582D40), Espresso (#3D2C29)
+   Fonts: Satoshi + Instrument Serif Italic
+   ========================================================================== */
+
+.care-guide-heading-line {
+  display: block;
+}
+
+/* ── Section 1: Everyday jewellery care (3 compact horizontal steps) ─────── */
+
+.care-guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--faq-divider);
+}
+
+.care-guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--faq-divider);
+}
+
+.care-guide-step-icon {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  color: var(--faq-wine);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.care-guide-step-icon svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.care-guide-step-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.care-guide-step-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--faq-font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faq-wine);
+  opacity: 0.82;
+}
+
+.care-guide-step-heading {
+  margin: 0 0 5px;
+  font-family: var(--faq-font-sans);
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--faq-wine);
+}
+
+.care-guide-step-desc {
+  margin: 0;
+  font-family: var(--faq-font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--faq-espresso);
+}
+
+/* ── Section 2: Material-specific care (minimal accordion) ───────────────── */
+
+.care-guide-materials {
+  margin-top: 32px;
+}
+
+.care-guide-materials-header {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.care-guide-materials-heading {
+  margin: 0;
+  font-family: var(--faq-font-sans);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--faq-wine);
+}
+
+@media (min-width: 768px) {
+  .care-guide-materials-heading {
+    font-size: 26px;
+  }
+}
+
+.care-guide-materials-heading-accent {
+  font-family: var(--faq-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  letter-spacing: 0;
+}
+
+.care-guide-materials-supporting {
+  margin: 6px 0 0;
+  font-family: var(--faq-font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--faq-espresso);
+}
+
+.care-guide-material-list {
+  border-top: 1px solid var(--faq-divider);
+}
+
+.care-guide-material-item {
+  border-bottom: 1px solid var(--faq-divider);
+}
+
+.care-guide-material-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 0;
+  border: 0;
+  background: transparent;
+  color: var(--faq-wine);
+  font-family: var(--faq-font-sans);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.care-guide-material-trigger:hover {
+  opacity: 0.78;
+}
+
+.care-guide-material-trigger:focus-visible {
+  outline: 1.5px solid var(--faq-wine);
+  outline-offset: 2px;
+}
+
+.care-guide-material-body {
+  padding: 0 24px 16px 0;
+  font-family: var(--faq-font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--faq-espresso);
+}
+
+.care-guide-material-body p {
+  margin: 0;
+}
+
+/* ── Section 3: Lora's personal reminder (compact Soft Butter Yellow) ────── */
+
+.care-guide-reminder {
+  margin-top: 32px;
+  padding: 22px 24px;
+  background-color: #F7EBC0;
+  color: var(--faq-wine);
+  text-align: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.care-guide-reminder-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--faq-font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faq-wine);
+  opacity: 0.85;
+}
+
+.care-guide-reminder-statement {
+  margin: 0;
+  font-family: var(--faq-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--faq-wine);
+}
+
+.care-guide-reminder-text {
+  margin: 10px 0 0;
+  font-family: var(--faq-font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--faq-wine);
+}
+
+.care-guide-reminder-text span {
+  display: block;
+}
+
+.care-guide-reminder-signoff {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  color: var(--faq-wine);
+}
+
+.care-guide-reminder-love {
+  font-family: var(--faq-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.care-guide-reminder-signature {
+  display: block;
+  width: auto;
+  height: 28px;
+  max-width: none;
+  transform: translateY(4px);
+}
+
+/* ── Section 4: Compact contact footer ───────────────────────────────────── */
+
+.care-guide-contact {
+  margin-top: 28px;
+  padding-top: 24px;
+  padding-bottom: 8px;
+  border-top: 1px solid var(--faq-divider);
+  text-align: center;
+  color: var(--faq-wine);
+}
+
+.care-guide-contact-heading {
+  margin: 0;
+  font-family: var(--faq-font-serif);
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--faq-wine);
+}
+
+.care-guide-contact .faq-contact-icons {
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .care-guide-material-trigger {
+    transition: none;
+  }
+}
