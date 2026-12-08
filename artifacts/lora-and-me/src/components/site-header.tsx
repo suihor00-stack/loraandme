@@ -1,27 +1,155 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, Search, ShoppingBag } from "lucide-react";
+import { Check, ChevronDown, Menu, Search, ShoppingCart } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { BrandLogo } from "@/components/brand-logo";
-import { useBag } from "@/hooks/use-bag";
+import { useBag, type Region } from "@/hooks/use-bag";
 import { useFaqDrawer } from "@/hooks/use-faq-drawer";
 import { GiftCardEditor } from "@/components/gift-card-editor";
 
 const categories = [["All", ""], ["Necklaces", "necklaces"], ["Earrings", "earrings"], ["Rings", "rings"], ["Bracelets", "bracelets"]] as const;
 
-function CurrencyChoices({ className = "", inverse = false }: { className?: string; inverse?: boolean }) {
+const REGION_OPTIONS: readonly { code: Region; name: string; detail: string; mobileLabel: string }[] = [
+  { code: "MY", name: "Malaysia", detail: "MYR · RM", mobileLabel: "Malaysia (MYR)" },
+  { code: "SG", name: "Singapore", detail: "SGD · S$", mobileLabel: "Singapore (SGD)" },
+  { code: "INTL", name: "International", detail: "USD · US$", mobileLabel: "International (USD)" },
+];
+
+function getDevHeaderPreview() {
+  if (!import.meta.env.DEV || typeof window === "undefined") return null;
+  return new URLSearchParams(window.location.search).get("__previewHeader");
+}
+
+function RegionDropdown({ inverse = false, initialOpen = false }: { inverse?: boolean; initialOpen?: boolean }) {
   const bag = useBag();
-  return <div aria-label="Currency" className={`flex w-fit overflow-hidden rounded border text-xs ${inverse ? "border-[#F7F3EE]/25" : "border-[#582D40]/20"} ${className}`}>
-    {(["RM", "SGD"] as const).map((currency) => <button key={currency} onClick={() => bag.setCurrency(currency)} aria-pressed={bag.currency === currency} className={`px-2.5 py-1.5 transition-colors focus-visible:outline-none ${bag.currency === currency ? "bg-[#582D40] text-[#F8F1E6]" : inverse ? "hover:bg-[#F8F1E6]/15" : "text-[#582D40] hover:bg-[#582D40]/10"}`}>{currency}</button>)}
-  </div>;
+  const [open, setOpen] = useState(initialOpen);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const handleTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+      if (!open && event.key === "ArrowDown") {
+        event.preventDefault();
+        setOpen(true);
+        requestAnimationFrame(() => {
+          const activeIndex = REGION_OPTIONS.findIndex((opt) => opt.code === bag.region);
+          optionRefs.current[activeIndex >= 0 ? activeIndex : 0]?.focus();
+        });
+      }
+    }
+  };
+
+  const handleOptionKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      optionRefs.current[(index + 1) % REGION_OPTIONS.length]?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      optionRefs.current[(index - 1 + REGION_OPTIONS.length) % REGION_OPTIONS.length]?.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      optionRefs.current[0]?.focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      optionRefs.current[REGION_OPTIONS.length - 1]?.focus();
+    }
+  };
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        onKeyDown={handleTriggerKeyDown}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Shopping region: ${bag.region}`}
+        data-testid="button-region-selector"
+        className={`inline-flex items-center gap-1 bg-transparent px-0.5 py-2 text-[14px] font-normal leading-none tracking-[0.01em] text-current transition-opacity focus-visible:outline focus-visible:outline-1 focus-visible:outline-current focus-visible:outline-offset-4 ${inverse ? "hover:opacity-80" : "hover:opacity-75"}`}
+      >
+        <span>{bag.region}</span>
+        <ChevronDown
+          size={13}
+          strokeWidth={1.5}
+          aria-hidden="true"
+          className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div
+          role="listbox"
+          aria-label="Shopping region"
+          data-testid="region-dropdown-menu"
+          className="absolute right-0 top-full z-50 mt-3 w-[236px] rounded-[2px] border border-[#582D40]/[0.16] bg-[#F8F1E6] py-2 text-[#582D40] shadow-[0_6px_18px_rgba(88,45,64,0.06)]"
+        >
+          <p className="border-b border-[#582D40]/[0.1] px-4 pb-2 pt-1 text-xs font-normal text-[#582D40]/65">
+            Shopping region
+          </p>
+          <div className="pt-1">
+            {REGION_OPTIONS.map((option, index) => {
+              const selected = bag.region === option.code;
+              return (
+                <button
+                  key={option.code}
+                  ref={(el) => { optionRefs.current[index] = el; }}
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  data-testid={`region-option-${option.code.toLowerCase()}`}
+                  onClick={() => {
+                    bag.setRegion(option.code);
+                    setOpen(false);
+                    triggerRef.current?.focus();
+                  }}
+                  onKeyDown={(event) => handleOptionKeyDown(event, index)}
+                  className={`flex w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-[#582D40]/[0.05] focus-visible:bg-[#582D40]/[0.06] focus-visible:outline-none ${selected ? "bg-[#582D40]/[0.03]" : ""}`}
+                >
+                  <span className="flex flex-col">
+                    <span className="text-[14px] font-medium leading-snug text-[#582D40]">{option.name}</span>
+                    <span className="text-[12px] font-normal leading-snug text-[#582D40]/65">{option.detail}</span>
+                  </span>
+                  {selected && <Check size={14} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-[#582D40]" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const bag = useBag();
   const { openFaq, closeFaq } = useFaqDrawer();
   const [location, setLocation] = useLocation();
-  const [menu, setMenu] = useState(false);
+  const previewMode = getDevHeaderPreview();
+  const [menu, setMenu] = useState(previewMode === "mobile-menu");
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState("");
   const isHomeOverlay = overlay && location === "/";
@@ -43,6 +171,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const compactHomeHeader = isHomeOverlay && !heroVisible;
   const isTransparentOverlay = overlay && !compactHomeHeader;
   const interactiveHover = isTransparentOverlay ? "transition-opacity hover:opacity-80" : "transition-opacity hover:opacity-75";
+  const displayBagCount = previewMode === "cart-items" && bag.count === 0 ? 2 : bag.count;
   return <>
     <header data-compact={compactHomeHeader} className={isHomeOverlay ? `site-header-home fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${compactHomeHeader ? "border-[#582D40]/[0.14] bg-[#F8F1E6] text-[#582D40] shadow-[0_4px_20px_rgba(46,38,34,.05)]" : "border-[#F7F3EE]/15 bg-transparent text-[#F7F3EE]"}` : overlay ? "absolute inset-x-0 top-0 z-40 border-b border-[#F7F3EE]/15 bg-transparent text-[#F7F3EE]" : "sticky top-0 z-40 border-b border-[#582D40]/[0.14] bg-[#F8F1E6] text-[#582D40]"}>
       <div className={`mx-auto flex max-w-7xl items-center justify-between gap-1 px-2 sm:px-5 md:px-10 ${isHomeOverlay ? "min-h-12 md:min-h-[62.4px]" : "min-h-[76px] md:min-h-[96px]"}`}>
@@ -73,23 +202,55 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             FAQ
           </a>
         </nav>
-        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
-          <div className="hidden sm:block"><CurrencyChoices inverse={isTransparentOverlay} /></div>
-          <button onClick={() => { closeFaq(); setSearch(true); }} aria-label="Search the collection" className={`p-2.5 ${interactiveHover}`} data-testid="button-search"><Search size={18} strokeWidth={1.6}/></button>
-          <button onClick={() => { closeFaq(); bag.setOpen(true); }} aria-label={`Open bag, ${bag.count} items`} className={`relative p-2.5 ${interactiveHover}`} data-testid="button-open-bag"><ShoppingBag size={18} strokeWidth={1.6}/>{bag.count > 0 && <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#582D40] px-1 text-[9px] text-[#F8F1E6]">{bag.count}</span>}</button>
-          <button onClick={() => { closeFaq(); setMenu(true); }} aria-label="Open menu" className={`p-2.5 lg:hidden ${interactiveHover}`} data-testid="button-menu"><Menu size={19} strokeWidth={1.6}/></button>
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1 lg:gap-7">
+          <div className="hidden lg:block"><RegionDropdown inverse={isTransparentOverlay} initialOpen={previewMode === "region"} /></div>
+          <button
+            type="button"
+            onClick={() => { closeFaq(); setSearch(true); }}
+            aria-label="Search the collection"
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-current focus-visible:outline-offset-2 lg:min-h-0 lg:min-w-0 lg:p-1 ${interactiveHover}`}
+            data-testid="button-search"
+          >
+            <Search size={20} strokeWidth={1.6} />
+          </button>
+          <button
+            type="button"
+            onClick={() => { closeFaq(); bag.setOpen(true); }}
+            aria-label={displayBagCount > 0 ? `Shopping cart, ${displayBagCount} items` : "Shopping cart"}
+            className={`relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-current focus-visible:outline-offset-2 lg:min-h-0 lg:min-w-0 lg:p-1 ${interactiveHover}`}
+            data-testid="button-open-bag"
+          >
+            <ShoppingCart size={20} strokeWidth={1.6} />
+            {displayBagCount > 0 && (
+              <span
+                aria-hidden="true"
+                className={`absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full px-1 text-[10px] font-medium leading-none lg:-right-2 lg:-top-1.5 ${isTransparentOverlay ? "bg-[#F7F3EE] text-[#582D40]" : "bg-[#582D40] text-[#F8F1E6]"}`}
+              >
+                {displayBagCount}
+              </span>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => { closeFaq(); setMenu(true); }}
+            aria-label="Open menu"
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-current focus-visible:outline-offset-2 lg:hidden ${interactiveHover}`}
+            data-testid="button-menu"
+          >
+            <Menu size={20} strokeWidth={1.6} />
+          </button>
         </div>
       </div>
     </header>
     <Sheet open={menu} onOpenChange={setMenu}>
-      <SheetContent side="right" className="w-[min(86vw,380px)] border-[#582D40]/[0.14] bg-[#F8F1E6] text-[#3D2C29]">
+      <SheetContent side="right" className="w-[min(86vw,380px)] overflow-y-auto border-[#582D40]/[0.14] bg-[#F8F1E6] text-[#3D2C29]">
         <SheetTitle className="font-serif text-3xl font-normal text-[#582D40]">Come on in.</SheetTitle>
         <SheetDescription>Find the piece that feels like you.</SheetDescription>
         <nav className="mt-7 grid gap-1 text-[#582D40]">
           <p className="px-2 pb-1 text-xs uppercase tracking-[.12em] text-[#582D40]/60">Shop</p>
-          {categories.map(([label, category]) => <Link key={label} href={category ? `/shop?category=${category}` : "/shop"} onClick={() => setMenu(false)} className="px-2 py-2.5 text-lg">{label}</Link>)}
-          <Link href="/gift-guide" onClick={() => setMenu(false)} className="mt-2 border-t border-[#582D40]/[0.14] px-2 pt-4 text-lg">Gift guide</Link>
-          <Link href="/our-story" onClick={() => setMenu(false)} className="px-2 py-2.5 text-lg">Our story</Link>
+          {categories.map(([label, category]) => <Link key={label} href={category ? `/shop?category=${category}` : "/shop"} onClick={() => setMenu(false)} className="flex min-h-[44px] items-center px-2 text-lg">{label}</Link>)}
+          <Link href="/gift-guide" onClick={() => setMenu(false)} className="mt-2 flex min-h-[44px] items-center border-t border-[#582D40]/[0.14] px-2 pt-2 text-lg">Gift guide</Link>
+          <Link href="/our-story" onClick={() => setMenu(false)} className="flex min-h-[44px] items-center px-2 text-lg">Our story</Link>
           <a
             href={`${import.meta.env.BASE_URL}faq`}
             onClick={(event) => {
@@ -100,13 +261,34 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                 openFaq(event.currentTarget);
               }
             }}
-            className="px-2 py-2.5 text-left text-lg"
+            className="flex min-h-[44px] items-center px-2 text-left text-lg"
             data-testid="mobile-menu-faq-trigger"
           >
             FAQ
           </a>
         </nav>
-        <div className="mt-7 border-t border-[#582D40]/[0.14] pt-5"><p className="mb-2 text-xs uppercase tracking-[.12em] text-[#582D40]/60">Currency</p><CurrencyChoices/></div>
+        <div className="mt-7 border-t border-[#582D40]/[0.14] pt-5" role="radiogroup" aria-label="Shopping region">
+          <p className="mb-2 px-2 text-xs font-normal text-[#582D40]/65">Shopping region</p>
+          <div className="grid gap-1">
+            {REGION_OPTIONS.map((option) => {
+              const selected = bag.region === option.code;
+              return (
+                <button
+                  key={option.code}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  data-testid={`mobile-region-option-${option.code.toLowerCase()}`}
+                  onClick={() => bag.setRegion(option.code)}
+                  className={`flex min-h-[44px] w-full items-center justify-between rounded-[2px] px-2.5 text-left text-[15px] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#582D40] focus-visible:outline-offset-2 ${selected ? "bg-[#582D40]/[0.07] font-medium text-[#582D40]" : "font-normal text-[#582D40]/80 hover:bg-[#582D40]/[0.04]"}`}
+                >
+                  <span>{option.mobileLabel}</span>
+                  {selected && <Check size={15} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-[#582D40]" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </SheetContent>
     </Sheet>
     <Dialog open={search} onOpenChange={setSearch}><DialogContent className="max-w-lg border-[#582D40]/[0.14] bg-[#F8F1E6] p-6 text-[#3D2C29] sm:p-8">

@@ -1050,3 +1050,101 @@ mtime_ms = 1796733724602
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/aaae8827-d13e-4b28-a448-16ee07892fea/2b6f58da-505c-4d8e-9de5-f91461a64c4e"
 storage_version_token = "1796733756480753"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "eimsbuIpXLx61Pzh22jCG"
+uri = "file://screenshots/stage01-home-transparent-1440.jpg"
+type = "image"
+title = "1. Homepage Transparent Header (1440px)"
+description = "Borderless MY region selector, Search, and Shopping Cart icons adapting to Ivory over the Homepage Hero."
+logical_id = "c709e7b1-6a69-4df9-8698-c6cf4b796f52"
+content_hash = "sha256:2c7f424f814658246bf4cd162b6fa3daded0a88c8454826f5e8b77a6aa2125a9"
+size = 49376
+mtime_ms = 1796736237386
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/c709e7b1-6a69-4df9-8698-c6cf4b796f52/49690728-0b6e-4447-9b93-f9c856d4d624"
+storage_version_token = "1796736282982455"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "c5xDW5PpAK9_tPPFVROc4"
+uri = "file://screenshots/stage01-home-scrolled-1440.jpg"
+type = "image"
+title = "2. Homepage Solid Scrolled Header (1440px)"
+description = "Solid Warm Ivory header with Deep Wine wordmark, navigation, MY region selector, Search, and Shopping Cart."
+logical_id = "c4cc9955-0da4-4672-882e-cd9f5016a724"
+content_hash = "sha256:e918200a079f3b989ed7813e5ae3618e0ebfc64fa9fb2f701d0e9070f4257f3d"
+size = 39735
+mtime_ms = 1796736239682
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/c4cc9955-0da4-4672-882e-cd9f5016a724/da7f13ec-6bb2-4d21-803a-1d5889debcd8"
+storage_version_token = "1796736284302613"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "sbOJ5wN8vAFv3ozCEHT1s"
+uri = "file://screenshots/stage01-our-story-empty-cart-1440.jpg"
+type = "image"
+title = "3. Our Story Header & Empty Cart State (1440px)"
+description = "Internal page inheriting the exact Homepage solid header with the clean empty Shopping Cart icon."
+logical_id = "0c7d381e-2dab-4b5a-bf5a-a099a35fbdc7"
+content_hash = "sha256:34ca113189625a023f134be1e99f3de3402286976a7efdf2eeb2c5eeb5c647c2"
+size = 30973
+mtime_ms = 1796736241538
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/0c7d381e-2dab-4b5a-bf5a-a099a35fbdc7/1e5c4e73-7fd0-4eaa-82ea-26654e0fe664"
+storage_version_token = "1796736285587033"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "dzTIAgNEdCmdn77ZrBHVl"
+uri = "file://screenshots/stage01-region-dropdown-1440.jpg"
+type = "image"
+title = "4. Region Dropdown Expanded (1440px)"
+description = "Warm Ivory Shopping region dropdown with Malaysia (MYR · RM), Singapore (SGD · S$), International (USD · US$), and checkmark."
+logical_id = "53299476-cab2-48d1-8478-4277b44451c0"
+content_hash = "sha256:366651ead40f5e9ec5e6de52f4f8046e4407daae34215fb7a883335a0e6cdbde"
+size = 46845
+mtime_ms = 1796736243758
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/53299476-cab2-48d1-8478-4277b44451c0/1a3617bf-d6a9-4d37-ae69-ebd069b4e99a"
+storage_version_token = "1796736286949866"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "liI7fOS9H4ZdrKZthfPOE"
+uri = "file://screenshots/stage01-cart-with-items-1440.jpg"
+type = "image"
+title = "5. Shopping Cart With Items (1440px)"
+description = "Minimal Shopping Cart icon with Deep Wine upper-right item count indicator."
+logical_id = "46ea7320-0142-4da7-8531-7be16c453f69"
+content_hash = "sha256:fdb1b5dde692bffcdb91e866591f7641cb0888355bbd77f5e68c1cf1251fb741"
+size = 31148
+mtime_ms = 1796736245522
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/46ea7320-0142-4da7-8531-7be16c453f69/630ab0f2-aeb9-4ae1-be48-2b347bdd748b"
+storage_version_token = "1796736288230483"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "CN2O9cam_11LifyFwx7Ly"
+uri = "file://screenshots/stage01-mobile-390.jpg"
+type = "image"
+title = "6. Mobile Header (390px — also verified at 375px & 430px)"
+description = "Clean mobile header with Lora & Me wordmark, Search, Shopping Cart, and Menu icons with 44px touch targets."
+logical_id = "b07cf54b-abd1-41ea-8f66-4b3f17a34ade"
+content_hash = "sha256:f611ff8012072ff06119a3823989ce810a73ad3b132baf3d23d0c712f65f6e84"
+size = 21838
+mtime_ms = 1796736260038
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/b07cf54b-abd1-41ea-8f66-4b3f17a34ade/702fe870-7237-4360-b56e-56cfdf87460f"
+storage_version_token = "1796736289511380"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "1KJ5-m8d5IaaunI5KlXTb"
+uri = "file://screenshots/stage01-mobile-menu-region-390.jpg"
+type = "image"
+title = "7. Mobile Menu With Region Selector (390px)"
+description = "Mobile navigation drawer with shared Shopping region selector (Malaysia MYR, Singapore SGD, International USD)."
+logical_id = "3e76df24-a016-4360-b293-61412c2cb30f"
+content_hash = "sha256:68c224cffed951549530e824774f4c7dd9ce64a4430becb94ff6aa2be5710aaa"
+size = 19158
+mtime_ms = 1796736263370
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/3e76df24-a016-4360-b293-61412c2cb30f/519d843f-2e31-4d31-886c-c7b1f1fb6791"
+storage_version_token = "1796736290758767"
+content_type = "image/jpeg"

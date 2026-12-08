@@ -3,6 +3,7 @@ import { products, type Product } from "@/data/products";
 
 // Local-only preview bag. Stored in this browser only; no checkout exists yet.
 export type Currency = "RM" | "SGD";
+export type Region = "MY" | "SG" | "INTL";
 type Line = { id: string; qty: number };
 type GiftCard = { enabled: boolean; message: string };
 function sanitizeGiftCard(value: unknown): GiftCard {
@@ -31,6 +32,8 @@ interface BagCtx {
   setOpen: (o: boolean) => void;
   currency: Currency;
   setCurrency: (c: Currency) => void;
+  region: Region;
+  setRegion: (r: Region) => void;
   priceOf: (p: Product) => number;
   fmt: (n: number) => string;
   giftCard: GiftCard;
@@ -40,6 +43,7 @@ interface BagCtx {
 const Ctx = createContext<BagCtx | null>(null);
 const KEY = "lora-me-preview-bag";
 const CUR_KEY = "lora-me-currency";
+const REGION_KEY = "lora-me-region";
 const CARD_KEY = "lora-me-gift-card";
 
 function readBag(): Line[] {
@@ -63,8 +67,23 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrency] = useState<Currency>(() => {
     try { return localStorage.getItem(CUR_KEY) === "SGD" ? "SGD" : "RM"; } catch { return "RM"; }
   });
+  const [region, setRegionState] = useState<Region>(() => {
+    try {
+      const saved = localStorage.getItem(REGION_KEY);
+      if (saved === "MY" || saved === "SG" || saved === "INTL") return saved;
+      return localStorage.getItem(CUR_KEY) === "SGD" ? "SG" : "MY";
+    } catch {
+      return "MY";
+    }
+  });
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(raw)); } catch { /* local preview can continue in memory */ } }, [raw]);
   useEffect(() => { try { localStorage.setItem(CUR_KEY, currency); } catch { /* keep current session currency */ } }, [currency]);
+  useEffect(() => { try { localStorage.setItem(REGION_KEY, region); } catch { /* keep current session region */ } }, [region]);
+  const setRegion = (next: Region) => {
+    setRegionState(next);
+    if (next === "MY") setCurrency("RM");
+    if (next === "SG") setCurrency("SGD");
+  };
   const setGiftCard = (value: GiftCard) => {
     const card = sanitizeGiftCard(value);
     setGiftCardState(card);
@@ -86,7 +105,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider value={{
-      lines, add, setQty, open, setOpen, currency, setCurrency, priceOf, fmt, giftCard, giftCardStorageAvailable, setGiftCard,
+      lines, add, setQty, open, setOpen, currency, setCurrency, region, setRegion, priceOf, fmt, giftCard, giftCardStorageAvailable, setGiftCard,
       count: lines.reduce((s, l) => s + l.qty, 0),
       total: lines.reduce((s, l) => s + l.qty * priceOf(l.product), 0),
     }}>{children}</Ctx.Provider>
