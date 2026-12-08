@@ -45,10 +45,6 @@ export const footerPages: Record<string, FooterPageInfo> = {
     title: "Care guide",
     description: "Care instructions, verified against the materials of each piece, will be added here before launch.",
   },
-  faq: {
-    title: "FAQ",
-    description: "The full answers are on their way. This is still a shopping preview: checkout is not live, and product details and policies are not final. For other questions, message me.",
-  },
   "privacy-policy": {
     title: "Privacy policy",
     description: "The privacy policy will be published here before launch. This placeholder is not a final privacy notice.",

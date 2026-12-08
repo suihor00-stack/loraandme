@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { BrandLogo } from "@/components/brand-logo";
 import { useBag } from "@/hooks/use-bag";
+import { useFaqDrawer } from "@/hooks/use-faq-drawer";
 import { GiftCardEditor } from "@/components/gift-card-editor";
 
 const categories = [["All", ""], ["Necklaces", "necklaces"], ["Earrings", "earrings"], ["Rings", "rings"], ["Bracelets", "bracelets"]] as const;
@@ -18,11 +19,11 @@ function CurrencyChoices({ className = "" }: { className?: string }) {
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const bag = useBag();
+  const { openFaq, closeFaq } = useFaqDrawer();
   const [location, setLocation] = useLocation();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState("");
-  const [faq, setFaq] = useState(false);
   const isHomeOverlay = overlay && location === "/";
   const burgundyColourway = isHomeOverlay && new URLSearchParams(window.location.search).get("palette") !== "original";
   const [heroVisible, setHeroVisible] = useState(isHomeOverlay);
@@ -54,13 +55,28 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           </div>
           <Link href="/gift-guide" className="hover:text-[#6B6E4A]">Gift guide</Link>
           <a href={`${import.meta.env.BASE_URL}#story`} className="hover:text-[#6B6E4A]">Our story</a>
-          <button onClick={() => setFaq(true)} className="hover:text-[#6B6E4A]">FAQ</button>
+          <a
+            href={`${import.meta.env.BASE_URL}faq`}
+            onClick={(event) => {
+              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                event.preventDefault();
+                bag.setOpen(false);
+                setSearch(false);
+                setMenu(false);
+                openFaq(event.currentTarget);
+              }
+            }}
+            className="hover:text-[#6B6E4A]"
+            data-testid="header-faq-trigger"
+          >
+            FAQ
+          </a>
         </nav>
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
           <div className="hidden sm:block"><CurrencyChoices /></div>
-          <button onClick={() => setSearch(true)} aria-label="Search the collection" className="p-2.5 hover:text-[#6B6E4A]" data-testid="button-search"><Search size={18} strokeWidth={1.6}/></button>
-          <button onClick={() => bag.setOpen(true)} aria-label={`Open bag, ${bag.count} items`} className="relative p-2.5 hover:text-[#6B6E4A]" data-testid="button-open-bag"><ShoppingBag size={18} strokeWidth={1.6}/>{bag.count > 0 && <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#4A4D32] px-1 text-[9px] text-[#F7F3EE]">{bag.count}</span>}</button>
-          <button onClick={() => setMenu(true)} aria-label="Open menu" className="p-2.5 lg:hidden" data-testid="button-menu"><Menu size={19} strokeWidth={1.6}/></button>
+          <button onClick={() => { closeFaq(); setSearch(true); }} aria-label="Search the collection" className="p-2.5 hover:text-[#6B6E4A]" data-testid="button-search"><Search size={18} strokeWidth={1.6}/></button>
+          <button onClick={() => { closeFaq(); bag.setOpen(true); }} aria-label={`Open bag, ${bag.count} items`} className="relative p-2.5 hover:text-[#6B6E4A]" data-testid="button-open-bag"><ShoppingBag size={18} strokeWidth={1.6}/>{bag.count > 0 && <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#4A4D32] px-1 text-[9px] text-[#F7F3EE]">{bag.count}</span>}</button>
+          <button onClick={() => { closeFaq(); setMenu(true); }} aria-label="Open menu" className="p-2.5 lg:hidden" data-testid="button-menu"><Menu size={19} strokeWidth={1.6}/></button>
         </div>
       </div>
     </header>
@@ -73,7 +89,21 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           {categories.map(([label, category]) => <Link key={label} href={category ? `/shop?category=${category}` : "/shop"} onClick={() => setMenu(false)} className="px-2 py-2.5 text-lg">{label}</Link>)}
           <Link href="/gift-guide" onClick={() => setMenu(false)} className="mt-2 border-t border-[#2E2622]/10 px-2 pt-4 text-lg">Gift guide</Link>
           <a href={`${import.meta.env.BASE_URL}#story`} onClick={() => setMenu(false)} className="px-2 py-2.5 text-lg">Our story</a>
-          <button onClick={() => { setMenu(false); setFaq(true); }} className="px-2 py-2.5 text-left text-lg">FAQ</button>
+          <a
+            href={`${import.meta.env.BASE_URL}faq`}
+            onClick={(event) => {
+              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                event.preventDefault();
+                setMenu(false);
+                bag.setOpen(false);
+                openFaq(event.currentTarget);
+              }
+            }}
+            className="px-2 py-2.5 text-left text-lg"
+            data-testid="mobile-menu-faq-trigger"
+          >
+            FAQ
+          </a>
         </nav>
         <div className="mt-7 border-t border-[#2E2622]/10 pt-5"><p className="mb-2 text-xs uppercase tracking-[.12em] text-[#2E2622]/50">Currency</p><CurrencyChoices/></div>
       </SheetContent>
@@ -84,14 +114,6 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <label className="sr-only" htmlFor="site-search">Search the collection</label><input autoFocus id="site-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try hoops or necklaces" className="min-w-0 flex-1 border-b border-[#2E2622]/30 bg-transparent px-1 py-3 outline-none focus:border-[#4A4D32]" />
         <button className="bg-[#4A4D32] px-5 text-sm text-[#F7F3EE]">Search</button>
       </form>
-    </DialogContent></Dialog>
-    <Dialog open={faq} onOpenChange={setFaq}><DialogContent className="max-w-lg border-[#2E2622]/10 bg-[#F7F3EE] p-7 sm:p-9">
-      <DialogTitle className="font-serif text-3xl font-normal">A few useful things</DialogTitle><DialogDescription>What to know before you choose.</DialogDescription>
-      <div className="mt-3 divide-y divide-[#2E2622]/10 text-sm leading-relaxed">
-        <p className="py-4"><strong>Can I order online?</strong><br/>Not yet. This is a shopping preview; checkout is not live and no payment or order can be placed.</p>
-        <p className="py-4"><strong>Are the product details final?</strong><br/>Product materials, prices and policies shown are samples pending supplier and business verification.</p>
-        <p className="py-4"><strong>How can I reach Lora?</strong><br/>Instagram is the current contact channel.</p>
-      </div>
     </DialogContent></Dialog>
   </>;
 }

@@ -9,8 +9,11 @@ import ProductPage from '@/pages/product-page';
 import ShopPage from '@/pages/shop';
 import GiftGuide from '@/pages/gift-guide';
 import FooterPage from '@/pages/footer-page';
+import FaqPage from '@/pages/faq';
 import { footerPages } from '@/data/footer-pages';
 import { BagProvider } from '@/hooks/use-bag';
+import { FaqDrawerProvider } from '@/hooks/use-faq-drawer';
+import { FaqDrawer } from '@/components/faq-drawer';
 import {
   Route,
   Switch,
@@ -30,6 +33,7 @@ function Router() {
         <Route path="/shop" component={ShopPage} />
         <Route path="/gift-guide" component={GiftGuide} />
         <Route path="/products/:id" component={ProductPage} />
+        <Route path="/faq" component={FaqPage} />
         {Object.keys(footerPages).map(slug => <Route key={slug} path={`/${slug}`}><FooterPage slug={slug}/></Route>)}
         <Route component={NotFound} />
       </Switch>
@@ -47,10 +51,13 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <BagProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+            <FaqDrawerProvider>
+              <Router />
+              <FaqDrawer />
+            </FaqDrawerProvider>
+          </WouterRouter>
+          <Toaster />
         </BagProvider>
       </TooltipProvider>
     </QueryClientProvider>

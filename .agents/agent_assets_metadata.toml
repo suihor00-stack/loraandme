@@ -406,3 +406,101 @@ mtime_ms = 1796711343230
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/575937fb-7d92-4450-a717-c891af5bfc0b/57baa113-a732-43fc-9a84-50cb1c02b9d3"
 storage_version_token = "1796711356113877"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "SXeUtKN_ug8Jae6fpmciU"
+uri = "file://screenshots/faq-drawer-desktop-header-1440.jpg"
+type = "image"
+title = "FAQ Side Drawer — Desktop (Header, default state)"
+description = "540px Warm Ivory right-side drawer opened over the hero with About the pieces expanded and all answers collapsed."
+logical_id = "3f7662e2-380a-49cd-bc0a-48a60e84135f"
+content_hash = "sha256:8726c7e210aad1a2b8371e7ff180644489bc87827f39e40e4b81edf1cadc2088"
+size = 77564
+mtime_ms = 1796715768758
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/3f7662e2-380a-49cd-bc0a-48a60e84135f/69947cf5-08e8-4eff-ab80-eddac056718c"
+storage_version_token = "1796715818480384"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "unNqKQFTUc21LVIMUX1PT"
+uri = "file://screenshots/faq-drawer-desktop-footer-1440.jpg"
+type = "image"
+title = "FAQ Side Drawer — Desktop (Footer entry)"
+description = "Same reusable FAQ Side Drawer opened from the Footer while preserving the customer scroll position."
+logical_id = "a2d7fc77-4d4c-45ed-b69a-37cfb9584963"
+content_hash = "sha256:43825bbb558ef8be6bd2632f588f87ccefa851914e11015cf245e37d53a5034d"
+size = 80281
+mtime_ms = 1796715770738
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/a2d7fc77-4d4c-45ed-b69a-37cfb9584963/69784330-e92d-4f4c-a77d-118cfe930a1b"
+storage_version_token = "1796715819747274"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "YNqVwHM-QVqkuRvQK4ZHT"
+uri = "file://screenshots/faq-drawer-desktop-expanded-1440.jpg"
+type = "image"
+title = "FAQ Side Drawer — Desktop (Expanded answer)"
+description = "Expanded question inside About the pieces with contextual care guide link and rotated chevron."
+logical_id = "649167c1-216b-48ed-9db0-f811d079d562"
+content_hash = "sha256:70362069384090f906dd9a975adda3b0d0d51fb1a34939c67142bb832a294d49"
+size = 83018
+mtime_ms = 1796715773030
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/649167c1-216b-48ed-9db0-f811d079d562/dcc20dce-78a2-4c18-8710-bce7c02859a4"
+storage_version_token = "1796715821024204"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "C-fHeVPcv2uu8iFzaR8DK"
+uri = "file://screenshots/faq-drawer-mobile-default-390.jpg"
+type = "image"
+title = "FAQ Side Drawer — Mobile full-screen (390px default)"
+description = "Full-screen Warm Ivory overlay at 390px with About the pieces open and all answers collapsed."
+logical_id = "8c75f472-7bbb-4060-87c6-e294ad517221"
+content_hash = "sha256:e16e7429699d610780ab462cc2ea8af76178a3b8a50362397986e012a01fe89f"
+size = 31131
+mtime_ms = 1796715774758
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/8c75f472-7bbb-4060-87c6-e294ad517221/120d7b7a-0075-4a3a-8e8f-ec1dcfe4d535"
+storage_version_token = "1796715822286778"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "36OXQwQ4GyaHCEFCNiST6"
+uri = "file://screenshots/faq-drawer-mobile-expanded-390.jpg"
+type = "image"
+title = "FAQ Side Drawer — Mobile expanded answer (390px)"
+description = "Orders & delivery category expanded with a single open answer and contextual shipping link."
+logical_id = "bdf0dae9-09f2-4e42-9d7e-4f812f630f8b"
+content_hash = "sha256:1968cb98cae98bb0fe21200f7e97519fe8a3024ec71c4b9eadc934fb492e6c69"
+size = 35380
+mtime_ms = 1796715776546
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/bdf0dae9-09f2-4e42-9d7e-4f812f630f8b/45b9d2c9-6f63-4771-82ee-12dd78c8b904"
+storage_version_token = "1796715823580616"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "jhUZrTvzR4nQxGxGnnBmx"
+uri = "file://screenshots/faq-drawer-mobile-contact-390.jpg"
+type = "image"
+title = "FAQ Side Drawer — Mobile closing contact section (390px)"
+description = "Scrolled drawer showing Still curious? contact section with verified WhatsApp icon and sticky close control."
+logical_id = "f8912da7-00f5-4b61-b359-ef3ebe1732b3"
+content_hash = "sha256:2f9aab2ac2b5e32aa3fde7654161b421cd5a41759cc4b73f15ba099467ab453d"
+size = 29680
+mtime_ms = 1796715796818
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/f8912da7-00f5-4b61-b359-ef3ebe1732b3/2a73688b-610e-4114-8964-aa40ba8c5dc7"
+storage_version_token = "1796715824839978"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "NsOiP7NKWr1_BDjnO65di"
+uri = "file://screenshots/faq-page-desktop-1440.jpg"
+type = "image"
+title = "Dedicated /faq SEO page — Desktop (1440px)"
+description = "Single-column 820px editorial /faq page reusing the shared FAQ data source, header, and footer."
+logical_id = "403af8f2-8d8b-4f88-8a68-cc78168c8e94"
+content_hash = "sha256:f2c2564cf672ac9f24f013d442a90d8ffe661c6005a3b43957744228d73ae31d"
+size = 47847
+mtime_ms = 1796715717378
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/403af8f2-8d8b-4f88-8a68-cc78168c8e94/84601c2a-b97c-417e-813a-2930238dd178"
+storage_version_token = "1796715826058194"
+content_type = "image/jpeg"
