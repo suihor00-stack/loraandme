@@ -1232,3 +1232,73 @@ mtime_ms = 1796738555398
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/c3752b15-2b4c-4153-8f85-398c3165a6a8/49ec9d6e-6c6d-48d4-8d73-423c12158c1d"
 storage_version_token = "1796738578956107"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "RJ5T2DkJfc3VRj9ucXrwT"
+uri = "file://screenshots/gift-guide-full-desktop-1440.jpg"
+type = "image"
+title = "1. Full Desktop Gift Guide (1440px)"
+description = "Complete Stage 01 Gift Guide on Warm Ivory from editorial opening through Lora intro, selection flow, 3-column recommendation grid, and emotional closing."
+logical_id = "49f824de-7ede-49ba-887f-d8a5988fcfc0"
+content_hash = "sha256:410ebf679c0fa5998476065c580a4b4cc2f92549c07462cf4f200aa83b298b27"
+size = 336245
+mtime_ms = 1796743376799
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/49f824de-7ede-49ba-887f-d8a5988fcfc0/c08b5a1f-6573-477b-83d6-63c31cbcdd3d"
+storage_version_token = "1796743426998474"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "ikNVu81KjcPhZMYPNE0W3"
+uri = "file://screenshots/gift-guide-opening-default-1440.jpg"
+type = "image"
+title = "2. Editorial Opening, Lora Intro & Default Options (1440px)"
+description = "Centred Satoshi/Instrument Serif Italic opening, Lora portrait introduction, and borderless default option state with the 'my favourite!' annotation."
+logical_id = "1bb9881f-e198-486c-bfd2-8cbcb0af7611"
+content_hash = "sha256:2bbae7b9c215c74dcc0c4ffff6a82e1043179ee9248434e82040ac10799980ec"
+size = 55830
+mtime_ms = 1796743372475
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/1bb9881f-e198-486c-bfd2-8cbcb0af7611/87a4f1bd-63fa-4e47-8e01-b226e5356636"
+storage_version_token = "1796743429055651"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Tcd5Zq-p3iPvPW2L19Rk0"
+uri = "file://screenshots/gift-guide-states-selected-1440.jpg"
+type = "image"
+title = "3. Default, Hover & Selected Option States (1440px)"
+description = "Soft Butter Yellow marker highlight on selected choices (My bestie, No occasion. Just because., Under RM100) and subtle Butter Yellow hover tint (Birthday) with zero layout shift."
+logical_id = "a280c306-ad9a-48a3-afff-f4654cdb4fb5"
+content_hash = "sha256:4b079d39c9a50f33619ed0c6b4fa0d719242edc34dd115c78b19578746da93c5"
+size = 60434
+mtime_ms = 1796743374387
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/a280c306-ad9a-48a3-afff-f4654cdb4fb5/123904e1-7fae-44f6-98dd-efddc96d1f0e"
+storage_version_token = "1796743430333979"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "6Du-r9q8Ne3cpGC1XwZFE"
+uri = "file://screenshots/gift-guide-desktop-1920.jpg"
+type = "image"
+title = "4. Wide Desktop Check (1920px)"
+description = "Balanced centred proportions on 1920px desktop."
+logical_id = "6c56a924-433d-4b34-b8f2-26ed21ca12d4"
+content_hash = "sha256:75fbfa31c03f792ca6de581ab71d6c8652710380fc47c11335cc0c456923f35f"
+size = 58887
+mtime_ms = 1796743378747
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/6c56a924-433d-4b34-b8f2-26ed21ca12d4/888909d4-909a-4c56-9a54-22b64fc17e9f"
+storage_version_token = "1796743431593720"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "sbdVfOqeemnOV0bt4nUOs"
+uri = "file://screenshots/gift-guide-mobile-full-390.jpg"
+type = "image"
+title = "5. Full Mobile Gift Guide (390px — also verified at 375px & 430px)"
+description = "Full mobile layout with natural option wrapping, 44px touch targets, 2-column recommendation grid, and emotional closing."
+logical_id = "80d43469-af3b-421e-beca-f3af374efc27"
+content_hash = "sha256:49d8209626fc8ca2f0533f3ecc23ece7122151612a31dcc735c8938147ad6afc"
+size = 184589
+mtime_ms = 1796743400607
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/80d43469-af3b-421e-beca-f3af374efc27/40d2d9e7-613a-4a66-a2d6-3cdf79be3715"
+storage_version_token = "1796743432842258"
+content_type = "image/jpeg"
