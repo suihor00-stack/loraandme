@@ -383,8 +383,8 @@ export default function OurStoryPage() {
           <div className="our-story-container">
             <div className="our-story-note-wrap our-story-reveal">
               <article className="our-story-note-card">
-                <h2 id="our-story-ch4-heading" className="our-story-eyebrow">
-                  A LITTLE NOTE FOR YOU
+                <h2 id="our-story-ch4-heading" className="our-story-note-salutation">
+                  Dear you,
                 </h2>
                 <p className="our-story-note-message">
                   <span>From my drawer</span>

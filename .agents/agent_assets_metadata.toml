@@ -728,3 +728,73 @@ mtime_ms = 1796718754176
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/2b3c7431-924d-4bff-a7d8-8290d72cad6c/fe31ad56-71cf-40ed-b29b-e1eaafd1ba8b"
 storage_version_token = "1796718849948904"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "zfPEoLAkOmNYfr05LfFZY"
+uri = "file://screenshots/our-story-refined-desktop-1440.jpg"
+type = "image"
+title = "Our Story — Desktop 1440px (Final Refinement)"
+description = "Updated 1440px desktop preview showing larger intro conclusion, higher-contrast inactive Lora & Me words, tighter closing transition, and Dear you, personal note."
+logical_id = "626253d8-95a5-449d-88ae-64fe2b6ad004"
+content_hash = "sha256:0bd5810a7533ed833a8b9236dd2834bac5d0b6e091d47b632354e42251da05ac"
+size = 337619
+mtime_ms = 1796723767519
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/626253d8-95a5-449d-88ae-64fe2b6ad004/b4f230ef-5448-4b10-a4e8-733c603073dc"
+storage_version_token = "1796723795726360"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "_5zA_klAY9-37RF8FJy7m"
+uri = "file://screenshots/our-story-refined-desktop-1280.jpg"
+type = "image"
+title = "Our Story — Desktop 1280px (Final Refinement)"
+description = "Updated 1280px desktop preview confirming all four visual refinements."
+logical_id = "7273acfb-954b-4ca5-94e1-9e1cca9a24ad"
+content_hash = "sha256:47d1ec09a63888d5530a1bffe9945b6ca975d8e8a697720fe4b4714cc0b1231b"
+size = 321688
+mtime_ms = 1796723770075
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/7273acfb-954b-4ca5-94e1-9e1cca9a24ad/ff9c2894-2753-4580-a210-e68cb10c0591"
+storage_version_token = "1796723796990667"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "HLwqA7LiQPrWANsn6XNVm"
+uri = "file://screenshots/our-story-refined-mobile-375.jpg"
+type = "image"
+title = "Our Story — Mobile 375px (Final Refinement)"
+description = "Updated 375px mobile preview confirming typography hierarchy, interactive name contrast, closing spacing, and Dear you, letter layout with zero overflow."
+logical_id = "5bf5862e-84b9-4a12-93e6-a2ac8c3d927c"
+content_hash = "sha256:89a2981c4aa918f31e2635aa84577bcc96ada568b971fb808029ab026afd0fe0"
+size = 126718
+mtime_ms = 1796723771803
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/5bf5862e-84b9-4a12-93e6-a2ac8c3d927c/892e984d-51e5-4e19-ad57-f54b65c4aa3d"
+storage_version_token = "1796723798265856"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "I1K_GOGK6TsKhSWE7g1dv"
+uri = "file://screenshots/our-story-refined-mobile-390.jpg"
+type = "image"
+title = "Our Story — Mobile 390px (Final Refinement)"
+description = "Updated 390px mobile preview confirming all four visual refinements."
+logical_id = "cd5dc57b-973d-4a6f-9429-dfebbcb048cd"
+content_hash = "sha256:9879f9e72dc63d38c56370549ffbab325561bdab6eece34299b84d1591faa7e1"
+size = 127799
+mtime_ms = 1796723773643
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cd5dc57b-973d-4a6f-9429-dfebbcb048cd/69198a48-4bbb-43b4-b60c-4dee317f1fd7"
+storage_version_token = "1796723799550027"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "GbJKEFCl80pK0_R0CWuER"
+uri = "file://screenshots/our-story-refined-mobile-430.jpg"
+type = "image"
+title = "Our Story — Mobile 430px (Final Refinement)"
+description = "Updated 430px mobile preview confirming all four visual refinements."
+logical_id = "72317759-6aad-48fc-b105-9d5381dc0434"
+content_hash = "sha256:1149f6e112178d9b384906036972377eeb467e244a46b7f06c2e7a68aa091854"
+size = 137025
+mtime_ms = 1796723775395
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/72317759-6aad-48fc-b105-9d5381dc0434/afbce980-7993-4eb9-aa1e-3404fb078248"
+storage_version_token = "1796723800806001"
+content_type = "image/jpeg"
