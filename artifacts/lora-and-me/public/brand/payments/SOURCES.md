@@ -8,8 +8,8 @@ fields. These preview treatments are not a claim of official brand approval.
 Review artwork permissions and actual accepted methods before launch.
 
 The chip refinement crops the FPX source to its three-letter wordmark (no slogan).
-The horizontal TNG preview lockup uses separate cropped views of the existing
-Touch 'n Go and eWallet letterforms, placed side by side without the square badge.
+The Touch 'n Go preview wordmark (`tng-wordmark.svg`) extracts only the stacked
+two-line "Touch 'n Go" paths in Warm Ivory without the "eWallet" line or badge.
 Neither preview derivative is represented as a supplied official alternate asset.
 
 - **FPX:** official reversed-white PNG from the logo archive linked by

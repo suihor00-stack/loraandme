@@ -392,3 +392,17 @@ mtime_ms = 1796661308570
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/6175196c-0ddf-4409-a16f-b5dff503ede6/8f203ffd-40df-48d4-8731-c9f54e7ce0f6"
 storage_version_token = "1796661340799516"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "2DB6c3P8hPMZZI3czdXCJ"
+uri = "file://screenshots/payment-chips-tng-1440.jpg"
+type = "image"
+title = "Payment chips with stacked Touch ’n Go — 1440px"
+description = "Updated Touch ’n Go to the stacked two-line Warm Ivory wordmark only and optically balanced all six 52×32px payment chips."
+logical_id = "575937fb-7d92-4450-a717-c891af5bfc0b"
+content_hash = "sha256:7fb36eeede9a5a86e204399c28707f4f226f001210ea815c8e2890b0a9f387c1"
+size = 74164
+mtime_ms = 1796711343230
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/575937fb-7d92-4450-a717-c891af5bfc0b/57baa113-a732-43fc-9a84-50cb1c02b9d3"
+storage_version_token = "1796711356113877"
+content_type = "image/jpeg"

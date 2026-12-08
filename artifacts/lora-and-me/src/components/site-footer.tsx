@@ -15,11 +15,6 @@ function PaymentMarks() {
           <feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1"/></feComponentTransfer>
           <feComposite in2="SourceAlpha" operator="in"/>
         </filter>
-        <filter id="footer-payment-light-ink" colorInterpolationFilters="sRGB">
-          <feColorMatrix type="matrix" values="0 0 0 0 .97255 0 0 0 0 .94510 0 0 0 0 .90196 .2126 .7152 .0722 0 0"/>
-          <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer>
-          <feComposite in2="SourceAlpha" operator="in"/>
-        </filter>
       </defs>
     </svg>
     <span className="footer-payment-chip">
@@ -32,14 +27,7 @@ function PaymentMarks() {
       <span role="img" aria-label="FPX" className="footer-payment-mask footer-payment-fpx" style={{ maskImage: `url("${paymentAsset("fpx-wordmark.png")}")` }}/>
     </span>
     <span className="footer-payment-chip">
-      <svg className="footer-payment-tng" viewBox="0 0 166 42" role="img" aria-label="Touch ’n Go eWallet">
-        <svg x="0" y="0" width="79.4" height="41.1" viewBox="9.4 19.1 79.4 41.1">
-          <image href={paymentAsset("tng-ewallet.svg")} width="108" height="100"/>
-        </svg>
-        <svg x="84.5" y="12.85" width="81.5" height="15.4" viewBox="9.3 67 81.5 15.4">
-          <image href={paymentAsset("tng-ewallet.svg")} width="108" height="100"/>
-        </svg>
-      </svg>
+      <img className="footer-payment-mark footer-payment-tng" src={paymentAsset("tng-wordmark.svg")} alt="Touch ’n Go"/>
     </span>
     <span className="footer-payment-chip">
       <span role="img" aria-label="GrabPay" className="footer-payment-mask footer-payment-grabpay" style={{ maskImage: `url("${paymentAsset("grabpay-white.svg")}")` }}/>

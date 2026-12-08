@@ -180,15 +180,15 @@
   border-radius: 6px;
   background: transparent;
 }
-.refined-footer .footer-payment-chip > * { display: block; max-width: 36px; max-height: 18px; object-fit: contain; }
-.refined-footer .footer-payment-visa { width: 34px; height: 14px; }
-.refined-footer .footer-payment-mastercard { width: 27px; height: 18px; }
+.refined-footer .footer-payment-chip > * { display: block; max-width: 44px; max-height: 22px; object-fit: contain; }
+.refined-footer .footer-payment-visa { width: 35px; height: 12px; }
+.refined-footer .footer-payment-mastercard { width: 28px; height: 18px; }
 .refined-footer .footer-payment-mask { display: block; background: var(--footer-ivory); mask-size: contain; mask-position: center; mask-repeat: no-repeat; }
-.refined-footer .footer-payment-fpx { width: 31px; height: 14px; }
-.refined-footer .footer-payment-grabpay { width: 36px; height: 14px; }
-.refined-footer .footer-payment-mark { display: block; width: auto; height: 18px; background: transparent; border: 0; }
-.refined-footer .footer-payment-tng { width: 36px; height: 14px; filter: url(#footer-payment-light-ink); }
-.refined-footer .footer-payment-paynow { filter: url(#footer-payment-dark-ink); }
+.refined-footer .footer-payment-fpx { width: 32px; height: 13px; }
+.refined-footer .footer-payment-grabpay { width: 43px; height: 12px; }
+.refined-footer .footer-payment-mark { display: block; width: auto; height: 21px; background: transparent; border: 0; }
+.refined-footer .footer-payment-tng { height: 20px; width: auto; }
+.refined-footer .footer-payment-paynow { height: 21px; width: auto; filter: url(#footer-payment-dark-ink); }
 .refined-footer .footer-preview-note { margin: 12px 0 0; font-size: 12px; line-height: 1.6; }
 
 @media (min-width: 768px) {
