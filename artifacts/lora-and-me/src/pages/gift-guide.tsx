@@ -311,7 +311,7 @@ export default function GiftGuide() {
   };
 
   const baseUrl = import.meta.env.BASE_URL;
-  const listeningPortraitSrc = `${baseUrl}images/lora/lora-gift-guide-listening.webp`;
+  const listeningPortraitSrc = `${baseUrl}images/lora/lora-gift-01-listening.webp`;
   const signatureSrc = `${baseUrl}brand/signature-lora-with-heart-wine.svg`;
 
   return (
@@ -322,8 +322,9 @@ export default function GiftGuide() {
         {/* 1. Editorial Opening */}
         <section className="gift-guide-opening" aria-labelledby="gift-guide-heading">
           <div className="gift-guide-narrow">
+            <p className="gift-guide-eyebrow">GIFTING WITH LORA</p>
             <h1 id="gift-guide-heading" className="gift-guide-title">
-              <span className="gift-guide-title-sans">For someone</span>
+              <span className="gift-guide-title-sans">For someone</span>{" "}
               <span className="gift-guide-title-serif">special.</span>
             </h1>
             <p className="gift-guide-subtitle">Even if that someone is you.</p>
@@ -331,16 +332,16 @@ export default function GiftGuide() {
         </section>
 
         {/* 2. Asymmetric Editorial Split: Lora Character + Selection Experience */}
-        <section className="gift-guide-experience" aria-labelledby="gift-guide-lora-heading">
+        <section className="gift-guide-experience" aria-label="Find a gift with Lora">
           <div className="gift-guide-wide">
             <div className="gift-guide-split">
-              {/* Left (~34%): Lora Portrait + Personal Message */}
+              {/* Left: supplied cameo artwork + personal message */}
               <div className="gift-guide-character-col">
                 <img
                   src={listeningPortraitSrc}
-                  alt="Lora seated in a wine cardigan, leaning in thoughtfully"
-                  width={340}
-                  height={340}
+                  alt="Lora leaning thoughtfully out of her oval cameo frame"
+                  width={960}
+                  height={1200}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
@@ -353,20 +354,13 @@ export default function GiftGuide() {
                   data-testid="gift-lora-intro-message"
                 >
                   <span key={personalMessageLines.join("|")} className="gift-guide-message-fade">
-                    {personalMessageLines.map((line) => (
-                      <span key={line}>{line}</span>
-                    ))}
+                    “{personalMessageLines.join(" ")}”
                   </span>
                 </p>
               </div>
 
-              {/* Right (~66%): Gifting with Lora + Questions + Start over */}
+              {/* Right: Questions + Start over */}
               <div className="gift-guide-selection-col">
-                <h2 id="gift-guide-lora-heading" className="gift-guide-intro-heading">
-                  <span className="gift-guide-intro-heading-sans">Gifting with</span>
-                  <span className="gift-guide-intro-heading-serif">Lora.</span>
-                </h2>
-
                 <div className="gift-guide-questions">
                   {/* Question 1 */}
                   <div className="gift-guide-question-group" role="group" aria-labelledby="gg-q1">

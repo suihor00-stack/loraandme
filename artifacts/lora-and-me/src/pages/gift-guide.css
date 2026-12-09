@@ -32,12 +32,26 @@
 /* ── 1. Editorial Opening ──────────────────────────────────────────────── */
 
 .gift-guide-opening {
-  padding-top: clamp(40px, 4.8vw, 68px);
-  padding-bottom: clamp(22px, 2.8vw, 35px);
+  padding-top: clamp(36px, 3.6vw, 56px);
+  padding-bottom: 40px;
   text-align: center;
 }
 
+.gift-guide-eyebrow {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  color: var(--gg-wine);
+}
+
 .gift-guide-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 12px;
   margin: 0;
   color: var(--gg-wine);
   font-weight: 400;
@@ -45,29 +59,29 @@
 }
 
 .gift-guide-title-sans {
-  display: block;
+  display: inline;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(2.125rem, 1.65rem + 2.2vw, 3.75rem); /* ~34–40px mobile, ~56–60px desktop */
+  font-size: clamp(2.75rem, 3.2vw, 3rem);
   font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
 .gift-guide-title-serif {
-  display: block;
-  margin-top: 2px;
+  display: inline;
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(3.25rem, 2.4rem + 3.2vw, 5.25rem); /* ~52–60px mobile, ~80–84px desktop */
-  line-height: 0.98;
+  font-size: clamp(3.75rem, 4.2vw, 4rem);
+  line-height: 1.08;
   letter-spacing: -0.015em;
 }
 
 .gift-guide-subtitle {
-  margin: clamp(14px, 1.8vw, 20px) auto 0;
+  margin: 12px auto 0;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(0.95rem, 0.92rem + 0.16vw, 1.0625rem);
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.55;
   color: rgba(61, 44, 41, 0.78);
@@ -76,15 +90,15 @@
 /* ── 2. Asymmetric Editorial Gifting Split (Lora + Selection) ──────────── */
 
 .gift-guide-experience {
-  padding-top: clamp(4px, 0.8vw, 8px);
+  padding-top: 0;
   padding-bottom: clamp(22px, 2.8vw, 34px);
 }
 
 .gift-guide-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 28px;
-  align-items: start;
+  row-gap: 24px;
+  align-items: center;
 }
 
 .gift-guide-character-col {
@@ -96,24 +110,27 @@
 
 .gift-guide-listening-portrait {
   display: block;
-  width: clamp(190px, 52vw, 220px);
+  width: clamp(180px, 50vw, 210px);
   max-width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
   border: 0;
-  border-radius: 4px;
+  border-radius: 0;
   box-shadow: none;
 }
 
 .gift-guide-character-copy {
-  margin: 14px 0 0;
-  min-height: 3.2em;
-  max-width: 300px;
-  font-family: "Satoshi", sans-serif;
-  font-size: clamp(0.9375rem, 0.9rem + 0.14vw, 1.03125rem);
-  line-height: 1.6;
-  color: rgba(61, 44, 41, 0.84);
+  margin: 8px 0 0;
+  min-height: 4.05em;
+  max-width: 310px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--gg-wine);
+  text-wrap: balance;
 }
 
 .gift-guide-character-copy span {
@@ -137,34 +154,12 @@
   min-width: 0;
 }
 
-.gift-guide-intro-heading {
-  margin: 0 0 clamp(20px, 2.2vw, 28px);
-  color: var(--gg-wine);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-.gift-guide-intro-heading-sans {
-  font-family: "Satoshi", sans-serif;
-  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.05rem);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
-
-.gift-guide-intro-heading-serif {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.85rem, 1.5rem + 1.15vw, 2.55rem);
-  margin-left: 0.2em;
-}
-
 /* ── 3. Open Vertically Flowing Selection Experience ──────────────────── */
 
 .gift-guide-questions {
   display: flex;
   flex-direction: column;
-  gap: clamp(22px, 2.4vw, 28px);
+  gap: 24px;
 }
 
 .gift-guide-question-group {
@@ -172,7 +167,7 @@
 }
 
 .gift-guide-question-label {
-  margin: 0 0 clamp(10px, 1.2vw, 14px);
+  margin: 0 0 10px;
   font-family: "Satoshi", sans-serif;
   font-size: clamp(0.9375rem, 0.9rem + 0.14vw, 1rem);
   font-weight: 500;
@@ -621,6 +616,10 @@
 /* ── Responsive breakpoints ────────────────────────────────────────────── */
 
 @media (min-width: 640px) {
+  .gift-guide-listening-portrait {
+    width: 250px;
+  }
+
   .gift-guide-narrow,
   .gift-guide-wide {
     padding-inline: 32px;
@@ -650,25 +649,25 @@
 
 @media (min-width: 900px) {
   .gift-guide-split {
-    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
-    column-gap: clamp(48px, 4.5vw, 64px);
+    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+    column-gap: 52px;
     row-gap: 0;
-    align-items: start;
+    align-items: center;
   }
 
   .gift-guide-character-col {
-    align-items: flex-start;
-    text-align: left;
+    align-items: center;
+    text-align: center;
   }
 
   .gift-guide-listening-portrait {
-    width: 100%;
-    max-width: 340px;
+    width: 300px;
   }
 
   .gift-guide-character-copy {
-    margin-top: 18px;
+    margin-top: 8px;
     max-width: 320px;
+    font-size: 25px;
   }
 }
 

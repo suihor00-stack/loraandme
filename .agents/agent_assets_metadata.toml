@@ -1596,3 +1596,31 @@ mtime_ms = 1796796188075
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/d07e2c7b-c3c8-4440-abf9-4b36bec0b6c0/00a10514-73e2-4149-b159-ca69001598a3"
 storage_version_token = "1796796215150759"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "RylNSS63GFdJxLME-icjL"
+uri = "file://generated-artifacts/gift-guide-part-01-desktop-1440.jpg"
+type = "image"
+title = "Gift Guide — Desktop"
+description = "Part 01 refinement at 1440px: unified editorial opening, supplied cameo and balanced selection layout."
+logical_id = "8a1e440c-b814-436e-acd6-bc60fdeb63e4"
+content_hash = "sha256:7bbdbede4d7b0a44e7d62994a0115636d35a689d308beb0ec98e40d4562ae1fd"
+size = 70787
+mtime_ms = 1796798991054
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/8a1e440c-b814-436e-acd6-bc60fdeb63e4/8eb4569b-fcf8-43cc-95b3-28ec79fe9e6e"
+storage_version_token = "1796799025624389"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "8idag23J_LnWgZp_AgpHY"
+uri = "file://generated-artifacts/gift-guide-part-01-mobile-390.jpg"
+type = "image"
+title = "Gift Guide — Mobile"
+description = "Part 01 refinement at 390px: natural two-line headline and the requested mobile content order."
+logical_id = "5f7ab236-06a0-4a34-9079-6af475baa6eb"
+content_hash = "sha256:250880d493f01f6e7437cb26b4e52f6adf70086f3a15e10ca2f40b5ce7fe3c5b"
+size = 62143
+mtime_ms = 1796798996650
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/5f7ab236-06a0-4a34-9079-6af475baa6eb/d9e9da0c-411d-4081-bee8-65bd6d99e732"
+storage_version_token = "1796799026965639"
+content_type = "image/jpeg"
