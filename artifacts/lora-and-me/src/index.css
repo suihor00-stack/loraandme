@@ -453,18 +453,14 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
 .home-chat-product img { transition: opacity .25s ease; }
 .home-chat-product:hover img { opacity: .88; }
 @media (max-width: 767px) {
-  .home-hero-logo { width: 88vw; max-width: 88vw; max-height: 34svh; }
-  .home-hero-content { padding-top: max(8rem, 20svh); padding-bottom: max(8svh, 2.5rem); }
+  .home-hero-logo { width: 68%; max-width: 280px; max-height: 28svh; }
+  .home-hero-content { padding-top: 6.5rem; padding-bottom: max(11svh, 3rem); }
   .home-drawer-image { width: 100%; }
   .home-hotspot-card { position: relative; inset: auto; width: 100%; max-width: none; margin: 0; }
-  .home-chat-product { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
-  .home-chat-product img { height: 100%; min-height: 112px; aspect-ratio: auto; }
-  .home-chat-product > div { display: flex; flex-direction: column; justify-content: center; }
 }
 @media (max-width: 390px) {
-  .home-hero-content { padding-left: 1rem; padding-right: 1rem; }
+  .home-hero-content { padding-left: 18px; padding-right: 18px; }
   .home-hotspot-card { gap: .5rem; padding: .65rem; }
-  .home-chat-window { padding: .875rem; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .home-hero-logo { width: 60vw; max-height: 20svh; }
@@ -539,8 +535,8 @@ h1,h2,h3 { font-family: 'Satoshi', sans-serif; font-weight: 500 !important; lett
 .home-chat-bubble { border-radius: 3px 18px 18px 18px; }
 .home-chat-user-bubble { border-radius: 18px 3px 18px 18px; }
 .home-chat-window { width: 100%; }
-.site-header-home { min-height: 48px; }
-.site-header-home > div { min-height: 48px; }
+.site-header-home { min-height: 62px; }
+.site-header-home > div { min-height: 62px; }
 @media (min-width: 768px) {
   .site-header-home { min-height: 62.4px; }
   .site-header-home > div { min-height: 62.4px; }

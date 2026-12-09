@@ -21,18 +21,18 @@
   display: grid;
   grid-template-areas: "brand" "shop" "good" "help";
   grid-template-columns: minmax(0, 1fr);
-  padding-top: 40px;
+  padding-top: 28px;
 }
 
 .refined-footer .footer-brand {
   grid-area: brand;
-  padding-bottom: 24px;
+  padding-bottom: 16px;
 }
 
 /* Crop only the supplied wordmark's 41px transparent edges.
    Original SVG artwork and proportions remain untouched. */
 .refined-footer .footer-brand-logo {
-  --wordmark-height: 64px;
+  --wordmark-height: 58px;
   display: block;
   position: relative;
   width: calc(var(--wordmark-height) * 1018 / 526);
@@ -49,16 +49,26 @@
   transform: translate(-3.72727%, -6.74342%);
 }
 
+.refined-footer .footer-brand-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 12px;
+}
+
 .refined-footer .footer-brand-line {
-  margin: 20px 0 0;
-  font-size: 16px;
-  line-height: 1.5;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
 }
 
 .refined-footer .footer-socials {
   display: flex;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 0;
+  margin-right: -11px;
 }
 
 .refined-footer .footer-social-link {
@@ -71,22 +81,20 @@
   transition: color 200ms ease;
 }
 
-/* Align the visible icon, rather than its larger touch target, to the text. */
-.refined-footer .footer-socials { margin-left: -11px; }
-.refined-footer .footer-social-link svg { width: 22px; height: 22px; }
+.refined-footer .footer-social-link svg { width: 20px; height: 20px; }
 .refined-footer .footer-social-link:hover { color: var(--footer-ivory); }
 
 .refined-footer .footer-column { min-width: 0; }
 .refined-footer .footer-column-shop { grid-area: shop; border-top: 1px solid var(--footer-divider); }
 .refined-footer .footer-column-good { grid-area: good; border-top: 1px solid var(--footer-divider); }
-.refined-footer .footer-column-help { grid-area: help; border-top: 1px solid var(--footer-divider); padding-top: 24px; }
+.refined-footer .footer-column-help { grid-area: help; border-top: 1px solid var(--footer-divider); padding-top: 18px; }
 .refined-footer .footer-column-heading {
   margin: 0;
   color: var(--footer-butter);
   font-family: "Satoshi", sans-serif;
-  font-size: 19px;
+  font-size: 17.5px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.35;
   letter-spacing: normal;
   text-transform: none;
 }
@@ -96,7 +104,7 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  min-height: 60px;
+  min-height: 52px;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
@@ -130,14 +138,20 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.refined-footer .footer-column-help .footer-column-content { padding-top: 20px; padding-bottom: 0; }
-.refined-footer .footer-intro { margin: 0; font-size: 15px; }
+.refined-footer .footer-column-help .footer-column-content { padding-top: 10px; padding-bottom: 0; }
+.refined-footer .footer-intro { margin: 0; font-size: 14.5px; }
+.refined-footer .footer-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
 .refined-footer .footer-contact-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 10px;
   line-height: 24px;
 }
 .refined-footer .footer-contact-link::before { content: ""; position: absolute; inset: -10px 0; }
@@ -147,15 +161,15 @@
 .refined-footer a:focus-visible,
 .refined-footer button:focus-visible { outline: 2px solid var(--footer-butter); outline-offset: 4px; }
 
-.refined-footer .footer-bottom { margin-top: 56px; }
-.refined-footer .footer-bottom-inner { padding-top: 0; padding-bottom: 40px; }
+.refined-footer .footer-bottom { margin-top: 24px; }
+.refined-footer .footer-bottom-inner { padding-top: 0; padding-bottom: 28px; }
 .refined-footer .footer-bottom-row {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 12px;
   border-top: 1px solid var(--footer-divider);
-  padding-top: 20px;
+  padding-top: 16px;
 }
 .refined-footer .footer-legal {
   display: flex;
@@ -206,10 +220,19 @@
   }
   .refined-footer .footer-brand { padding-bottom: 0; }
   .refined-footer .footer-brand-logo { --wordmark-height: 78px; margin-top: 4px; }
+  .refined-footer .footer-brand-meta { display: block; margin-top: 20px; }
+  .refined-footer .footer-brand-line { font-size: 16px; line-height: 1.5; }
+  .refined-footer .footer-socials { margin-top: 20px; margin-left: -11px; margin-right: 0; }
+  .refined-footer .footer-social-link svg { width: 22px; height: 22px; }
   .refined-footer .footer-column { border-top: 0; padding-top: 0; }
+  .refined-footer .footer-column-heading { font-size: 19px; line-height: 1.4; }
   .refined-footer .footer-column-content { padding-top: 20px; padding-bottom: 0; }
   .refined-footer .footer-column-help .footer-column-content { padding-top: 20px; }
-  .refined-footer .footer-bottom-row { flex-direction: row; align-items: center; justify-content: space-between; }
+  .refined-footer .footer-intro { font-size: 15px; }
+  .refined-footer .footer-contact-link { margin-top: 16px; }
+  .refined-footer .footer-bottom { margin-top: 56px; }
+  .refined-footer .footer-bottom-inner { padding-bottom: 40px; }
+  .refined-footer .footer-bottom-row { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; }
   .refined-footer .footer-payment-marks { order: 0; justify-content: flex-end; }
 }
 

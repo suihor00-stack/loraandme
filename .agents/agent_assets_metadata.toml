@@ -1918,3 +1918,45 @@ mtime_ms = 1796813234478
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/9683a689-f502-4c12-85e7-90c15fed9395/73b44050-2750-446d-9e56-2e8daa4b7bf8"
 storage_version_token = "1796813787314674"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "pztE4a2WKJhplYY8jAY8J"
+uri = "file://generated-artifacts/mobile-home-full-390.jpg"
+type = "image"
+title = "Mobile Homepage Full Page (390px)"
+description = "Full-page 390px mobile homepage showing the centred compact header, balanced 82svh hero, Inside my drawer, Lora's picks, Where are you going today?, Quote & Newsletter, and compact footer."
+logical_id = "69f01aec-b0fd-4cc8-a7d3-414f22bd3e3f"
+content_hash = "sha256:5008ceafcca8a6a29e9f2282dc0ce715184993a7c8d0ad384dde86b7a1e012cb"
+size = 159260
+mtime_ms = 1796838411576
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/69f01aec-b0fd-4cc8-a7d3-414f22bd3e3f/280f08f1-131d-4f0a-8b1d-a9d478aa8953"
+storage_version_token = "1796838861406066"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "lO0MHqDIZEBitJWK-otTH"
+uri = "file://generated-artifacts/mobile-menu-currency-390.jpg"
+type = "image"
+title = "Mobile Menu Drawer — Country / Currency Expanded (390px)"
+description = "Refined mobile Menu Drawer showing top Search entry, editorial navigation, and expanded inline Country / Currency selector."
+logical_id = "eca8d0e3-b941-4e8d-a408-4c167b4db78d"
+content_hash = "sha256:fbe0131e126da64ea54db6bf181dee76349c37ca2cdcb1b5cbf98f759181edda"
+size = 20912
+mtime_ms = 1796838413308
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/eca8d0e3-b941-4e8d-a408-4c167b4db78d/aa293e21-014d-473a-9fa9-869f309c2ff6"
+storage_version_token = "1796838862681365"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "FMKKsA7tZR26G_zNI9LoW"
+uri = "file://generated-artifacts/mobile-chat-carousel-390.jpg"
+type = "image"
+title = "Mobile Chat Recommendation Carousel (390px)"
+description = "Where are you going today? mobile horizontal swipe carousel with square Warm Ivory cards, View piece links, and centred Choose another plan."
+logical_id = "50f2ee1f-ac79-4c99-81ca-a74099bb8b7d"
+content_hash = "sha256:48c62f4e060ee4f51e1acb266109f86703084a4f08efa95650f2430786086717"
+size = 42783
+mtime_ms = 1796838415035
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/50f2ee1f-ac79-4c99-81ca-a74099bb8b7d/cf1ab2cb-f811-4f94-9a61-6928370bc24c"
+storage_version_token = "1796838863981968"
+content_type = "image/jpeg"

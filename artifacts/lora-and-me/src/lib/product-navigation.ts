@@ -63,9 +63,23 @@ export interface ShopStateSnapshot {
   shouldRestoreScroll: boolean;
 }
 
+export interface HomeDrawerSnapshot {
+  selectedProductId: string | null;
+  scrollY: number;
+  shouldRestore: boolean;
+}
+
+export interface HomeChatSnapshot {
+  choice: string | null;
+  scrollY: number;
+  shouldRestore: boolean;
+}
+
 const PRODUCT_NAV_STORAGE_KEY = "lora-me:product-nav-context";
 const GIFT_GUIDE_SNAPSHOT_KEY = "lora-me:gift-guide-snapshot";
 const SHOP_SNAPSHOT_KEY = "lora-me:shop-state-snapshot";
+const HOME_DRAWER_SNAPSHOT_KEY = "lora-me:home-drawer-snapshot";
+const HOME_CHAT_SNAPSHOT_KEY = "lora-me:home-chat-snapshot";
 
 const ALLOWED_STATIC_PATHS = new Set(["/", "/shop", "/gift-guide"]);
 
@@ -330,6 +344,76 @@ export function clearShopStateSnapshot(): void {
   if (typeof window === "undefined") return;
   try {
     window.sessionStorage.removeItem(SHOP_SNAPSHOT_KEY);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export function saveHomeDrawerSnapshot(snapshot: HomeDrawerSnapshot): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(HOME_DRAWER_SNAPSHOT_KEY, JSON.stringify(snapshot));
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export function readHomeDrawerSnapshot(): HomeDrawerSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(HOME_DRAWER_SNAPSHOT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object") return null;
+    return {
+      selectedProductId: typeof parsed.selectedProductId === "string" ? parsed.selectedProductId : null,
+      scrollY: typeof parsed.scrollY === "number" && Number.isFinite(parsed.scrollY) && parsed.scrollY >= 0 ? parsed.scrollY : 0,
+      shouldRestore: parsed.shouldRestore === true,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearHomeDrawerSnapshot(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(HOME_DRAWER_SNAPSHOT_KEY);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export function saveHomeChatSnapshot(snapshot: HomeChatSnapshot): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(HOME_CHAT_SNAPSHOT_KEY, JSON.stringify(snapshot));
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export function readHomeChatSnapshot(): HomeChatSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(HOME_CHAT_SNAPSHOT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object") return null;
+    return {
+      choice: typeof parsed.choice === "string" ? parsed.choice : null,
+      scrollY: typeof parsed.scrollY === "number" && Number.isFinite(parsed.scrollY) && parsed.scrollY >= 0 ? parsed.scrollY : 0,
+      shouldRestore: parsed.shouldRestore === true,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearHomeChatSnapshot(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(HOME_CHAT_SNAPSHOT_KEY);
   } catch {
     // Ignore storage failures.
   }

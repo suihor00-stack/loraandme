@@ -1,12 +1,23 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { products, type Product } from "@/data/products";
-import { drawerSpots, lightBounds, placeDrawerPopover, type PopoverPlacement } from "./drawer-geometry";
+import {
+  clearHomeDrawerSnapshot,
+  readHomeDrawerSnapshot,
+  saveHomeDrawerSnapshot,
+} from "@/lib/product-navigation";
+import { drawerSpots, placeDrawerPopover, type PopoverPlacement } from "./drawer-geometry";
 import { DrawerProductDetail, type DrawerDetailMode } from "./drawer-product-detail";
 import "./drawer-editorial.css";
 
 export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: (product: Product) => string; add: (id: string) => void }) {
-  const [active, setActive] = useState<string | null>(null);
+  const [active, setActive] = useState<string | null>(() => {
+    const snap = readHomeDrawerSnapshot();
+    if (snap?.shouldRestore && snap.selectedProductId && drawerSpots.some((s) => s.id === snap.selectedProductId)) {
+      return snap.selectedProductId;
+    }
+    return null;
+  });
   const activeRef = useRef<string | null>(null);
   activeRef.current = active;
   const [highlighted, setHighlighted] = useState<string | null>(null);
@@ -84,6 +95,17 @@ export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: 
     return () => observer.disconnect();
   }, [close]);
 
+  // Restore homepage scroll position when returning from a drawer product detail page
+  useEffect(() => {
+    const snap = readHomeDrawerSnapshot();
+    if (!snap?.shouldRestore) return;
+    clearHomeDrawerSnapshot();
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo({ top: snap.scrollY, behavior: "instant" as ScrollBehavior });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   useLayoutEffect(() => {
     if (!selectedSpot || !photo.current || !detail.current) return;
     const update = () => {
@@ -92,13 +114,11 @@ export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: 
       const width = image.clientWidth;
       const height = image.clientHeight;
       const mobile = window.matchMedia("(max-width: 767px)").matches;
-      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
       let mode: DrawerDetailMode;
       let placement: PopoverPlacement | null = null;
       if (mobile) {
-        const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 100;
-        const zone = lightBounds(selectedSpot, width, height);
-        mode = viewportHeight >= Math.max(600, headerHeight + card.offsetHeight + zone.height + 56) ? "sheet" : "inline";
+        // Inline Soft Butter Yellow panel flush beneath the drawer photograph on mobile
+        mode = "inline";
       } else {
         placement = placeDrawerPopover(selectedSpot, width, height, 284, card.offsetHeight);
         mode = placement ? "popover" : "beside";
@@ -121,28 +141,6 @@ export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: 
     };
   }, [selectedSpot, presentation.mode]);
 
-  // Move the page only after an explicit mobile selection, never while hovering.
-  useEffect(() => {
-    if (!selectedSpot || !presentation.ready || !photo.current || !detail.current) return;
-    if (presentation.mode !== "sheet" && presentation.mode !== "inline") return;
-    const frame = requestAnimationFrame(() => {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (presentation.mode === "inline") {
-        detail.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "instant" : "smooth" });
-        return;
-      }
-      const rect = photo.current!.getBoundingClientRect();
-      const zone = lightBounds(selectedSpot, rect.width, rect.height);
-      const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 100;
-      const sheetTop = detail.current!.getBoundingClientRect().top;
-      const top = rect.top + zone.y;
-      const bottom = top + zone.height;
-      const delta = top < headerBottom + 20 ? top - headerBottom - 20 : bottom > sheetTop - 20 ? bottom - sheetTop + 20 : 0;
-      if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: reduce ? "instant" : "smooth" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [selectedSpot, presentation.mode, presentation.ready]);
-
   const productDetail = selectedProduct && selectedSpot ? <DrawerProductDetail
     ref={detail}
     product={selectedProduct}
@@ -154,6 +152,13 @@ export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: 
     measuring={!presentation.ready}
     added={added === selectedProduct.id}
     onClose={() => close(true)}
+    onNavigate={() => {
+      saveHomeDrawerSnapshot({
+        selectedProductId: selectedProduct.id,
+        scrollY: window.scrollY,
+        shouldRestore: true,
+      });
+    }}
     onAdded={() => {
       add(selectedProduct.id);
       setAdded(selectedProduct.id);
@@ -162,7 +167,7 @@ export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: 
     }}
   /> : null;
 
-  return <div ref={root} className="home-drawer-image relative mx-auto grid w-full max-w-[1320px] gap-7 px-0 md:ml-[7vw] md:mr-0 md:w-[86vw] md:grid-cols-[minmax(0,1fr)_minmax(230px,310px)] md:items-start md:gap-9" data-discovered={discovered} data-selected-product={active ?? undefined} data-testid="drawer-interactive">
+  return <div ref={root} className="home-drawer-image relative mx-auto grid w-full max-w-[1320px] gap-0 px-0 md:ml-[7vw] md:mr-0 md:w-[86vw] md:grid-cols-[minmax(0,1fr)_minmax(230px,310px)] md:items-start md:gap-9" data-discovered={discovered} data-selected-product={active ?? undefined} data-testid="drawer-interactive">
     <div className="home-drawer-photo relative min-w-0">
       <figure ref={photo} className="drawer-photograph relative m-0 aspect-square w-full overflow-hidden bg-[#E6E4D6]" onClick={event => { if (event.target instanceof Element && !event.target.closest("button")) close(); }}>
         <img src={imageSrc} alt="An open wooden jewellery drawer with chains, hoops, pearls and rings; sample image pending Lora's own photo" className="absolute inset-0 h-full w-full object-cover" data-testid="img-jewellery-drawer"/>

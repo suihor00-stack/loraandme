@@ -5,7 +5,10 @@ import { motion, useReducedMotion } from "framer-motion";
 import { products, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
 import {
+  clearHomeChatSnapshot,
   createProductLinkState,
+  readHomeChatSnapshot,
+  saveHomeChatSnapshot,
   saveProductNavContext,
 } from "@/lib/product-navigation";
 import "./going-out-chat.css";
@@ -62,17 +65,48 @@ function ChatLoraAvatar({ testId }: { testId: string }) {
 
 export function GoingOutChat() {
   const bag = useBag();
-  const [choice, setChoice] = useState<Occasion | null>(null);
+  const [choice, setChoice] = useState<Occasion | null>(() => {
+    if (import.meta.env.DEV && typeof window !== "undefined") {
+      const previewPlan = new URLSearchParams(window.location.search).get("chatPreview");
+      if (previewPlan && allOptions.includes(previewPlan as Occasion)) {
+        return previewPlan as Occasion;
+      }
+    }
+    const snap = readHomeChatSnapshot();
+    if (snap?.shouldRestore && snap.choice && allOptions.includes(snap.choice as Occasion)) {
+      return snap.choice as Occasion;
+    }
+    return null;
+  });
   const [pressedOption, setPressedOption] = useState<Occasion | null>(null);
   const [confirmingOption, setConfirmingOption] = useState<Occasion | null>(null);
   const reply = choice && choice !== "Gift" ? choice : null;
   const reducedMotion = useReducedMotion();
   const conversation = useRef<HTMLDivElement>(null);
+  const recRailRef = useRef<HTMLDivElement>(null);
   const [panelHeight, setPanelHeight] = useState<number | null>(null);
 
   const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointerStartRef = useRef<{ option: Occasion; x: number; y: number } | null>(null);
   const lastPointerTypeRef = useRef<string>("mouse");
+
+  // Restore scroll position when returning from a chat recommendation PDP
+  useEffect(() => {
+    const snap = readHomeChatSnapshot();
+    if (!snap?.shouldRestore) return;
+    clearHomeChatSnapshot();
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo({ top: snap.scrollY, behavior: "instant" as ScrollBehavior });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  // Reset mobile horizontal recommendation carousel to start when plan changes
+  useEffect(() => {
+    if (recRailRef.current) {
+      recRailRef.current.scrollLeft = 0;
+    }
+  }, [reply]);
 
   useEffect(() => {
     const content = conversation.current;
@@ -160,18 +194,18 @@ export function GoingOutChat() {
   return (
     <section
       id="today"
-      className="home-chat home-scroll-reveal scroll-mt-12 overflow-x-clip bg-[#4A4D32] py-14 text-[#F7F3EE] md:py-24"
+      className="home-chat home-scroll-reveal scroll-mt-12 overflow-x-clip bg-[#4A4D32] py-11 text-[#F7F3EE] md:py-24"
       data-testid="section-going-out-chat"
     >
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 md:grid-cols-[.65fr_1.35fr] md:gap-12 md:px-[8vw]">
+      <div className="mx-auto grid max-w-[1440px] gap-6 px-[18px] md:grid-cols-[.65fr_1.35fr] md:gap-12 md:px-[8vw]">
         <div className="home-chat-intro md:pt-8">
-          <h2 className="home-chat-heading text-4xl tracking-[-.04em] md:text-6xl">
+          <h2 className="home-chat-heading text-[30px] tracking-[-.04em] md:text-6xl">
             <span>Where are you</span>
             <span>
               going <em>today?</em>
             </span>
           </h2>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#F7F3EE]/65">
+          <p className="mt-2.5 max-w-xs text-[14.5px] leading-relaxed text-[#F7F3EE]/65 md:mt-5 md:text-sm">
             Pick a plan. I&apos;ll find three pieces for it.
           </p>
         </div>
@@ -180,7 +214,7 @@ export function GoingOutChat() {
           initial={false}
           animate={{ height: panelHeight ?? "auto" }}
           transition={{ duration: reducedMotion ? 0 : 0.28, ease: "easeOut" }}
-          className={`home-chat-window min-w-0 self-start p-2 sm:p-6 md:p-8 ${
+          className={`home-chat-window min-w-0 self-start p-0 sm:p-6 md:p-8 ${
             choice ? "overflow-hidden" : "overflow-visible"
           }`}
           aria-label="Chat with Lora"
@@ -317,7 +351,8 @@ export function GoingOutChat() {
                   </div>
 
                   <div
-                    className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+                    ref={recRailRef}
+                    className="home-chat-recs md:grid md:grid-cols-3 md:gap-3"
                     data-testid="list-chat-recommendations"
                   >
                     {suggestions[reply].products.map(({ id, image }) => {
@@ -329,6 +364,7 @@ export function GoingOutChat() {
                           image={`${import.meta.env.BASE_URL}images/${image}`}
                           price={bag.formatPrice(product)}
                           add={() => bag.add(product.id)}
+                          activePlan={reply}
                         />
                       );
                     })}
@@ -359,16 +395,25 @@ function Recommendation({
   image,
   price,
   add,
+  activePlan,
 }: {
   product: Product;
   image: string;
   price: string;
   add: () => void;
+  activePlan: Plan;
 }) {
   const [added, setAdded] = useState(false);
-  const navContext = { source: "collection" as const, returnTo: "/shop" };
+  const navContext = { source: "loras-picks" as const, returnTo: "/#today" };
   const linkState = createProductLinkState(navContext);
-  const handleProductClick = () => saveProductNavContext(product.id, navContext);
+  const handleProductClick = () => {
+    saveProductNavContext(product.id, navContext);
+    saveHomeChatSnapshot({
+      choice: activePlan,
+      scrollY: window.scrollY,
+      shouldRestore: true,
+    });
+  };
   return (
     <article className="home-chat-product min-w-0 border border-[#F7F3EE]/15 bg-[#F7F3EE]/5">
       <Link
@@ -382,7 +427,7 @@ function Recommendation({
           src={image}
           alt={product.name}
           loading="lazy"
-          className="lm-card-primary aspect-[4/3] w-full object-cover"
+          className="lm-card-primary aspect-square w-full object-cover md:aspect-[4/3]"
         />
         <span
           className="lm-card-view"
@@ -394,29 +439,39 @@ function Recommendation({
         </span>
         <span className="sr-only">View {product.name}</span>
       </Link>
-      <div className="p-3">
+      <div className="home-chat-product-body p-3">
         <Link
           href={`/products/${product.id}`}
           state={linkState}
           onClick={handleProductClick}
-          className="block text-sm leading-snug hover:text-[#D1BE9D]"
+          className="home-chat-product-name block text-sm leading-snug hover:text-[#D1BE9D]"
         >
           {product.name}
         </Link>
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="text-xs text-[#F7F3EE]/65">{price}</span>
+        <div className="home-chat-product-meta mt-2 flex items-center justify-between gap-2">
+          <span className="home-chat-product-price text-xs text-[#F7F3EE]/65">{price}</span>
           <button
             type="button"
             onClick={() => {
               if (!added) add();
               setAdded(true);
             }}
-            className="min-h-10 px-1 text-xs text-[#D1BE9D] underline underline-offset-4"
+            className="hidden min-h-10 px-1 text-xs text-[#D1BE9D] underline underline-offset-4 md:inline-flex md:items-center"
             data-testid={`button-chat-add-${product.id}`}
           >
             {added ? "Added" : "Add to bag"}
           </button>
         </div>
+        <Link
+          href={`/products/${product.id}`}
+          state={linkState}
+          onClick={handleProductClick}
+          className="home-chat-mobile-view md:hidden"
+          data-testid={`link-chat-view-${product.id}`}
+        >
+          <span>View piece</span>
+          <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );

@@ -30,7 +30,7 @@ export function CampaignBanner() {
     return () => observer.disconnect();
   }, [imageLoaded, hasEntered]);
 
-  return <section ref={banner} id="campaign" className="home-campaign relative isolate h-[65svh] overflow-hidden md:h-[65vh]" aria-label="Everyday jewellery" data-testid="section-campaign">
-    <img src={campaignImage.src} alt={campaignImage.alt} loading="lazy" onLoad={() => setImageLoaded(true)} data-push-in={hasEntered} data-hold-final={holdFinalScale} className="campaign-photo absolute inset-0 -z-20 h-full w-full object-cover object-[center_45%] md:object-[center_42%]"/>
+  return <section ref={banner} id="campaign" className="home-campaign relative isolate h-[440px] overflow-hidden sm:h-[460px] md:h-[65vh]" aria-label="Everyday jewellery" data-testid="section-campaign">
+    <img src={campaignImage.src} alt={campaignImage.alt} loading="lazy" onLoad={() => setImageLoaded(true)} data-push-in={hasEntered} data-hold-final={holdFinalScale} className="campaign-photo absolute inset-0 -z-20 h-full w-full object-cover object-[center_44%] md:object-[center_42%]"/>
   </section>;
 }

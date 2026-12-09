@@ -46,14 +46,14 @@ export default function Home() {
   return <div className={`min-h-[100dvh] overflow-x-clip bg-[#F7F3EE] text-[#2E2622] ${burgundyColourway ? "home-burgundy-colorway" : "home-original-colorway"}`} data-colourway={burgundyColourway ? "burgundy" : "original"}>
     <SiteHeader overlay/>
     <main id="top">
-      <section className="home-hero relative isolate flex min-h-[100svh] items-end overflow-hidden text-[#F7F3EE]" aria-label="Lora & Me">
+      <section className="home-hero relative isolate flex min-h-[82vh] min-h-[82svh] items-end overflow-hidden text-[#F7F3EE] md:min-h-[100svh]" aria-label="Lora & Me">
         <img src={image("v2-wide.jpg")} alt="A close, sunlit view of everyday gold jewellery being worn" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(27,31,21,.54),rgba(27,31,21,.12)_74%),linear-gradient(0deg,rgba(27,31,21,.38),transparent_70%)]"/>
-        <div className="home-hero-content w-full px-5 pb-[10svh] pt-36 sm:px-9 md:px-[8vw]">
+        <div className="home-hero-content w-full px-[18px] pb-[11svh] pt-28 sm:px-9 md:px-[8vw] md:pb-[10svh] md:pt-36">
           <HeroWordmark/>
           <div className="home-hero-copy mt-5 max-w-3xl sm:mt-7">
-            <h1 className="text-[clamp(1.4rem,3.1vw,2.8rem)] font-medium leading-tight tracking-[-.035em]">Jewellery for being you.</h1>
-            <a href="#drawer" className="home-hero-cta mt-6 inline-flex min-h-12 items-center gap-8 border px-5 text-sm" data-testid="link-open-drawer">
+            <h1 className="text-[19px] font-medium leading-tight tracking-[-.03em] md:text-[clamp(1.4rem,3.1vw,2.8rem)] md:tracking-[-.035em]">Jewellery for being you.</h1>
+            <a href="#drawer" className="home-hero-cta mt-5 inline-flex min-h-[46px] items-center gap-8 border px-5 text-sm md:mt-6 md:min-h-12" data-testid="link-open-drawer">
               <span>Open my drawer</span>
               <ArrowDownRight size={16} strokeWidth={1.5} aria-hidden="true"/>
             </a>
@@ -61,11 +61,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="drawer" className="home-scroll-reveal scroll-mt-16 overflow-hidden pb-14 pt-16 md:pb-24 md:pt-24" data-testid="section-drawer">
-        <div className="home-drawer-heading mb-8 flex items-end justify-between gap-5 px-5 md:mb-10 md:pl-[10vw] md:pr-[8vw]">
+      <section id="drawer" className="home-scroll-reveal scroll-mt-16 overflow-hidden pb-11 pt-11 md:pb-24 md:pt-24" data-testid="section-drawer">
+        <div className="home-drawer-heading mb-6 flex items-end justify-between gap-5 px-[18px] md:mb-10 md:pl-[10vw] md:pr-[8vw]">
           <div id="picks" className="scroll-mt-24">
             <p className="label text-[#6B6E4A]">A few things I reach for</p>
-            <h2 className="mt-3 max-w-[12ch] text-4xl leading-[.97] tracking-[-.045em] md:text-6xl">Inside my <em className="serif-accent">drawer.</em></h2>
+            <h2 className="mt-2.5 max-w-[12ch] text-[30px] leading-[1.02] tracking-[-.04em] md:mt-3 md:text-6xl md:leading-[.97] md:tracking-[-.045em]">Inside my <em className="serif-accent">drawer.</em></h2>
           </div>
         </div>
         <DrawerEdit imageSrc={image("drawer.jpg")} price={price} add={bag.add}/>
@@ -77,7 +77,7 @@ export default function Home() {
 
       <CampaignBanner/>
 
-      <section id="story" className="home-closing home-scroll-reveal scroll-mt-16 relative overflow-hidden px-5 md:px-[10vw]" data-testid="section-closing">
+      <section id="story" className="home-closing home-scroll-reveal scroll-mt-16 relative overflow-hidden px-[18px] md:px-[10vw]" data-testid="section-closing">
         <div className="closing-grid">
           <div>
             <blockquote className="closing-quote">
@@ -91,13 +91,13 @@ export default function Home() {
           </div>
           <div className="closing-newsletter">
             <h3 className="closing-newsletter-title">Let's stay close.</h3>
-            <p className="text-sm text-[#2E2622]/75">A small note from me, now and then.</p>
+            <p className="text-[14.5px] leading-relaxed text-[#2E2622]/75 md:text-sm">A small note from me, now and then.</p>
             {newsletterPreview ? <p role="status" aria-live="polite" className="mt-4 text-sm text-[#4A4D32]" data-testid="status-newsletter-preview">Preview only. Your email wasn’t saved or sent.</p> : <form onSubmit={(event) => { event.preventDefault(); setNewsletterPreview(true); }} className="mt-3 flex items-center gap-3 border-b border-[#4A4D32]/45">
               <label htmlFor="letters-email" className="sr-only">Email address</label>
-              <input id="letters-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Your email address" className="min-w-0 flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-[#2E2622]/45 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8976A]" data-testid="input-newsletter-email"/>
-              <button className="inline-flex shrink-0 items-center gap-2 py-3 text-sm text-[#4A4D32] hover:text-[#2E2622]" data-testid="button-newsletter-preview">Join <ArrowRight size={14}/></button>
+              <input id="letters-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Your email address" className="min-h-[44px] min-w-0 flex-1 bg-transparent py-2.5 text-[16px] outline-none placeholder:text-[#2E2622]/45 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8976A] md:text-sm" data-testid="input-newsletter-email"/>
+              <button className="inline-flex min-h-[44px] shrink-0 items-center gap-2 py-2.5 text-sm text-[#4A4D32] hover:text-[#2E2622]" data-testid="button-newsletter-preview">Join <ArrowRight size={14}/></button>
             </form>}
-            <p className="mt-2 text-[10px] text-[#2E2622]/45">A preview for now — nothing is saved or sent.</p>
+            <p className="mt-2 text-[11px] text-[#2E2622]/45 md:text-[10px]">A preview for now — nothing is saved or sent.</p>
           </div>
         </div>
       </section>

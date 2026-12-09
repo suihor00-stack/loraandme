@@ -1,25 +1,25 @@
 .home-picks.picks-editorial {
-  --picks-gap: 20px;
-  --picks-end-space: 20px;
-  margin-top: 56px;
-  padding-left: 20px;
+  --picks-gap: 14px;
+  --picks-end-space: 18px;
+  margin-top: 38px;
+  padding-left: 18px;
   color: #3D2C29;
-  scroll-margin-top: 144px;
+  scroll-margin-top: 84px;
 }
 .picks-editorial .picks-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 20px;
+  flex-wrap: nowrap;
+  gap: 12px 16px;
   padding-right: var(--picks-end-space);
-  margin-bottom: 26px;
+  margin-bottom: 22px;
 }
 .picks-editorial .picks-title {
   margin: 0;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: clamp(32px, 3.3vw, 48px);
+  font-size: clamp(28px, 3.3vw, 48px);
   line-height: 1.05;
   letter-spacing: -.035em;
 }
@@ -100,6 +100,33 @@
 .picks-arrows button:focus-visible { outline: 2px solid #582D40; outline-offset: 3px; }
 .picks-rail:focus-visible { outline: 2px solid #582D40; outline-offset: -2px; }
 .picks-piece:focus-visible { outline-offset: -2px; }
+@media (max-width: 767px) {
+  .picks-arrows { gap: 4px; margin-right: -4px; }
+  .picks-arrows button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border: 0;
+  }
+  .picks-arrows button::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #582D40;
+    border-radius: 50%;
+    transition: background-color 200ms ease;
+  }
+  .picks-arrows button:not(:disabled):hover { background: transparent; }
+  .picks-arrows button:not(:disabled):hover::before { background: #F8F1E6; }
+  .picks-editorial .picks-meta {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-top: 10px;
+  }
+  .picks-editorial .picks-name { font-size: 14.5px; line-height: 1.38; }
+  .picks-editorial .picks-price { font-size: 13.5px; text-align: left; opacity: 0.85; }
+  .picks-footer { margin-top: 24px; }
+}
 @media (min-width: 640px) {
   .home-picks.picks-editorial { --picks-gap: 28px; }
   .picks-editorial .picks-card { flex-basis: calc((100% - 36.4px) / 2.3); }

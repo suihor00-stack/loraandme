@@ -1,6 +1,8 @@
 import { forwardRef, type CSSProperties } from "react";
-import { X } from "lucide-react";
+import { Link } from "wouter";
+import { ArrowUpRight, X } from "lucide-react";
 import type { Product } from "@/data/products";
+import { createProductLinkState, saveProductNavContext } from "@/lib/product-navigation";
 import type { DrawerSpot, PopoverPlacement } from "./drawer-geometry";
 
 export type DrawerDetailMode = "popover" | "beside" | "sheet" | "inline";
@@ -16,10 +18,11 @@ type Props = {
   added: boolean;
   onClose: () => void;
   onAdded: () => void;
+  onNavigate?: () => void;
 };
 
 export const DrawerProductDetail = forwardRef<HTMLElement, Props>(function DrawerProductDetail(
-  { product, spot, imageSrc, price, mode, placement, measuring, added, onClose, onAdded }, ref,
+  { product, spot, imageSrc, price, mode, placement, measuring, added, onClose, onAdded, onNavigate }, ref,
 ) {
   const style = {
     ...(mode === "popover" && placement ? { left: placement.x, top: placement.y, width: placement.width } : {}),
@@ -28,6 +31,7 @@ export const DrawerProductDetail = forwardRef<HTMLElement, Props>(function Drawe
   } as CSSProperties;
   const note = product.note.includes(";") ? product.note.split(";").slice(1).join(";").trim() : product.note;
   const stylingNote = note.charAt(0).toUpperCase() + note.slice(1);
+  const drawerNav = { source: "drawer" as const, returnTo: "/#drawer" };
   return <aside
     ref={ref}
     id="drawer-product-detail"
@@ -54,6 +58,22 @@ export const DrawerProductDetail = forwardRef<HTMLElement, Props>(function Drawe
       </div>
     </div>
     <p id="drawer-detail-note" className="drawer-detail-note">{stylingNote}</p>
-    <button type="button" onClick={() => { if (!added) onAdded(); }} className="drawer-detail-add" data-testid={`button-drawer-add-${product.id}`}>{added ? "Added to bag" : "Add to bag"}<span aria-hidden="true">{added ? "✓" : "+"}</span></button>
+    {mode === "inline" ? (
+      <Link
+        href={`/products/${product.id}`}
+        state={createProductLinkState(drawerNav)}
+        onClick={() => {
+          saveProductNavContext(product.id, drawerNav);
+          onNavigate?.();
+        }}
+        className="drawer-detail-view"
+        data-testid={`link-drawer-view-${product.id}`}
+      >
+        <span>View piece</span>
+        <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
+      </Link>
+    ) : (
+      <button type="button" onClick={() => { if (!added) onAdded(); }} className="drawer-detail-add" data-testid={`button-drawer-add-${product.id}`}>{added ? "Added to bag" : "Add to bag"}<span aria-hidden="true">{added ? "✓" : "+"}</span></button>
+    )}
   </aside>;
 });

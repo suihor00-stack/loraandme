@@ -1,8 +1,9 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
+import { Mail } from "lucide-react";
 import { SiInstagram, SiMastercard, SiVisa, SiWhatsapp } from "react-icons/si";
 import { Link } from "wouter";
 import { INSTAGRAM_URL } from "@/data/products";
-import { WHATSAPP_URL } from "@/data/site-links";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/data/site-links";
 import { useFaqDrawer } from "@/hooks/use-faq-drawer";
 import { useCareGuideDrawer } from "@/hooks/use-care-guide-drawer";
 import { usePolicyDrawer } from "@/hooks/use-policy-drawer";
@@ -101,18 +102,20 @@ export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
               alt="Lora & Me"
             />
           </Link>
-          <p className="footer-brand-line">From my drawer to yours.</p>
-          <nav className="footer-socials" aria-label="Follow Lora & Me">
-            <a
-              className="footer-social-link"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram, opens in a new tab"
-            >
-              <SiInstagram aria-hidden="true" />
-            </a>
-          </nav>
+          <div className="footer-brand-meta">
+            <p className="footer-brand-line">From my drawer to yours.</p>
+            <nav className="footer-socials" aria-label="Follow Lora & Me">
+              <a
+                className="footer-social-link"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram, opens in a new tab"
+              >
+                <SiInstagram aria-hidden="true" />
+              </a>
+            </nav>
+          </div>
         </div>
 
         <FooterColumn title="Find your piece" area="shop" wide={wide}>
@@ -192,16 +195,28 @@ export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
 
         <FooterColumn title="Here for you" area="help" wide={wide} collapsible={false}>
           <p className="footer-intro">I'm just a message away.</p>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-contact-link"
-            aria-label="Say hello! Message Lora on WhatsApp"
-          >
-            <SiWhatsapp aria-hidden="true" />
-            <span>Say hello!</span>
-          </a>
+          <div className="footer-contact-row">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-contact-link"
+              aria-label="Say hello! Message Lora on WhatsApp"
+            >
+              <SiWhatsapp aria-hidden="true" />
+              <span>Say hello!</span>
+            </a>
+            {typeof CONTACT_EMAIL === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT_EMAIL.trim()) && (
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="footer-contact-link"
+                aria-label="Email Lora"
+              >
+                <Mail strokeWidth={1.5} aria-hidden="true" />
+                <span className="sr-only">Email Lora</span>
+              </a>
+            )}
+          </div>
         </FooterColumn>
       </div>
 
