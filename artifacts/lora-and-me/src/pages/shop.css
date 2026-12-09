@@ -222,17 +222,62 @@
   outline-offset: -2px;
 }
 
-/* Desktop-only secondary image opacity crossfade (no scaling, no layout shift) */
+/* Shop All product card hover: 300ms crossfade (if verified secondary) or 400ms scale(1.04) zoom + View piece overlay */
+.shop-card-primary {
+  display: block;
+  transform: scale(1);
+  transition: transform 400ms ease;
+  will-change: transform;
+}
+
 .shop-card-secondary {
   opacity: 0;
-  transition: opacity 280ms ease;
+  transition: opacity 300ms ease;
   pointer-events: none;
 }
 
+.shop-card-view {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 44px;
+  border-radius: 0;
+  background-color: #582D40;
+  color: #F8F1E6;
+  font-family: "Satoshi", sans-serif;
+  font-size: 0.90625rem;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+}
+
+/* Keyboard focus reveals View piece overlay cleanly */
+.shop-card-media:focus-visible .shop-card-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover effects strictly on fine-pointer hover-capable devices */
 @media (hover: hover) and (pointer: fine) {
-  .shop-product-card:hover .shop-card-secondary,
-  .shop-product-card:focus-within .shop-card-secondary {
+  .shop-product-card.has-secondary-image .shop-card-media:hover .shop-card-secondary {
     opacity: 1;
+  }
+
+  .shop-product-card:not(.has-secondary-image) .shop-card-media:hover .shop-card-primary {
+    transform: scale(1.04);
+  }
+
+  .shop-card-media:hover .shop-card-view {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -263,7 +308,17 @@
   .shop-cat-underline,
   .shop-toolbar-btn,
   .shop-sort-option,
-  .shop-card-secondary {
+  .shop-card-primary,
+  .shop-card-secondary,
+  .shop-card-view {
     transition: none;
+  }
+
+  .shop-product-card:not(.has-secondary-image) .shop-card-media:hover .shop-card-primary {
+    transform: none;
+  }
+
+  .shop-card-view {
+    transform: none;
   }
 }

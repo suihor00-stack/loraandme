@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { Link } from "wouter";
+import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/data/products";
 import {
   createProductLinkState,
@@ -75,18 +76,20 @@ export function ProductCard({
   if (variant === "collection") {
     return (
       <article
-        className="product-card shop-product-card group flex h-full flex-col text-[#3D2C29]"
+        className={`product-card shop-product-card group flex h-full flex-col text-[#3D2C29]${
+          secondaryImage ? " has-secondary-image" : ""
+        }`}
         data-testid={`card-product-${p.id}`}
         onPointerEnter={() => {
           if (secondaryImage && !secondaryLoaded) setSecondaryLoaded(true);
         }}
       >
-        <div className="relative overflow-hidden bg-[#582D40]/[0.04]">
+        <div className="shop-card-media-wrap relative overflow-hidden bg-[#582D40]/[0.04]">
           <Link
             href={`/products/${p.id}`}
             state={linkState}
             onClick={handleProductClick}
-            className="relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40]"
+            className="shop-card-media relative block cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40]"
             data-testid={`link-product-${p.id}`}
             aria-label={`View ${p.name}`}
           >
@@ -94,7 +97,7 @@ export function ProductCard({
               src={p.image}
               alt={p.name}
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
+              className="shop-card-primary aspect-[4/5] w-full object-cover"
             />
             {secondaryImage && secondaryLoaded && (
               <img
@@ -104,6 +107,14 @@ export function ProductCard({
                 className="shop-card-secondary absolute inset-0 aspect-[4/5] h-full w-full object-cover"
               />
             )}
+            <span
+              className="shop-card-view"
+              aria-hidden="true"
+              data-testid={`overlay-view-piece-${p.id}`}
+            >
+              <span>View piece</span>
+              <ArrowUpRight size={14} strokeWidth={1.6} />
+            </span>
           </Link>
         </div>
         <div className="pt-3.5">
@@ -112,7 +123,7 @@ export function ProductCard({
               href={`/products/${p.id}`}
               state={linkState}
               onClick={handleProductClick}
-              className="transition-colors duration-200 hover:text-[#582D40]/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40]"
+              className="cursor-pointer transition-colors duration-200 hover:text-[#582D40]/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40]"
             >
               {p.name}
             </Link>
