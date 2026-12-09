@@ -1428,3 +1428,59 @@ mtime_ms = 1796792195751
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/2224d692-e0db-4276-bbe1-cc2340d45206/23089050-6fe7-4ca6-b5bf-5aedee1cde06"
 storage_version_token = "1796792268842941"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "lgJde_1kyhTiYIjHU3LvK"
+uri = "file://screenshots/gift-guide-p1-desktop-1440.jpg"
+type = "image"
+title = "1. Desktop Asymmetric Editorial Split (1440px)"
+description = "Unframed Lora listening portrait (~34% left) with personal message beneath, paired with Gifting with Lora and all three questions (~66% right) on continuous Warm Ivory."
+logical_id = "7ca3b42a-5df2-4136-a534-25c8eafc6b26"
+content_hash = "sha256:8a2e2cec0fa67ded5344caae6291518724be20e6c0f5f638d583745adecb0c2c"
+size = 69644
+mtime_ms = 1796795524126
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/7ca3b42a-5df2-4136-a534-25c8eafc6b26/45074049-8eb4-4847-b58a-ebd7e57dffd6"
+storage_version_token = "1796795556444344"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "lCvnYRvYzTRvtxKyaKoXU"
+uri = "file://screenshots/gift-guide-p1-desktop-full-1440.jpg"
+type = "image"
+title = "2. Full-Page Desktop Preview (1440px)"
+description = "Complete page rhythm showing the asymmetric split aligned with Picked with love. (repeated avatar removed) and the 3-column recommendation grid."
+logical_id = "1325d4f9-f7de-45be-b60b-6a3e618a5efd"
+content_hash = "sha256:5b7ef69a20b122932a3e84be7a680182ad56a8176383936d0f51e7015c913d34"
+size = 339688
+mtime_ms = 1796795526546
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/1325d4f9-f7de-45be-b60b-6a3e618a5efd/8762da3d-e8b3-4e58-a351-30db091d4879"
+storage_version_token = "1796795557802685"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "I5y2cQ1JXqFQAn-yc9JWy"
+uri = "file://screenshots/gift-guide-p1-desktop-1920.jpg"
+type = "image"
+title = "3. Wide Desktop Preview (1920px)"
+description = "Balanced centred 1120px editorial composition on 1920px desktop."
+logical_id = "16ee038e-b57b-48a5-bde4-9612b6f5ab1c"
+content_hash = "sha256:5da28ca9c78d1627ce124e78eaae9e1bcce0388c732a65044df523192f0f7d03"
+size = 79879
+mtime_ms = 1796795528458
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/16ee038e-b57b-48a5-bde4-9612b6f5ab1c/6be5bb18-9d38-4f34-abd7-6460145f6460"
+storage_version_token = "1796795559179846"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "cJAZ0h8FwzF6kFS1oQrmG"
+uri = "file://screenshots/gift-guide-p1-mobile-390.jpg"
+type = "image"
+title = "4. Full Mobile Layout (390px — also verified at 430px)"
+description = "Natural mobile stack: editorial opening, ~200px Lora portrait, personal message, Gifting with Lora, selection questions, and 2-column recommendation grid."
+logical_id = "238bd766-7e4e-4f9d-b2a7-674fcf948f91"
+content_hash = "sha256:8970a602f17b4a7504cd07bb554f10b4a88cdd389f029e21a45409021ef5fb58"
+size = 183184
+mtime_ms = 1796795530638
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/238bd766-7e4e-4f9d-b2a7-674fcf948f91/644ca97b-970b-4e58-ba0b-ff5a4ae8b787"
+storage_version_token = "1796795560618401"
+content_type = "image/jpeg"
