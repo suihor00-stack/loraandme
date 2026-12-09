@@ -122,10 +122,14 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "doesnt-fit",
         question: "What if my jewellery doesn't fit?",
-        approved: false,
-        answer: "",
-        draftPlaceholder:
-          "Draft — confirm size-exchange options and any conditions before launch so customers know what to expect.",
+        approved: true,
+        answer:
+          "Eligible unworn pieces in their original condition and packaging can be exchanged or returned for store credit within 14 calendar days of receiving your order. Customers cover return and replacement shipping for voluntary size exchanges.",
+        draftPlaceholder: "",
+        relatedLink: {
+          label: "Read our returns policy",
+          href: "/returns-exchanges",
+        },
       },
     ],
   },
@@ -136,10 +140,14 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "where-we-ship",
         question: "Where do you ship to?",
-        approved: false,
-        answer: "",
-        draftPlaceholder:
-          "Draft — confirm launch delivery regions (such as Malaysia and Singapore) and any excluded areas before going live.",
+        approved: true,
+        answer:
+          "All orders are packed and dispatched from Malaysia. Our planned delivery destinations include West Malaysia, East Malaysia (Sabah, Sarawak and Labuan) and Singapore. Delivery to other countries is not available at this time.",
+        draftPlaceholder: "",
+        relatedLink: {
+          label: "View shipping details",
+          href: "/shipping-delivery",
+        },
       },
       {
         id: "shipping-cost-time",
@@ -147,7 +155,19 @@ export const faqCategories: FaqCategory[] = [
         approved: false,
         answer: "",
         draftPlaceholder:
-          "Draft — add confirmed shipping rates, free-shipping thresholds (if any), and estimated delivery timeframes once courier partners are finalised.",
+          "Orders are packed and dispatched within 1–2 business days (delivery time is additional). West Malaysia shipping is RM8 per order. East Malaysia and Singapore shipping rates, along with delivery transit times for all regions, are pending confirmation.",
+        relatedLink: {
+          label: "View shipping details",
+          href: "/shipping-delivery",
+        },
+      },
+      {
+        id: "track-order",
+        question: "How do I track my order?",
+        approved: true,
+        answer:
+          "Once your order has been dispatched, you'll receive your shipment details and tracking information so you can follow your parcel through the courier's tracking service.",
+        draftPlaceholder: "",
         relatedLink: {
           label: "View shipping details",
           href: "/shipping-delivery",
@@ -164,10 +184,14 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "change-or-cancel",
         question: "Can I change or cancel my order?",
-        approved: false,
-        answer: "",
-        draftPlaceholder:
-          "Draft — confirm the cut-off window and steps for updating or cancelling an order before dispatch.",
+        approved: true,
+        answer:
+          "Please get in touch as soon as possible. We'll do our best to update your delivery details before dispatch, though changes may no longer be possible once your parcel has been handed over to the courier.",
+        draftPlaceholder: "",
+        relatedLink: {
+          label: "View shipping details",
+          href: "/shipping-delivery",
+        },
       },
     ],
   },
@@ -178,10 +202,22 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "returns-exchanges",
         question: "Can I return or exchange my jewellery?",
-        approved: false,
-        answer: "",
-        draftPlaceholder:
-          "Draft — add confirmed return eligibility, hygiene exclusions (such as earrings), and return windows once the policy is finalised.",
+        approved: true,
+        answer:
+          "Eligible unworn pieces in their original packaging can be returned within 14 calendar days of receiving your order for an exchange or store credit. For hygiene reasons, earrings are only eligible for voluntary returns or exchanges if their original hygiene seal remains intact. Refunds to the original payment method are not offered for change-of-mind returns, except where required by law.",
+        draftPlaceholder: "",
+        relatedLink: {
+          label: "Read our returns policy",
+          href: "/returns-exchanges",
+        },
+      },
+      {
+        id: "store-credit",
+        question: "How does store credit work?",
+        approved: true,
+        answer:
+          "Store credit is issued for the actual amount paid for an eligible returned item after applicable discounts. It is valid for 12 months from issuance, can be combined with eligible promotional discount codes, and cannot be exchanged for cash except where required by law.",
+        draftPlaceholder: "",
         relatedLink: {
           label: "Read our returns policy",
           href: "/returns-exchanges",
@@ -189,11 +225,15 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         id: "arrives-damaged",
-        question: "What if my piece arrives damaged?",
-        approved: false,
-        answer: "",
-        draftPlaceholder:
-          "Draft — confirm the timeframe and steps for reporting a damaged or incorrect item so we can make it right quickly.",
+        question: "What if my piece arrives damaged or incorrect?",
+        approved: true,
+        answer:
+          "If your piece arrives damaged, faulty, does not match its description or is not what you ordered, contact us with your order details and photographs where available. We'll arrange an appropriate remedy in line with consumer protection laws and cover reasonable costs where the issue is our responsibility.",
+        draftPlaceholder: "",
+        relatedLink: {
+          label: "Read our returns policy",
+          href: "/returns-exchanges",
+        },
       },
       {
         id: "warranty",

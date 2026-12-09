@@ -11,12 +11,15 @@ import GiftGuide from '@/pages/gift-guide';
 import FooterPage from '@/pages/footer-page';
 import FaqPage from '@/pages/faq';
 import OurStoryPage from '@/pages/our-story';
+import PolicyPage from '@/pages/policy-page';
 import { footerPages } from '@/data/footer-pages';
 import { BagProvider } from '@/hooks/use-bag';
 import { FaqDrawerProvider } from '@/hooks/use-faq-drawer';
 import { FaqDrawer } from '@/components/faq-drawer';
 import { CareGuideDrawerProvider } from '@/hooks/use-care-guide-drawer';
 import { CareGuideDrawer } from '@/components/care-guide-drawer';
+import { PolicyDrawerProvider } from '@/hooks/use-policy-drawer';
+import { PolicyDrawer } from '@/components/policy-drawer';
 import {
   Route,
   Switch,
@@ -38,7 +41,22 @@ function Router() {
         <Route path="/products/:id" component={ProductPage} />
         <Route path="/our-story" component={OurStoryPage} />
         <Route path="/faq" component={FaqPage} />
-        {Object.keys(footerPages).map(slug => <Route key={slug} path={`/${slug}`}><FooterPage slug={slug}/></Route>)}
+        <Route path="/shipping-delivery">
+          <PolicyPage kind="shipping" />
+        </Route>
+        <Route path="/returns-exchanges">
+          <PolicyPage kind="returns" />
+        </Route>
+        {Object.keys(footerPages)
+          .filter(
+            (slug) =>
+              slug !== 'shipping-delivery' && slug !== 'returns-exchanges',
+          )
+          .map((slug) => (
+            <Route key={slug} path={`/${slug}`}>
+              <FooterPage slug={slug} />
+            </Route>
+          ))}
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>
@@ -58,9 +76,12 @@ function App() {
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
             <FaqDrawerProvider>
               <CareGuideDrawerProvider>
-                <Router />
-                <FaqDrawer />
-                <CareGuideDrawer />
+                <PolicyDrawerProvider>
+                  <Router />
+                  <FaqDrawer />
+                  <CareGuideDrawer />
+                  <PolicyDrawer />
+                </PolicyDrawerProvider>
               </CareGuideDrawerProvider>
             </FaqDrawerProvider>
           </WouterRouter>

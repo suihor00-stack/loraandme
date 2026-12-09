@@ -1862,3 +1862,59 @@ mtime_ms = 1796810751982
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/42b1f771-1227-4882-9926-59d40a67c4ef/4d636f9b-57f3-45e4-98f6-6b4674032594"
 storage_version_token = "1796811044496641"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "i2jxm2A9_iXuGzWXsOOfh"
+uri = "file://generated-artifacts/shipping-drawer-desktop-1440.jpg"
+type = "image"
+title = "Shipping & Delivery Drawer — Desktop (1440px)"
+description = "540px right-side Shipping & Delivery drawer with Malaysia/Singapore region tabs, RM8 West Malaysia rate, pending East Malaysia/transit draft notices, processing-time highlight, and compact accordions."
+logical_id = "d573d55f-80ef-4e63-a01f-4cae81fdef52"
+content_hash = "sha256:5bcb74bb1f0dd34e306eb7a7c511265fed4c370b43cf8996e96b3bfe1c6e1b38"
+size = 86392
+mtime_ms = 1796813228298
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/d573d55f-80ef-4e63-a01f-4cae81fdef52/95c79b34-eb25-4ee9-8544-36a82ae3310e"
+storage_version_token = "1796813783552112"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "bRw0lCbT69wet0_015NGU"
+uri = "file://generated-artifacts/returns-drawer-desktop-1440.jpg"
+type = "image"
+title = "Returns & Exchanges Drawer — Desktop (1440px)"
+description = "540px right-side Returns & Exchanges drawer with 14 days Soft Butter Yellow highlight, Exchange & Store credit options, visible change-of-mind condition, accordions, and How it works steps."
+logical_id = "43385bcc-7f8f-42b9-aabf-83868e54baf5"
+content_hash = "sha256:63c3fc3335bc11c8c341a5efe0cb37c10a7859de5abbd1a1ab395b5605888226"
+size = 94303
+mtime_ms = 1796813230650
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/43385bcc-7f8f-42b9-aabf-83868e54baf5/eb646042-7dfd-4cbe-9555-fae1254df922"
+storage_version_token = "1796813784801150"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "3K3-k8IQImuqN_8Gazj91"
+uri = "file://generated-artifacts/shipping-drawer-mobile-390.jpg"
+type = "image"
+title = "Shipping & Delivery Drawer — Mobile (390px)"
+description = "Full-screen mobile Shipping & Delivery drawer with sticky top bar, stacked shipping rows, processing time, and accessible accordions."
+logical_id = "c7694715-5ef6-454f-ad10-6b02298aaafb"
+content_hash = "sha256:486867ba5134209ae184ad2033110f648822a594378cb094f0f31b0b6e33019b"
+size = 34587
+mtime_ms = 1796813232510
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/c7694715-5ef6-454f-ad10-6b02298aaafb/cbef7de5-30d5-4dbf-8211-521841d43d44"
+storage_version_token = "1796813786044790"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "XZCrhzvdRyBzZfGjVxOZH"
+uri = "file://generated-artifacts/returns-drawer-mobile-390.jpg"
+type = "image"
+title = "Returns & Exchanges Drawer — Mobile (390px)"
+description = "Full-screen mobile Returns & Exchanges drawer with stacked Exchange and Store credit summaries, 14 days highlight, and accordions."
+logical_id = "9683a689-f502-4c12-85e7-90c15fed9395"
+content_hash = "sha256:af77ab79ad5aed0214d7364c5e3ac4d5369d5be8986e3b4f5afaaa7f9279d2fc"
+size = 38875
+mtime_ms = 1796813234478
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/9683a689-f502-4c12-85e7-90c15fed9395/73b44050-2750-446d-9e56-2e8daa4b7bf8"
+storage_version_token = "1796813787314674"
+content_type = "image/jpeg"

@@ -5,6 +5,7 @@ import { ChevronDown, Minus, Plus, X } from "lucide-react";
 import { FAQ_COPY, getVisibleFaqCategories } from "@/data/faq";
 import { useFaqDrawer } from "@/hooks/use-faq-drawer";
 import { useCareGuideDrawer } from "@/hooks/use-care-guide-drawer";
+import { usePolicyDrawer } from "@/hooks/use-policy-drawer";
 import { FaqContactSection } from "@/components/faq-contact-section";
 import "./faq-drawer.css";
 
@@ -25,8 +26,9 @@ function prefersReducedMotion(): boolean {
 }
 
 export function FaqDrawer() {
-  const { isOpen, closeFaq, restoreFocus } = useFaqDrawer();
+  const { isOpen, closeImmediate, closeFaq, restoreFocus } = useFaqDrawer();
   const { openCareGuide } = useCareGuideDrawer();
+  const { openPolicy } = usePolicyDrawer();
   const categories = useMemo(() => getVisibleFaqCategories(), []);
 
   const [mounted, setMounted] = useState(false);
@@ -92,6 +94,12 @@ export function FaqDrawer() {
 
     if (!mounted) return;
 
+    if (closeImmediate) {
+      setPhase("closed");
+      setMounted(false);
+      return;
+    }
+
     if (prefersReducedMotion()) {
       setPhase("closed");
       setMounted(false);
@@ -106,7 +114,7 @@ export function FaqDrawer() {
       restoreFocus();
     }, 250);
     return () => window.clearTimeout(timer);
-  }, [isOpen, categories, mounted, restoreFocus]);
+  }, [isOpen, closeImmediate, categories, mounted, restoreFocus]);
 
   // Lock background scroll and restore exact scroll position on close
   useEffect(() => {
@@ -221,7 +229,7 @@ export function FaqDrawer() {
       <div
         className="faq-drawer-backdrop"
         aria-hidden="true"
-        onClick={closeFaq}
+        onClick={() => closeFaq()}
       />
 
       <div
@@ -240,7 +248,7 @@ export function FaqDrawer() {
               ref={closeButtonRef}
               type="button"
               className="faq-drawer-close"
-              onClick={closeFaq}
+              onClick={() => closeFaq()}
               aria-label="Close FAQ drawer"
               data-testid="faq-drawer-close"
             >
@@ -343,11 +351,33 @@ export function FaqDrawer() {
                                           >
                                             {item.relatedLink.label}
                                           </a>
+                                        ) : item.relatedLink.href === "/shipping-delivery" ||
+                                          item.relatedLink.href === "/returns-exchanges" ? (
+                                          <a
+                                            href={`${import.meta.env.BASE_URL}${item.relatedLink.href.slice(1)}`}
+                                            className="faq-answer-link"
+                                            onClick={(event) => {
+                                              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                                                event.preventDefault();
+                                                openPolicy(
+                                                  item.relatedLink!.href === "/shipping-delivery"
+                                                    ? "shipping"
+                                                    : "returns",
+                                                  event.currentTarget,
+                                                );
+                                              } else {
+                                                closeFaq();
+                                              }
+                                            }}
+                                            data-testid={`faq-policy-link-${item.id}`}
+                                          >
+                                            {item.relatedLink.label}
+                                          </a>
                                         ) : (
                                           <Link
                                             href={item.relatedLink.href}
                                             className="faq-answer-link"
-                                            onClick={closeFaq}
+                                            onClick={() => closeFaq()}
                                           >
                                             {item.relatedLink.label}
                                           </Link>

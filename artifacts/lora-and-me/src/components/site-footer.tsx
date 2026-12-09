@@ -5,6 +5,7 @@ import { INSTAGRAM_URL } from "@/data/products";
 import { WHATSAPP_URL } from "@/data/site-links";
 import { useFaqDrawer } from "@/hooks/use-faq-drawer";
 import { useCareGuideDrawer } from "@/hooks/use-care-guide-drawer";
+import { usePolicyDrawer } from "@/hooks/use-policy-drawer";
 import "./site-footer.css";
 
 function PaymentMarks() {
@@ -80,6 +81,7 @@ function FooterColumn({
 export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
   const { openFaq } = useFaqDrawer();
   const { openCareGuide } = useCareGuideDrawer();
+  const { openPolicy } = usePolicyDrawer();
   const [wide, setWide] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
 
   useEffect(() => {
@@ -127,8 +129,34 @@ export function SiteFooter({ colourway = true }: { colourway?: boolean }) {
         <FooterColumn title="Good to know" area="good" wide={wide}>
           <nav aria-label="Good to know">
             <ul className="footer-links">
-              <li><Link href="/shipping-delivery">Shipping &amp; delivery</Link></li>
-              <li><Link href="/returns-exchanges">Returns &amp; exchanges</Link></li>
+              <li>
+                <a
+                  href={`${import.meta.env.BASE_URL}shipping-delivery`}
+                  onClick={(event) => {
+                    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                      event.preventDefault();
+                      openPolicy("shipping", event.currentTarget);
+                    }
+                  }}
+                  data-testid="footer-shipping-trigger"
+                >
+                  Shipping &amp; delivery
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${import.meta.env.BASE_URL}returns-exchanges`}
+                  onClick={(event) => {
+                    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                      event.preventDefault();
+                      openPolicy("returns", event.currentTarget);
+                    }
+                  }}
+                  data-testid="footer-returns-trigger"
+                >
+                  Returns &amp; exchanges
+                </a>
+              </li>
               <li><Link href="/size-guide">Size guide</Link></li>
               <li>
                 <a

@@ -10,8 +10,9 @@ import {
 
 interface FaqDrawerContextValue {
   isOpen: boolean;
+  closeImmediate: boolean;
   openFaq: (trigger?: HTMLElement | null) => void;
-  closeFaq: () => void;
+  closeFaq: (options?: { immediate?: boolean }) => void;
   restoreFocus: () => void;
 }
 
@@ -19,6 +20,7 @@ const FaqDrawerContext = createContext<FaqDrawerContextValue | null>(null);
 
 export function FaqDrawerProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [closeImmediate, setCloseImmediate] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const openFaq = useCallback((trigger?: HTMLElement | null) => {
@@ -27,10 +29,12 @@ export function FaqDrawerProvider({ children }: { children: ReactNode }) {
     } else if (document.activeElement instanceof HTMLElement) {
       triggerRef.current = document.activeElement;
     }
+    setCloseImmediate(false);
     setIsOpen(true);
   }, []);
 
-  const closeFaq = useCallback(() => {
+  const closeFaq = useCallback((options?: { immediate?: boolean }) => {
+    setCloseImmediate(options?.immediate === true);
     setIsOpen(false);
   }, []);
 
@@ -53,7 +57,9 @@ export function FaqDrawerProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <FaqDrawerContext.Provider value={{ isOpen, openFaq, closeFaq, restoreFocus }}>
+    <FaqDrawerContext.Provider
+      value={{ isOpen, closeImmediate, openFaq, closeFaq, restoreFocus }}
+    >
       {children}
     </FaqDrawerContext.Provider>
   );
