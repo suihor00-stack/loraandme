@@ -1652,3 +1652,45 @@ mtime_ms = 1796799524386
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/9fe613aa-2f1d-455a-aa51-8d25faeb6837/445fb6d3-9a4d-4983-9b05-f98f68b0b0f0"
 storage_version_token = "1796799982338598"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "YCEQgN9R7U1lgTAR6B1rV"
+uri = "file://generated-artifacts/gift-guide-polish-p1-desktop-1440.jpg"
+type = "image"
+title = "Gift Guide Final Polish — Desktop (1440px)"
+description = "Final Polish Part 01 at 1440px: seamless oval cameo edge fade, subtle elliptical halo, tightened editorial spacing and refined response typography."
+logical_id = "f86573c7-9b8f-4972-92d2-28445029673c"
+content_hash = "sha256:22ee24f8a4582b7d06a3572e03aee9d2913af7b6912ee93ba51bf56785be351c"
+size = 73729
+mtime_ms = 1796801403398
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/f86573c7-9b8f-4972-92d2-28445029673c/c0d76a5e-b44e-432c-8e68-96bccc6e5c82"
+storage_version_token = "1796801459289656"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "3SCGhe4D8iIuwmjRsm9R1"
+uri = "file://generated-artifacts/gift-guide-polish-p1-selected-1440.jpg"
+type = "image"
+title = "Gift Guide Final Polish — Selected State (1440px)"
+description = "Selected state showing handwritten underlines, Playful portrait with unclipped ribbon/hair, and elliptical halo."
+logical_id = "395ac407-b45a-4a8a-ade5-052499a3b6ec"
+content_hash = "sha256:35a68ab69c561a76e64b87fb48c0b9fb03d6b9cb93010b9244e9996796fb225b"
+size = 74012
+mtime_ms = 1796801407894
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/395ac407-b45a-4a8a-ade5-052499a3b6ec/3fa7d935-ad46-406e-a6d6-354ca42b441e"
+storage_version_token = "1796801460622211"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "rS7tp7BaLBlDzfaCJD05D"
+uri = "file://generated-artifacts/gift-guide-polish-p1-mobile-390.jpg"
+type = "image"
+title = "Gift Guide Final Polish — Mobile (390px)"
+description = "Final Polish Part 01 at 390px: compact opening, centred cameo with proportional halo, natural option wrapping, and no horizontal overflow."
+logical_id = "cb67fe6c-1f19-45c1-a217-6d2eecc5c663"
+content_hash = "sha256:72db5d734462faee94c84362bf420da9421be12698560af6225ec355ac541c3e"
+size = 49710
+mtime_ms = 1796801405314
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cb67fe6c-1f19-45c1-a217-6d2eecc5c663/352f17e5-ae8f-48ad-a8da-8c684937123c"
+storage_version_token = "1796801461924878"
+content_type = "image/jpeg"

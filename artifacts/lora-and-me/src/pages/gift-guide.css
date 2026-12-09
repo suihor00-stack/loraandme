@@ -32,13 +32,14 @@
 /* ── 1. Editorial Opening ──────────────────────────────────────────────── */
 
 .gift-guide-opening {
+  /* One explicit gap after the composition, rather than stacked section spacing. */
   padding-top: clamp(36px, 3.6vw, 56px);
-  padding-bottom: 40px;
+  padding-bottom: 36px;
   text-align: center;
 }
 
 .gift-guide-eyebrow {
-  margin: 0 0 14px;
+  margin: 0 0 4px;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
@@ -91,7 +92,7 @@
 
 .gift-guide-experience {
   padding-top: 0;
-  padding-bottom: clamp(22px, 2.8vw, 34px);
+  padding-bottom: 0;
 }
 
 .gift-guide-split {
@@ -109,7 +110,13 @@
 }
 
 .gift-guide-listening-portrait {
+  --gg-halo-inner: 14px;
+  --gg-halo-inner-spread: 4px;
+  --gg-halo-outer: 28px;
+  --gg-halo-outer-spread: 7px;
   position: relative;
+  isolation: isolate;
+  overflow: visible;
   display: block;
   width: clamp(180px, 50vw, 210px);
   max-width: 100%;
@@ -118,16 +125,45 @@
   object-fit: contain;
   border: 0;
   border-radius: 0;
+  background: transparent;
   box-shadow: none;
+}
+
+.gift-guide-listening-portrait::before {
+  content: "";
+  position: absolute;
+  width: 78%;
+  height: 88%;
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 var(--gg-halo-inner) var(--gg-halo-inner-spread) rgb(247 235 192 / 30%),
+    0 0 var(--gg-halo-outer) var(--gg-halo-outer-spread) rgb(247 235 192 / 16%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .gift-guide-expression {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  /* Reversible edge feather only: a broad opaque centre protects the frame,
+     with a second opaque area protecting the out-of-frame ribbon and hair.
+     Never colour-key, blend, crop or rewrite the supplied image pixels. */
+  -webkit-mask-image:
+    radial-gradient(ellipse 52% 55% at 50% 49%, #000 86%, transparent 100%),
+    radial-gradient(ellipse 20% 32% at 20% 53%, #000 90%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 52% 55% at 50% 49%, #000 86%, transparent 100%),
+    radial-gradient(ellipse 20% 32% at 20% 53%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
   opacity: 0;
   transition: opacity 225ms ease-in-out;
 }
@@ -137,14 +173,14 @@
 }
 
 .gift-guide-character-copy {
-  margin: 8px 0 0;
-  min-height: 4.05em;
+  margin: 0;
+  min-height: 4.2em;
   max-width: 310px;
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: 22px;
-  line-height: 1.35;
+  font-size: 21px;
+  line-height: 1.4;
   color: var(--gg-wine);
   text-wrap: balance;
 }
@@ -175,7 +211,7 @@
 .gift-guide-questions {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .gift-guide-question-group {
@@ -195,7 +231,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: clamp(10px, 1.4vw, 18px);
+  column-gap: clamp(14px, 1.4vw, 22px);
   row-gap: 4px;
   margin-left: -10px;
 }
@@ -330,7 +366,7 @@
 }
 
 .gift-guide-start-over-row {
-  margin-top: clamp(20px, 2.2vw, 28px);
+  margin-top: 18px;
 }
 
 .gift-guide-start-over {
@@ -364,7 +400,7 @@
 /* ── 4. Recommendation Section ─────────────────────────────────────────── */
 
 .gift-guide-recs {
-  padding-top: clamp(4px, 0.8vw, 10px);
+  padding-top: clamp(36px, 3.2vw, 48px);
   padding-bottom: clamp(44px, 4.8vw, 68px);
 }
 
@@ -633,6 +669,10 @@
 
 @media (min-width: 640px) {
   .gift-guide-listening-portrait {
+    --gg-halo-inner: 18px;
+    --gg-halo-inner-spread: 5px;
+    --gg-halo-outer: 34px;
+    --gg-halo-outer-spread: 9px;
     width: 250px;
   }
 
@@ -665,8 +705,8 @@
 
 @media (min-width: 900px) {
   .gift-guide-split {
-    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
-    column-gap: 52px;
+    grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+    column-gap: clamp(32px, 3vw, 46px);
     row-gap: 0;
     align-items: center;
   }
@@ -677,13 +717,16 @@
   }
 
   .gift-guide-listening-portrait {
-    width: 300px;
+    --gg-halo-inner: 22px;
+    --gg-halo-inner-spread: 7px;
+    --gg-halo-outer: 42px;
+    --gg-halo-outer-spread: 12px;
+    width: clamp(250px, 25vw, 300px);
   }
 
   .gift-guide-character-copy {
-    margin-top: 8px;
     max-width: 320px;
-    font-size: 25px;
+    font-size: 23px;
   }
 }
 
