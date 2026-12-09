@@ -1,62 +1,23 @@
-import { useEffect, useMemo, useState } from "react";
-import { products, type Mood, type Product } from "@/data/products";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { products } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
+import type { GiftBudgetId, MarketCode } from "@/config/markets";
+import {
+  GIFT_OCCASIONS,
+  GIFT_RECIPIENTS,
+  type GiftOccasion,
+  type GiftRecipient,
+} from "@/config/gift-guide-metadata";
+import { computeGiftRecommendations } from "@/lib/gift-recommendations";
 import { ProductCard } from "@/components/product-card";
 import { SiteHeader, BagPanel } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { loraPortraits, type LoraExpression } from "@/components/home/lora-avatar";
 import "./gift-guide.css";
 
-const RECIPIENTS = ["Myself", "My bestie", "My partner", "My family", "Someone else"] as const;
-type Recipient = (typeof RECIPIENTS)[number];
-
-const OCCASIONS = [
-  "Birthday",
-  "Anniversary",
-  "A little celebration",
-  "A thank you",
-  "No occasion. Just because.",
-] as const;
-type Occasion = (typeof OCCASIONS)[number];
-
-type BudgetId = "under-100" | "100-200" | "above-200" | "no-preference";
 type InteractionKind = "recipient" | "occasion" | "budget";
 
-interface BudgetOption {
-  id: BudgetId;
-  label: string;
-  min: number | null;
-  max: number | null;
-}
-
-const MALAYSIA_BUDGETS: readonly BudgetOption[] = [
-  { id: "under-100", label: "Under RM100", min: null, max: 100 },
-  { id: "100-200", label: "RM100–200", min: 100, max: 200 },
-  { id: "above-200", label: "Above RM200", min: 200.01, max: null },
-  { id: "no-preference", label: "No preference", min: null, max: null },
-];
-
-const FALLBACK_BUDGETS: readonly BudgetOption[] = [
-  { id: "no-preference", label: "No preference", min: null, max: null },
-];
-
-const RECIPIENT_CATEGORIES: Record<Recipient, string[]> = {
-  Myself: ["rings", "earrings"],
-  "My bestie": ["earrings", "bracelets"],
-  "My partner": ["necklaces", "earrings"],
-  "My family": ["bracelets", "necklaces"],
-  "Someone else": ["necklaces", "bracelets"],
-};
-
-const OCCASION_MOOD: Record<Occasion, Mood> = {
-  Birthday: "gift",
-  Anniversary: "date-night",
-  "A little celebration": "everyday",
-  "A thank you": "everyday",
-  "No occasion. Just because.": "everyday",
-};
-
-const RECIPIENT_REACTIONS: Record<Recipient, { expression: LoraExpression; message: string }> = {
+const RECIPIENT_REACTIONS: Record<GiftRecipient, { expression: LoraExpression; message: string }> = {
   Myself: { expression: "wink", message: "Something just for you? I love that." },
   "My bestie": { expression: "laugh", message: "The best gifts are the ones that say ‘this is so you’." },
   "My partner": { expression: "welcome", message: "Something to remind them of you." },
@@ -64,7 +25,7 @@ const RECIPIENT_REACTIONS: Record<Recipient, { expression: LoraExpression; messa
   "Someone else": { expression: "idea", message: "Let's find something that feels just right." },
 };
 
-const OCCASION_REACTIONS: Record<Occasion, { expression: LoraExpression; message: string }> = {
+const OCCASION_REACTIONS: Record<GiftOccasion, { expression: LoraExpression; message: string }> = {
   Birthday: { expression: "delighted", message: "Let's make their day a little more special." },
   Anniversary: { expression: "welcome", message: "Something to celebrate your story." },
   "A little celebration": { expression: "laugh", message: "Little wins deserve celebrating too!" },
@@ -75,26 +36,11 @@ const OCCASION_REACTIONS: Record<Occasion, { expression: LoraExpression; message
   },
 };
 
-const BUDGET_REACTIONS: Record<BudgetId, { expression: LoraExpression; message: string }> = {
+const BUDGET_REACTIONS: Record<GiftBudgetId, { expression: LoraExpression; message: string }> = {
   "under-100": { expression: "idea", message: "Thoughtful doesn't have to mean expensive." },
   "100-200": { expression: "thinking", message: "Let's see what lovely little things we can find." },
   "above-200": { expression: "thinking", message: "Let's find something that feels extra special." },
   "no-preference": { expression: "idea", message: "Let's find the right piece first." },
-};
-
-const PRODUCT_GIFT_NOTES: Record<string, string> = {
-  "little-heart": "An easy everyday favourite at the collarbone.",
-  "pearl-drop": "Soft contrast that moves easily from desk to dinner.",
-  "stack-trio": "Wear all three together or split across your hands.",
-  "starry-bracelet": "Barely-there and easy to layer beside a watch.",
-  "huggie-hoops": "Something simple enough to wear again and again.",
-  "layer-set": "Two lengths already paired for a finished neckline.",
-  "pearl-ring": "Classic, with a quiet little pearl detail.",
-  "name-bar": "Clean, unfussy lines for busy weekday mornings.",
-  "sparkle-studs": "Lovely for someone who enjoys the little details.",
-  "pearl-bracelet": "Warm and soft — lovely on its own or stacked.",
-  "dome-ring": "A little more shape without ever feeling loud.",
-  "charm-bundle": "Classic, with a playful twist.",
 };
 
 const ALL_EXPRESSIONS = Object.keys(loraPortraits) as LoraExpression[];
@@ -177,9 +123,9 @@ function CrossfadeLoraPortrait({
 }
 
 function getDevPreviewState(): {
-  recipient: Recipient | null;
-  occasion: Occasion | null;
-  budget: BudgetId | null;
+  recipient: GiftRecipient | null;
+  occasion: GiftOccasion | null;
+  budget: GiftBudgetId | null;
   lastInteraction: InteractionKind | null;
 } {
   if (!import.meta.env.DEV || typeof window === "undefined") {
@@ -244,12 +190,14 @@ export default function GiftGuide() {
   const bag = useBag();
   const devPreview = useMemo(getDevPreviewState, []);
 
-  const [recipient, setRecipient] = useState<Recipient | null>(devPreview.recipient);
-  const [occasion, setOccasion] = useState<Occasion | null>(devPreview.occasion);
-  const [budget, setBudget] = useState<BudgetId | null>(devPreview.budget);
+  const [recipient, setRecipient] = useState<GiftRecipient | null>(devPreview.recipient);
+  const [occasion, setOccasion] = useState<GiftOccasion | null>(devPreview.occasion);
+  const [budget, setBudget] = useState<GiftBudgetId | null>(devPreview.budget);
   const [lastInteraction, setLastInteraction] = useState<InteractionKind | null>(
     devPreview.lastInteraction,
   );
+  const [budgetClearedNotice, setBudgetClearedNotice] = useState<string | null>(null);
+  const previousRegionRef = useRef<MarketCode>(bag.region);
 
   useEffect(() => {
     document.title = "Gift Guide | Lora & Me";
@@ -262,41 +210,38 @@ export default function GiftGuide() {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, []);
 
-  const budgetOptions = bag.region === "MY" ? MALAYSIA_BUDGETS : FALLBACK_BUDGETS;
+  const budgetConfig = bag.market.giftBudgets;
+  const budgetOptions = budgetConfig.tiers;
 
+  // Preserve recipient and occasion across market switches; clear only non-transferable budgets.
   useEffect(() => {
+    const previousRegion = previousRegionRef.current;
+    if (previousRegion === bag.region) return;
+    previousRegionRef.current = bag.region;
+
     if (budget && !budgetOptions.some((option) => option.id === budget)) {
       setBudget(null);
       setLastInteraction((prev) => (prev === "budget" ? null : prev));
+      setBudgetClearedNotice(
+        `Budget filter cleared — your previous range doesn't apply to ${bag.market.displayName}.`,
+      );
+    } else {
+      setBudgetClearedNotice(null);
     }
-  }, [budget, budgetOptions]);
+  }, [bag.region, bag.market.displayName, budget, budgetOptions]);
 
-  const activeBudget = budgetOptions.find((option) => option.id === budget) ?? null;
-
-  const giftIdeas = useMemo(() => {
-    const filtered = products.filter((product) => {
-      if (!activeBudget || activeBudget.id === "no-preference") return true;
-      const amount = bag.priceOf(product);
-      if (amount === null) return false;
-      if (activeBudget.min !== null && amount < activeBudget.min) return false;
-      if (activeBudget.max !== null && amount > activeBudget.max) return false;
-      return true;
-    });
-
-    const scored = [...filtered].sort((a, b) => {
-      const score = (product: Product) => {
-        let points = 0;
-        if (occasion && product.moods.includes(OCCASION_MOOD[occasion])) points += 3;
-        if (recipient && RECIPIENT_CATEGORIES[recipient].includes(product.category)) points += 2;
-        if (product.moods.includes("gift")) points += 1;
-        if (product.featured) points += 1;
-        return points;
-      };
-      return score(b) - score(a) || a.id.localeCompare(b.id);
-    });
-
-    return scored.slice(0, 6);
-  }, [bag.region, activeBudget, occasion, recipient]);
+  const recommendation = useMemo(
+    () =>
+      computeGiftRecommendations({
+        products,
+        marketCode: bag.region,
+        recipient,
+        occasion,
+        budgetId: budget,
+        maxResults: 6,
+      }),
+    [bag.region, recipient, occasion, budget],
+  );
 
   const hasSelection = recipient !== null || occasion !== null || budget !== null;
 
@@ -329,51 +274,29 @@ export default function GiftGuide() {
     };
   }, [lastInteraction, recipient, occasion, budget]);
 
-  const recommendationResponse = useMemo<{
-    expression: LoraExpression;
-    message: string;
-  }>(() => {
-    if (!hasSelection) {
-      return {
-        expression: "welcome",
-        message: "Here are a few of my favourites to get you started.",
-      };
-    }
-    if (giftIdeas.length === 0) {
-      return {
-        expression: "thinking",
-        message:
-          "Nothing in our current edit sits in that range just yet — try No preference to see everything available.",
-      };
-    }
-    if (occasion === "No occasion. Just because.") {
-      return {
-        expression: "idea",
-        message: "A few effortless pieces that feel lovely on any ordinary day.",
-      };
-    }
-    return {
-      expression: "idea",
-      message: "Here are a few pieces that fit what you have in mind.",
-    };
-  }, [hasSelection, giftIdeas.length, occasion]);
-
-  const selectRecipient = (option: Recipient) => {
+  const selectRecipient = (option: GiftRecipient) => {
     const next = recipient === option ? null : option;
     setRecipient(next);
     setLastInteraction(next ? "recipient" : null);
   };
 
-  const selectOccasion = (option: Occasion) => {
+  const selectOccasion = (option: GiftOccasion) => {
     const next = occasion === option ? null : option;
     setOccasion(next);
     setLastInteraction(next ? "occasion" : null);
   };
 
-  const selectBudget = (optionId: BudgetId) => {
+  const selectBudget = (optionId: GiftBudgetId) => {
     const next = budget === optionId ? null : optionId;
     setBudget(next);
     setLastInteraction(next ? "budget" : null);
+    setBudgetClearedNotice(null);
+  };
+
+  const clearBudgetOnly = () => {
+    setBudget(null);
+    setLastInteraction((prev) => (prev === "budget" ? null : prev));
+    setBudgetClearedNotice(null);
   };
 
   const startOver = () => {
@@ -381,6 +304,7 @@ export default function GiftGuide() {
     setOccasion(null);
     setBudget(null);
     setLastInteraction(null);
+    setBudgetClearedNotice(null);
   };
 
   const signatureSrc = `${import.meta.env.BASE_URL}brand/signature-lora-with-heart-wine.svg`;
@@ -442,7 +366,7 @@ export default function GiftGuide() {
                   Who are we shopping for?
                 </p>
                 <div className="gift-guide-options">
-                  {RECIPIENTS.map((option) => {
+                  {GIFT_RECIPIENTS.map((option) => {
                     const selected = recipient === option;
                     return (
                       <button
@@ -469,7 +393,7 @@ export default function GiftGuide() {
                   What&apos;s the occasion?
                 </p>
                 <div className="gift-guide-options">
-                  {OCCASIONS.map((option) => {
+                  {GIFT_OCCASIONS.map((option) => {
                     const selected = occasion === option;
                     const button = (
                       <button
@@ -529,10 +453,13 @@ export default function GiftGuide() {
                     );
                   })}
                 </div>
-                {bag.region !== "MY" && (
-                  <p className="gift-guide-budget-note">
-                    {bag.market.displayName} ({bag.market.currency}) budget tiers are being finalised.
+                {budgetClearedNotice && (
+                  <p className="gift-guide-budget-note" role="status" aria-live="polite">
+                    {budgetClearedNotice}
                   </p>
+                )}
+                {!budgetConfig.configured && budgetConfig.unconfiguredNote && (
+                  <p className="gift-guide-budget-note">{budgetConfig.unconfiguredNote}</p>
                 )}
               </div>
             </div>
@@ -552,7 +479,11 @@ export default function GiftGuide() {
         </section>
 
         {/* 4. Recommendation Section */}
-        <section className="gift-guide-recs" aria-labelledby="gift-guide-recs-heading">
+        <section
+          className="gift-guide-recs"
+          aria-labelledby="gift-guide-recs-heading"
+          data-recommendation-state={recommendation.state}
+        >
           <div className="gift-guide-wide">
             <h2 id="gift-guide-recs-heading" className="gift-guide-recs-heading">
               <span className="gift-guide-recs-heading-sans">Picked with</span>
@@ -561,45 +492,46 @@ export default function GiftGuide() {
 
             <div className="gift-guide-response-row" aria-live="polite">
               <CrossfadeLoraPortrait
-                expression={recommendationResponse.expression}
+                expression={recommendation.loraExpression}
                 format="webp"
                 sizeClass="gift-guide-portrait-response"
                 sizePx={76}
                 testId="gift-lora-response-portrait"
               />
               <p className="gift-guide-response-text" data-testid="gift-lora-response-message">
-                {recommendationResponse.message}
+                {recommendation.loraMessage}
               </p>
             </div>
 
-            {giftIdeas.length > 0 ? (
+            {recommendation.items.length > 0 ? (
               <div className="gift-guide-grid">
-                {giftIdeas.map((product) => (
+                {recommendation.items.map(({ product, price, loraNote }) => (
                   <div key={product.id} className="gift-guide-card-cell">
                     <ProductCard
                       p={product}
-                      price={bag.formatPrice(product)}
+                      price={price.formatted}
                       onAdd={() => bag.add(product.id)}
                     />
-                    <p className="gift-guide-card-note">
-                      {PRODUCT_GIFT_NOTES[product.id] ?? product.note}
-                    </p>
+                    <p className="gift-guide-card-note">{loraNote}</p>
                   </div>
                 ))}
               </div>
-            ) : (
-              <div className="gift-guide-empty">
-                <p className="gift-guide-empty-title">Nothing in that tier just yet.</p>
-                <p className="gift-guide-empty-copy">
-                  Our current edit sits under RM100 — higher-tier pieces and gift sets are still on the way.
-                </p>
+            ) : recommendation.state === "no_budget_match" ? (
+              <div className="gift-guide-empty" data-testid="gift-empty-budget">
                 <button
                   type="button"
-                  onClick={() => selectBudget("no-preference")}
-                  className="gift-guide-start-over mt-3"
+                  onClick={clearBudgetOnly}
+                  data-testid="button-clear-budget"
+                  className="gift-guide-start-over"
                 >
-                  Show all gift ideas
+                  Clear budget filter
                 </button>
+              </div>
+            ) : (
+              <div className="gift-guide-empty" data-testid="gift-empty-market">
+                <p className="gift-guide-empty-copy">
+                  No pieces have confirmed pricing for {bag.market.displayName} just yet.
+                </p>
               </div>
             )}
           </div>

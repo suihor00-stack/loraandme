@@ -37,6 +37,27 @@ export interface MarketCheckoutConfig {
   customerMessage: string;
 }
 
+export type GiftBudgetId = "under-100" | "100-200" | "above-200" | "no-preference";
+
+export interface MarketGiftBudgetTier {
+  id: GiftBudgetId;
+  label: string;
+  /** Inclusive lower bound in the market's currency (amount >= minInclusive). */
+  minInclusive?: number;
+  /** Exclusive lower bound in the market's currency (amount > minExclusive). */
+  minExclusive?: number;
+  /** Inclusive upper bound in the market's currency (amount <= maxInclusive). */
+  maxInclusive?: number;
+  /** Exclusive upper bound in the market's currency (amount < maxExclusive). */
+  maxExclusive?: number;
+}
+
+export interface MarketGiftBudgetConfig {
+  configured: boolean;
+  tiers: readonly MarketGiftBudgetTier[];
+  unconfiguredNote: string | null;
+}
+
 export interface MarketConfig {
   code: MarketCode;
   displayName: string;
@@ -54,6 +75,7 @@ export interface MarketConfig {
     catalogAvailable: boolean;
     defaultProductAvailable: boolean;
   };
+  giftBudgets: MarketGiftBudgetConfig;
   shipping: MarketShippingConfig;
   payments: MarketPaymentConfig;
   taxesAndDuties: MarketTaxConfig;
@@ -84,6 +106,16 @@ export const MARKETS: Record<MarketCode, MarketConfig> = {
     availability: {
       catalogAvailable: true,
       defaultProductAvailable: true,
+    },
+    giftBudgets: {
+      configured: true,
+      tiers: [
+        { id: "under-100", label: "Under RM100", maxExclusive: 100 },
+        { id: "100-200", label: "RM100–200", minInclusive: 100, maxInclusive: 200 },
+        { id: "above-200", label: "Above RM200", minExclusive: 200 },
+        { id: "no-preference", label: "No preference" },
+      ],
+      unconfiguredNote: null,
     },
     shipping: {
       destinations: ["MY"],
@@ -129,6 +161,12 @@ export const MARKETS: Record<MarketCode, MarketConfig> = {
       catalogAvailable: true,
       defaultProductAvailable: true,
     },
+    giftBudgets: {
+      configured: false,
+      tiers: [{ id: "no-preference", label: "No preference" }],
+      unconfiguredNote:
+        "Singapore (SGD) budget ranges aren't configured yet — you can still browse all eligible pieces in S$.",
+    },
     shipping: {
       destinations: ["SG"],
       flatFee: null,
@@ -172,6 +210,12 @@ export const MARKETS: Record<MarketCode, MarketConfig> = {
     availability: {
       catalogAvailable: true,
       defaultProductAvailable: true,
+    },
+    giftBudgets: {
+      configured: false,
+      tiers: [{ id: "no-preference", label: "No preference" }],
+      unconfiguredNote:
+        "International (USD) pricing and budget ranges aren't available just yet.",
     },
     shipping: {
       destinations: [],

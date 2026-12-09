@@ -1372,3 +1372,59 @@ mtime_ms = 1796783238866
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/a273dfdf-5548-49b8-8698-8feaa19054d8/66525d4f-3e7f-4faf-b89e-3b1c0fddf42e"
 storage_version_token = "1796783286340340"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "icSBZwzDtAZo5afA5n-T4"
+uri = "file://screenshots/gift-guide-s3-desktop-full-1440.jpg"
+type = "image"
+title = "1. Final Full-Page Desktop Gift Guide (1440px)"
+description = "Complete Stage 03 Gift Guide with central recommendation logic, Soft Butter Yellow + underline selected markers, Idea response portrait, and 6 ranked gift recommendations."
+logical_id = "887f7dea-f71d-40af-9720-39eb1d353ead"
+content_hash = "sha256:cb8b1151b2823dc9d5bfb673a35c002d215666b16ae2169484308c4aa42cc9a2"
+size = 329249
+mtime_ms = 1796792154475
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/887f7dea-f71d-40af-9720-39eb1d353ead/af96902b-4795-4bc8-8f17-ca144da5cb8c"
+storage_version_token = "1796792265069526"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "VQcQFjoshXi7ZYqkNl9nd"
+uri = "file://screenshots/gift-guide-s3-desktop-1920.jpg"
+type = "image"
+title = "2. Wide Desktop Check (1920px)"
+description = "Balanced centred proportions and non-colour selection indicators on 1920px desktop."
+logical_id = "e320a2ba-6ec3-4f33-ac89-70a1d557f782"
+content_hash = "sha256:e1c0143554a154e44d6b1d8fd501630346f9abbb438f615102a44a4e9a02d467"
+size = 61280
+mtime_ms = 1796792156435
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/e320a2ba-6ec3-4f33-ac89-70a1d557f782/e31fa399-cd8f-490f-86e3-48db060a5a91"
+storage_version_token = "1796792266330650"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "UD-1M2T7v7h3qV4cCPgok"
+uri = "file://screenshots/gift-guide-s3-empty-budget-1440.jpg"
+type = "image"
+title = "3. No-Budget-Match State (1440px)"
+description = "Strict budget enforcement with Thinking portrait, exact fallback message, and understated Clear budget filter action."
+logical_id = "20e9575d-ffc2-4218-9ce9-96a0ac94a146"
+content_hash = "sha256:d34e8ea95c4c561125d38b1d15b3344cc4f11b718c2c2e81fe78c9aa4e6562a3"
+size = 119621
+mtime_ms = 1796792193855
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/20e9575d-ffc2-4218-9ce9-96a0ac94a146/b8d2f795-4474-4c9c-b727-a3925a5cef07"
+storage_version_token = "1796792267598092"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "FJnqPGw5ZvfNkR8k3BA7u"
+uri = "file://screenshots/gift-guide-s3-mobile-full-390.jpg"
+type = "image"
+title = "4. Final Full-Page Mobile Gift Guide (390px — also verified at 375px & 430px)"
+description = "Full mobile layout with natural option wrapping, 44px touch targets, 2-column recommendation grid, and zero horizontal overflow."
+logical_id = "2224d692-e0db-4276-bbe1-cc2340d45206"
+content_hash = "sha256:5b383553557a44b6a71ac4b163167c6d6df3477cbd1620eec07fef933fe58122"
+size = 173571
+mtime_ms = 1796792195751
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/2224d692-e0db-4276-bbe1-cc2340d45206/23089050-6fe7-4ca6-b5bf-5aedee1cde06"
+storage_version_token = "1796792268842941"
+content_type = "image/jpeg"
