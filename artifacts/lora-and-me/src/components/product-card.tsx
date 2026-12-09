@@ -84,12 +84,12 @@ export function ProductCard({
           if (secondaryImage && !secondaryLoaded) setSecondaryLoaded(true);
         }}
       >
-        <div className="shop-card-media-wrap relative overflow-hidden bg-[#582D40]/[0.04]">
+        <div className="relative overflow-hidden bg-[#582D40]/[0.04]">
           <Link
             href={`/products/${p.id}`}
             state={linkState}
             onClick={handleProductClick}
-            className="shop-card-media relative block cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40]"
+            className={`lm-card-media${secondaryImage ? " has-secondary-image" : ""} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40]`}
             data-testid={`link-product-${p.id}`}
             aria-label={`View ${p.name}`}
           >
@@ -97,18 +97,18 @@ export function ProductCard({
               src={p.image}
               alt={p.name}
               loading="lazy"
-              className="shop-card-primary aspect-[4/5] w-full object-cover"
+              className="lm-card-primary aspect-[4/5] w-full object-cover"
             />
             {secondaryImage && secondaryLoaded && (
               <img
                 src={secondaryImage}
                 alt={`${p.name} worn view`}
                 loading="lazy"
-                className="shop-card-secondary absolute inset-0 aspect-[4/5] h-full w-full object-cover"
+                className="lm-card-secondary aspect-[4/5]"
               />
             )}
             <span
-              className="shop-card-view"
+              className="lm-card-view"
               aria-hidden="true"
               data-testid={`overlay-view-piece-${p.id}`}
             >
@@ -141,15 +141,20 @@ export function ProductCard({
 
   return (
     <article
-      className={`product-card group flex h-full flex-col ${brand ? "text-[#3D2C29]" : "text-[#2E2622]"}`}
+      className={`product-card group flex h-full flex-col ${brand ? "text-[#3D2C29]" : "text-[#2E2622]"}${
+        secondaryImage ? " has-secondary-image" : ""
+      }`}
       data-testid={`card-product-${p.id}`}
+      onPointerEnter={() => {
+        if (secondaryImage && !secondaryLoaded) setSecondaryLoaded(true);
+      }}
     >
       <div className={`relative overflow-hidden ${brand ? "bg-[#F8F1E6]" : "bg-[#E6E4D6]"}`}>
         <Link
           href={`/products/${p.id}`}
           state={linkState}
           onClick={handleProductClick}
-          className={`relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+          className={`lm-card-media${secondaryImage ? " has-secondary-image" : ""} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
             brand ? "focus-visible:outline-[#582D40]" : "focus-visible:outline-[#4A4D32]"
           }`}
           data-testid={`link-product-${p.id}`}
@@ -158,26 +163,24 @@ export function ProductCard({
           <img
             src={p.image}
             alt={p.name}
-            className={`aspect-[4/5] w-full object-cover transition-opacity duration-500 ease-out ${
-              variant === "home" && secondaryImage
-                ? "group-hover:opacity-0 group-focus-within:opacity-0"
-                : ""
-            }`}
+            className="lm-card-primary aspect-[4/5] w-full object-cover"
           />
-          {variant === "home" && secondaryImage && (
+          {secondaryImage && secondaryLoaded && (
             <img
               src={secondaryImage}
-              alt={`Illustrative on-model styling for ${p.name}`}
-              className="absolute inset-0 aspect-[4/5] h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100"
+              alt={`${p.name} worn view`}
+              loading="lazy"
+              className="lm-card-secondary aspect-[4/5]"
             />
           )}
           {variant === "detail" && (
             <span
-              className={`absolute inset-x-0 bottom-0 hidden translate-y-full py-3 text-center text-sm transition-transform duration-500 group-hover:translate-y-0 md:block ${
-                brand ? "bg-[#F8F1E6]/95 text-[#582D40]" : "bg-[#F7F3EE]/90"
-              }`}
+              className="lm-card-view"
+              aria-hidden="true"
+              data-testid={`overlay-view-piece-${p.id}`}
             >
-              View piece
+              <span>View piece</span>
+              <ArrowUpRight size={14} strokeWidth={1.6} />
             </span>
           )}
         </Link>

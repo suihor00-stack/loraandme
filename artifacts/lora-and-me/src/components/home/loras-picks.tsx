@@ -66,21 +66,21 @@ export function LorasPicks({ products, price }: { products: Product[]; price: (p
   return <div id="loras-picks" className="home-picks picks-editorial scroll-mt-24" role="region" aria-labelledby={`picks-heading-${id}`} data-testid="section-loras-picks">
     <div className="picks-header">
       <h3 id={`picks-heading-${id}`} className="picks-title">Lora's <em>picks.</em></h3>
-      <div className="picks-controls">
-        <Link href="/shop" className="picks-shop-all" data-testid="link-shop-all">Shop all <ArrowUpRight size={14} strokeWidth={1.5}/></Link>
-        <div className="picks-arrows" aria-label="Product carousel controls">
-          <button type="button" aria-label="Previous pieces" aria-controls={`picks-rail-${id}`} disabled={!edges.previous} onClick={() => step(-1)} data-testid="button-picks-previous"><ArrowLeft size={17} strokeWidth={1.4}/></button>
-          <button type="button" aria-label="Next pieces" aria-controls={`picks-rail-${id}`} disabled={!edges.next} onClick={() => step(1)} data-testid="button-picks-next"><ArrowRight size={17} strokeWidth={1.4}/></button>
-        </div>
+      <div className="picks-arrows" aria-label="Product carousel controls">
+        <button type="button" aria-label="Previous pieces" aria-controls={`picks-rail-${id}`} disabled={!edges.previous} onClick={() => step(-1)} data-testid="button-picks-previous"><ArrowLeft size={16} strokeWidth={1.5}/></button>
+        <button type="button" aria-label="Next pieces" aria-controls={`picks-rail-${id}`} disabled={!edges.next} onClick={() => step(1)} data-testid="button-picks-next"><ArrowRight size={16} strokeWidth={1.5}/></button>
       </div>
     </div>
     <p id={`picks-help-${id}`} className="sr-only">Swipe or scroll to explore. Use the left and right arrow keys to browse, or Home and End to reach the first and last pieces.</p>
     <div ref={rail} id={`picks-rail-${id}`} className="home-product-rail picks-rail" role="list" aria-label="Lora's favourite pieces" aria-describedby={`picks-help-${id}`} tabIndex={0} onKeyDown={onKeyDown} data-testid="carousel-loras-picks">
       {products.map(product => <article key={product.id} className="picks-card" role="listitem">
-        <Link href={`/products/${product.id}`} state={createProductLinkState(LORAS_PICKS_NAV)} onClick={() => saveProductNavContext(product.id, LORAS_PICKS_NAV)} className="picks-piece" aria-label={`View ${product.name}, ${price(product)}`} data-picks-link data-testid={`card-home-product-${product.id}`}>
-          <div className="picks-image">
-            <img src={product.image} alt={product.name} loading="lazy" width="800" height="1000"/>
-            <span className="picks-view" aria-hidden="true">View piece <ArrowUpRight size={13} strokeWidth={1.5}/></span>
+        <Link href={`/products/${product.id}`} state={createProductLinkState(LORAS_PICKS_NAV)} onClick={() => saveProductNavContext(product.id, LORAS_PICKS_NAV)} className="picks-piece lm-card-trigger" aria-label={`View ${product.name}, ${price(product)}`} data-picks-link data-testid={`card-home-product-${product.id}`}>
+          <div className="picks-image lm-card-media">
+            <img src={product.image} alt={product.name} loading="lazy" width="800" height="1000" className="lm-card-primary"/>
+            <span className="lm-card-view" aria-hidden="true" data-testid={`overlay-view-piece-${product.id}`}>
+              <span>View piece</span>
+              <ArrowUpRight size={14} strokeWidth={1.6}/>
+            </span>
           </div>
           <div className="picks-meta">
             <span className="picks-name">{product.name}</span>
@@ -88,6 +88,9 @@ export function LorasPicks({ products, price }: { products: Product[]; price: (p
           </div>
         </Link>
       </article>)}
+    </div>
+    <div className="picks-footer">
+      <Link href="/shop" className="picks-shop-all" data-testid="link-shop-all">Shop all <ArrowUpRight size={14} strokeWidth={1.5}/></Link>
     </div>
   </div>;
 }

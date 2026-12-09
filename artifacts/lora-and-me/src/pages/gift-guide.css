@@ -529,36 +529,6 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  transition: transform 420ms ease-out;
-}
-
-.gift-guide-card-media:hover .gift-guide-card-img {
-  transform: scale(1.02);
-}
-
-.gift-guide-card-view {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  display: none;
-  padding: 11px 12px;
-  background-color: rgba(248, 241, 230, 0.92);
-  color: var(--gg-wine);
-  font-size: 13.5px;
-  text-align: center;
-  transform: translateY(100%);
-  transition: transform 320ms ease-out;
-}
-
-@media (min-width: 768px) {
-  .gift-guide-card-view {
-    display: block;
-  }
-
-  .gift-guide-card-media:hover .gift-guide-card-view,
-  .gift-guide-card-media:focus-visible .gift-guide-card-view {
-    transform: translateY(0);
-  }
 }
 
 .gift-guide-card-body {

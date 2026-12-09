@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Link } from "wouter";
+import { ArrowUpRight } from "lucide-react";
 import { products, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
 import type { GiftBudgetId, MarketCode } from "@/config/markets";
@@ -145,17 +146,22 @@ function GiftGuideProductCard({
         href={`/products/${product.id}`}
         state={linkState}
         onClick={() => onOpenProduct(product.id)}
-        className="gift-guide-card-media"
+        className="gift-guide-card-media lm-card-media"
         data-testid={`link-product-${product.id}`}
         aria-label={`View ${product.name}`}
       >
         <img
           src={product.image}
           alt={product.name}
-          className="gift-guide-card-img"
+          className="gift-guide-card-img lm-card-primary"
         />
-        <span className="gift-guide-card-view" aria-hidden="true">
-          View piece
+        <span
+          className="lm-card-view"
+          aria-hidden="true"
+          data-testid={`overlay-view-piece-${product.id}`}
+        >
+          <span>View piece</span>
+          <ArrowUpRight size={14} strokeWidth={1.6} />
         </span>
       </Link>
 

@@ -1848,3 +1848,17 @@ mtime_ms = 1796809121588
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/3271b1fc-da19-4171-acff-7c5e6696d95c/86962d20-397e-4d62-a5c7-864fa574316a"
 storage_version_token = "1796809387715437"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "uAbR-Nm9MPX8WdQORcdiT"
+uri = "file://generated-artifacts/loras-picks-desktop-1440.jpg"
+type = "image"
+title = "Lora's Picks — Revised Carousel Layout (Desktop 1440px)"
+description = "Homepage Lora's picks section with previous/next arrows beside the heading and Shop all centred below the carousel."
+logical_id = "42b1f771-1227-4882-9926-59d40a67c4ef"
+content_hash = "sha256:5d9c1750996a43810b8d4ee9259dafd61ab3cdc7931c8b5fb0f28c7013472493"
+size = 97809
+mtime_ms = 1796810751982
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/42b1f771-1227-4882-9926-59d40a67c4ef/4d636f9b-57f3-45e4-98f6-6b4674032594"
+storage_version_token = "1796811044496641"
+content_type = "image/jpeg"

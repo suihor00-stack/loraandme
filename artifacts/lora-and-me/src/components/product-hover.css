@@ -1,0 +1,99 @@
+/* Lora & Me — Unified Sitewide Product Card Hover & View Piece Overlay */
+
+.lm-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.lm-card-primary {
+  display: block;
+  width: 100%;
+  transform: scale(1);
+  transition: transform 400ms ease;
+  will-change: transform;
+}
+
+.lm-card-secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.lm-card-view {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 44px;
+  border-radius: 0;
+  background-color: #582D40;
+  color: #F8F1E6 !important;
+  font-family: "Satoshi", sans-serif;
+  font-size: 0.90625rem;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+}
+
+.lm-card-view span,
+.lm-card-view svg {
+  color: #F8F1E6 !important;
+}
+
+/* Reveal overlay on keyboard focus */
+.lm-card-media:focus-visible .lm-card-view,
+.lm-card-trigger:focus-visible .lm-card-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Apply hover zoom / crossfade / overlay strictly on fine-pointer hover-capable devices */
+@media (hover: hover) and (pointer: fine) {
+  .has-secondary-image .lm-card-media:hover .lm-card-secondary,
+  .has-secondary-image .lm-card-trigger:hover .lm-card-secondary {
+    opacity: 1;
+  }
+
+  .lm-card-media:not(.has-secondary-image):hover .lm-card-primary,
+  .lm-card-trigger:not(.has-secondary-image):hover .lm-card-primary {
+    transform: scale(1.04);
+  }
+
+  .lm-card-media:hover .lm-card-view,
+  .lm-card-trigger:hover .lm-card-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-card-primary,
+  .lm-card-secondary,
+  .lm-card-view {
+    transition: none;
+  }
+
+  .lm-card-media:not(.has-secondary-image):hover .lm-card-primary,
+  .lm-card-trigger:not(.has-secondary-image):hover .lm-card-primary {
+    transform: none;
+  }
+
+  .lm-card-view {
+    transform: none;
+  }
+}

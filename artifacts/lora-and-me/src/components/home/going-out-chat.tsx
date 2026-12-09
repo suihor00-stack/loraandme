@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { products, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
@@ -374,15 +375,23 @@ function Recommendation({
         href={`/products/${product.id}`}
         state={linkState}
         onClick={handleProductClick}
-        className="block"
+        className="lm-card-media"
         data-testid={`link-chat-product-${product.id}`}
       >
         <img
           src={image}
           alt={product.name}
           loading="lazy"
-          className="aspect-[4/3] w-full object-cover"
+          className="lm-card-primary aspect-[4/3] w-full object-cover"
         />
+        <span
+          className="lm-card-view"
+          aria-hidden="true"
+          data-testid={`overlay-view-piece-${product.id}`}
+        >
+          <span>View piece</span>
+          <ArrowUpRight size={14} strokeWidth={1.6} />
+        </span>
         <span className="sr-only">View {product.name}</span>
       </Link>
       <div className="p-3">
