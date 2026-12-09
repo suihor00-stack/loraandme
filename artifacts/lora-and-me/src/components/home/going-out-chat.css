@@ -1,0 +1,247 @@
+/* Lora & Me — Homepage "Where are you going today?" iMessage-inspired chat refinement */
+
+.home-chat-thread {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px;
+}
+
+.home-chat-incoming-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 92%;
+}
+
+@media (min-width: 640px) {
+  .home-chat-incoming-row {
+    max-width: 85%;
+  }
+}
+
+.home-chat-avatar-wrap {
+  display: block;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #F8F1E6;
+}
+
+@media (min-width: 768px) {
+  .home-chat-avatar-wrap {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+.home-chat-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.home-chat-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Message bubbles */
+.home-chat-msg {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 20px;
+  font-family: "Satoshi", sans-serif;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.48;
+  animation: home-chat-msg-in 200ms ease-out both;
+}
+
+@media (min-width: 640px) {
+  .home-chat-msg {
+    font-size: 17.5px;
+  }
+}
+
+.home-chat-msg-in {
+  background-color: #F8F1E6;
+  color: #3D2C29;
+}
+
+.home-chat-msg-in.has-tail {
+  border-bottom-left-radius: 6px;
+}
+
+.home-chat-msg-out {
+  align-self: flex-end;
+  max-width: 85%;
+  background-color: #F7EBC0;
+  color: #582D40;
+  font-weight: 500;
+}
+
+.home-chat-msg-out.has-tail {
+  border-bottom-right-radius: 6px;
+}
+
+/* Subtle curved iMessage-inspired tails */
+.home-chat-tail {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 18px;
+  pointer-events: none;
+  display: block;
+}
+
+.home-chat-tail-in {
+  left: -6px;
+  color: #F8F1E6;
+}
+
+.home-chat-tail-out {
+  right: -6px;
+  color: #F7EBC0;
+}
+
+/* Quick reply row */
+.home-chat-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-self: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+  max-width: 100%;
+  animation: home-chat-msg-in 200ms ease-out both;
+}
+
+.home-chat-quick-reply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 9999px;
+  background-color: #F7EBC0;
+  color: #582D40;
+  font-family: "Satoshi", sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 180ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 640px) {
+  .home-chat-quick-reply {
+    font-size: 16px;
+  }
+}
+
+.home-chat-quick-reply:hover {
+  background-color: #FBF2D8;
+}
+
+.home-chat-quick-reply:focus-visible {
+  outline: 2px solid #F8F1E6;
+  outline-offset: 3px;
+}
+
+/* Gift link inside Lora's reply bubble */
+.home-chat-gift-link {
+  color: #582D40;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(88, 45, 64, 0.45);
+  transition: text-decoration-color 160ms ease-out;
+}
+
+.home-chat-gift-link:hover {
+  text-decoration-color: #582D40;
+}
+
+.home-chat-gift-link:focus-visible {
+  outline: 1.5px solid #582D40;
+  outline-offset: 2px;
+}
+
+/* Recommendations + subtle reset action */
+.home-chat-reply-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.home-chat-reset-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 2px;
+}
+
+.home-chat-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: rgba(248, 241, 230, 0.8);
+  font-family: "Satoshi", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(248, 241, 230, 0.4);
+  cursor: pointer;
+  transition: color 160ms ease-out, text-decoration-color 160ms ease-out;
+}
+
+.home-chat-reset-btn:hover {
+  color: #F7EBC0;
+  text-decoration-color: #F7EBC0;
+}
+
+.home-chat-reset-btn:focus-visible {
+  outline: 2px solid #F8F1E6;
+  outline-offset: 3px;
+}
+
+@keyframes home-chat-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-chat-msg,
+  .home-chat-quick-replies {
+    animation: none;
+  }
+
+  .home-chat-quick-reply,
+  .home-chat-gift-link,
+  .home-chat-reset-btn {
+    transition: none;
+  }
+}

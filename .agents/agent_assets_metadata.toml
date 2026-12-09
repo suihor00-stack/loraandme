@@ -1736,3 +1736,31 @@ mtime_ms = 1796802315250
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cea7fa0b-fc1f-4600-98a5-7d6c799614d5/e2d6a659-40e0-47b8-8c53-af3d73f5f661"
 storage_version_token = "1796802355140333"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "ibVPAdxTu1UnGGd8JjA35"
+uri = "file://generated-artifacts/home-chat-desktop-1440.jpg"
+type = "image"
+title = "Homepage Lora Chat — Desktop (1440px)"
+description = "Refined iMessage-inspired chat section on Deep Wine with circular cameo avatar, grouped Warm Ivory bubbles, curved bottom-left tail, and right-aligned Soft Butter Yellow quick replies."
+logical_id = "81c8c39b-1759-4ced-9b34-cb9c033d4e59"
+content_hash = "sha256:c557d4b0d3add012252cdbba0c9259ea3722f05c4d61d87966f50a8e7f7685a8"
+size = 97709
+mtime_ms = 1796803508354
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/81c8c39b-1759-4ced-9b34-cb9c033d4e59/ecc53796-8a37-4270-adf6-95f163d3419b"
+storage_version_token = "1796803780610769"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "smvFOw6JeTlTxOxvn4Kz8"
+uri = "file://generated-artifacts/home-chat-mobile-390.jpg"
+type = "image"
+title = "Homepage Lora Chat — Mobile (390px)"
+description = "Mobile layout showing 46px circular avatar, grouped opening bubbles, and naturally wrapped quick-reply options with zero horizontal overflow."
+logical_id = "47929d76-3dcf-4964-a8a3-8cc786ab18de"
+content_hash = "sha256:88f794c4fafbd84ffdf7cf8d289e396f379e8477e5a84d7311fc47f2bf0af193"
+size = 41017
+mtime_ms = 1796803510386
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/47929d76-3dcf-4964-a8a3-8cc786ab18de/3b039504-fa69-4727-a12d-26368a3b60ac"
+storage_version_token = "1796803781945581"
+content_type = "image/jpeg"
