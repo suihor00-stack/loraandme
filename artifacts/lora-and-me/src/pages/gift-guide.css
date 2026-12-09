@@ -190,7 +190,7 @@
 }
 
 .gift-guide-message-fade {
-  animation: gift-guide-fade-in 225ms ease-out both;
+  animation: gift-guide-fade-in 190ms ease-out both;
 }
 
 @keyframes gift-guide-fade-in {
@@ -252,13 +252,23 @@
   line-height: 1.3;
   text-align: left;
   cursor: pointer;
-  transition: background-color 180ms ease-out, color 180ms ease-out;
+  transition: color 200ms ease-out, background-color 200ms ease-out;
   -webkit-tap-highlight-color: transparent;
+}
+
+.gift-guide-question-group[data-has-selection="true"] .gift-guide-option[aria-pressed="false"] {
+  color: rgba(61, 44, 41, 0.70);
 }
 
 .gift-guide-option:hover,
 .gift-guide-option.is-preview-hover {
   background-color: rgba(247, 235, 192, 0.36);
+  color: var(--gg-wine);
+}
+
+.gift-guide-question-group[data-has-selection="true"] .gift-guide-option[aria-pressed="false"]:hover,
+.gift-guide-question-group[data-has-selection="true"] .gift-guide-option[aria-pressed="false"].is-preview-hover {
+  color: var(--gg-wine);
 }
 
 .gift-guide-option[aria-pressed="true"] {
@@ -367,6 +377,37 @@
 
 .gift-guide-start-over-row {
   margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gift-guide-see-picks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--gg-wine);
+  font-family: "Satoshi", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 180ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-guide-see-picks:hover {
+  opacity: 0.76;
+}
+
+.gift-guide-see-picks:focus-visible {
+  outline: 1.5px solid var(--gg-wine);
+  outline-offset: 3px;
 }
 
 .gift-guide-start-over {
@@ -402,6 +443,7 @@
 .gift-guide-recs {
   padding-top: clamp(36px, 3.2vw, 48px);
   padding-bottom: clamp(44px, 4.8vw, 68px);
+  scroll-margin-top: 104px;
 }
 
 .gift-guide-recs-heading {
@@ -409,6 +451,15 @@
   color: var(--gg-wine);
   font-weight: 400;
   line-height: 1.1;
+}
+
+.gift-guide-recs-heading:focus {
+  outline: none;
+}
+
+.gift-guide-recs-heading:focus-visible {
+  outline: 1.5px solid var(--gg-wine);
+  outline-offset: 4px;
 }
 
 .gift-guide-recs-heading-sans {
@@ -438,6 +489,12 @@
   font-size: clamp(0.95rem, 0.92rem + 0.14vw, 1.03125rem);
   line-height: 1.6;
   color: rgba(61, 44, 41, 0.84);
+}
+
+.gift-guide-response-sep,
+.gift-guide-response-count {
+  color: rgba(61, 44, 41, 0.68);
+  font-size: 0.92em;
 }
 
 .gift-guide-grid {
@@ -728,12 +785,17 @@
     max-width: 320px;
     font-size: 23px;
   }
+
+  .gift-guide-see-picks {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .gift-guide-expression,
   .gift-guide-option,
   .gift-guide-start-over,
+  .gift-guide-see-picks,
   .gift-guide-handwritten-underline,
   .gift-guide-card-img,
   .gift-guide-card-view,

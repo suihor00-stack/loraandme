@@ -1694,3 +1694,45 @@ mtime_ms = 1796801405314
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cb67fe6c-1f19-45c1-a217-6d2eecc5c663/352f17e5-ae8f-48ad-a8da-8c684937123c"
 storage_version_token = "1796801461924878"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "be1rFcPbBttjQLoCB8MAN"
+uri = "file://generated-artifacts/gift-guide-polish-p2-desktop-1440.jpg"
+type = "image"
+title = "Gift Guide Final Polish Part 02 — Desktop (1440px)"
+description = "Initial state with Listening portrait, greeting, and Picked with love. continuity row with live piece count."
+logical_id = "f8891f4f-760e-46d0-89be-9840faa580eb"
+content_hash = "sha256:2bc4e80459bf399a13f2b478464468f4d20bd583772dd0a7b8c418ce2a3c83a9"
+size = 73742
+mtime_ms = 1796801892706
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/f8891f4f-760e-46d0-89be-9840faa580eb/044756cd-55de-4a1d-8da2-c4b5c7f0c64e"
+storage_version_token = "1796802352552983"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "-oppDfNwL5jrvjpwOJMQR"
+uri = "file://generated-artifacts/gift-guide-polish-p2-selected-1440.jpg"
+type = "image"
+title = "Gift Guide Final Polish Part 02 — Selected State (1440px)"
+description = "Combined My bestie + No occasion reaction (Delighted), dimmed unselected options within answered groups, hover restore on Birthday, and updated recommendation count."
+logical_id = "d0267029-881b-4cf0-98e9-7e149eda2520"
+content_hash = "sha256:12d2eafb9bd271de6ff771e5739d5ea52e9ee9e02608e3c44f0286720ecdabf0"
+size = 72429
+mtime_ms = 1796801895094
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/d0267029-881b-4cf0-98e9-7e149eda2520/9a8bdffc-469b-4842-9b3a-bb11713c16fd"
+storage_version_token = "1796802353838824"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "8v4nZtOl3v13tjqiNFwZn"
+uri = "file://generated-artifacts/gift-guide-polish-p2-mobile-390.jpg"
+type = "image"
+title = "Gift Guide Final Polish Part 02 — Mobile (390px)"
+description = "Mobile layout showing Start over alongside See my picks · 6 ↓ with zero horizontal overflow."
+logical_id = "cea7fa0b-fc1f-4600-98a5-7d6c799614d5"
+content_hash = "sha256:00c6f885180947b00b2856578fa37471434016176872f81d48e28f105bcf8d29"
+size = 44019
+mtime_ms = 1796802315250
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cea7fa0b-fc1f-4600-98a5-7d6c799614d5/e2d6a659-40e0-47b8-8c53-af3d73f5f661"
+storage_version_token = "1796802355140333"
+content_type = "image/jpeg"

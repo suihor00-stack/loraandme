@@ -15,9 +15,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { GiftGuideCharacter } from "@/components/gift-guide-character";
 import {
   createGiftInteraction,
-  getGiftReaction,
+  getRecommendationSummary,
   giftInteractionReducer,
-  type InteractionKind,
+  resolveGiftReactionFromSelections,
 } from "@/lib/gift-guide-interaction";
 import "./gift-guide.css";
 
@@ -25,11 +25,10 @@ function getDevPreviewState(): {
   recipient: GiftRecipient | null;
   occasion: GiftOccasion | null;
   budget: GiftBudgetId | null;
-  lastInteraction: InteractionKind | null;
   hoverOption: string | null;
 } {
   if (!import.meta.env.DEV || typeof window === "undefined") {
-    return { recipient: null, occasion: null, budget: null, lastInteraction: null, hoverOption: null };
+    return { recipient: null, occasion: null, budget: null, hoverOption: null };
   }
   const mode = new URLSearchParams(window.location.search).get("__giftPreview");
   if (mode === "recipient") {
@@ -37,7 +36,6 @@ function getDevPreviewState(): {
       recipient: "Myself",
       occasion: null,
       budget: null,
-      lastInteraction: "recipient",
       hoverOption: null,
     };
   }
@@ -46,7 +44,6 @@ function getDevPreviewState(): {
       recipient: "My bestie",
       occasion: "No occasion. Just because.",
       budget: "under-100",
-      lastInteraction: "occasion",
       hoverOption: "Birthday",
     };
   }
@@ -55,11 +52,10 @@ function getDevPreviewState(): {
       recipient: "My partner",
       occasion: "Anniversary",
       budget: "above-200",
-      lastInteraction: "budget",
       hoverOption: null,
     };
   }
-  return { recipient: null, occasion: null, budget: null, lastInteraction: null, hoverOption: null };
+  return { recipient: null, occasion: null, budget: null, hoverOption: null };
 }
 
 function HandwrittenUnderline() {
@@ -188,11 +184,13 @@ export default function GiftGuide() {
   const [interaction, dispatch] = useReducer(
     giftInteractionReducer,
     devPreview,
-    (initial) => createGiftInteraction(initial, initial.lastInteraction),
+    (initial) => createGiftInteraction(initial),
   );
   const { recipient, occasion, budget } = interaction;
   const [budgetClearedNotice, setBudgetClearedNotice] = useState<string | null>(null);
   const previousRegionRef = useRef<MarketCode>(bag.region);
+  const recsSectionRef = useRef<HTMLElement>(null);
+  const recsHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     document.title = "Gift Guide | Lora & Me";
@@ -238,7 +236,28 @@ export default function GiftGuide() {
 
   const hasSelection = recipient !== null || occasion !== null || budget !== null;
 
-  const reaction = getGiftReaction(interaction, recommendation.state === "no_budget_match");
+  const reaction = resolveGiftReactionFromSelections(
+    interaction,
+    recommendation.state,
+    bag.market.displayName,
+  );
+
+  const recommendationSummary = getRecommendationSummary({
+    state: recommendation.state,
+    count: recommendation.items.length,
+    fallbackMessage: recommendation.loraMessage,
+  });
+
+  const scrollToRecommendations = () => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    recsSectionRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+    recsHeadingRef.current?.focus({ preventScroll: true });
+  };
 
   const selectRecipient = (option: GiftRecipient) => {
     dispatch({ type: "recipient", value: option });
@@ -294,7 +313,12 @@ export default function GiftGuide() {
               <div className="gift-guide-selection-col">
                 <div className="gift-guide-questions">
                   {/* Question 1 */}
-                  <div className="gift-guide-question-group" role="group" aria-labelledby="gg-q1">
+                  <div
+                    className="gift-guide-question-group"
+                    role="group"
+                    aria-labelledby="gg-q1"
+                    data-has-selection={recipient !== null ? "true" : "false"}
+                  >
                     <p id="gg-q1" className="gift-guide-question-label">
                       Who are we shopping for?
                     </p>
@@ -324,7 +348,12 @@ export default function GiftGuide() {
                   </div>
 
                   {/* Question 2 */}
-                  <div className="gift-guide-question-group" role="group" aria-labelledby="gg-q2">
+                  <div
+                    className="gift-guide-question-group"
+                    role="group"
+                    aria-labelledby="gg-q2"
+                    data-has-selection={occasion !== null ? "true" : "false"}
+                  >
                     <p id="gg-q2" className="gift-guide-question-label">
                       What&apos;s the occasion?
                     </p>
@@ -369,7 +398,12 @@ export default function GiftGuide() {
                   </div>
 
                   {/* Question 3 */}
-                  <div className="gift-guide-question-group" role="group" aria-labelledby="gg-q3">
+                  <div
+                    className="gift-guide-question-group"
+                    role="group"
+                    aria-labelledby="gg-q3"
+                    data-has-selection={budget !== null ? "true" : "false"}
+                  >
                     <p id="gg-q3" className="gift-guide-question-label">
                       What&apos;s your budget?
                     </p>
@@ -417,6 +451,17 @@ export default function GiftGuide() {
                   >
                     Start over
                   </button>
+                  {recommendation.items.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={scrollToRecommendations}
+                      data-testid="button-see-my-picks"
+                      className="gift-guide-see-picks"
+                    >
+                      <span>See my picks · {recommendation.items.length}</span>
+                      <span aria-hidden="true"> ↓</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -425,23 +470,43 @@ export default function GiftGuide() {
 
         {/* 3. Recommendation Section (No repeated avatar) */}
         <section
+          id="gift-guide-recs"
+          ref={recsSectionRef}
           className="gift-guide-recs"
           aria-labelledby="gift-guide-recs-heading"
           data-recommendation-state={recommendation.state}
         >
           <div className="gift-guide-wide">
-            <h2 id="gift-guide-recs-heading" className="gift-guide-recs-heading">
+            <h2
+              id="gift-guide-recs-heading"
+              ref={recsHeadingRef}
+              tabIndex={-1}
+              className="gift-guide-recs-heading"
+            >
               <span className="gift-guide-recs-heading-sans">Picked with</span>
               <span className="gift-guide-recs-heading-serif">love.</span>
             </h2>
 
             <div className="gift-guide-response-row" aria-live="polite">
               <p
-                key={recommendation.loraMessage}
+                key={`${recommendationSummary.message}|${recommendationSummary.countLabel ?? ""}`}
                 className="gift-guide-response-text gift-guide-message-fade"
                 data-testid="gift-lora-response-message"
               >
-                {recommendation.loraMessage}
+                <span>{recommendationSummary.message}</span>
+                {recommendationSummary.countLabel && (
+                  <>
+                    <span className="gift-guide-response-sep" aria-hidden="true">
+                      {" · "}
+                    </span>
+                    <span
+                      className="gift-guide-response-count"
+                      data-testid="gift-recommendation-count"
+                    >
+                      {recommendationSummary.countLabel}
+                    </span>
+                  </>
+                )}
               </p>
             </div>
 

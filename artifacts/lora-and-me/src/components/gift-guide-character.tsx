@@ -5,23 +5,42 @@ const expressions = Object.keys(GIFT_PORTRAITS) as GiftExpression[];
 
 export function GiftGuideCharacter({ reaction }: { reaction: GiftReaction }) {
   const images = useRef<Partial<Record<GiftExpression, HTMLImageElement>>>({});
+  const requestIdRef = useRef(0);
   const [displayed, setDisplayed] = useState(reaction);
 
   useEffect(() => {
-    let cancelled = false;
-    const image = images.current[reaction.expression];
-    const showReaction = () => {
-      if (!cancelled) setDisplayed(reaction);
+    const requestId = ++requestIdRef.current;
+
+    const commit = () => {
+      if (requestIdRef.current !== requestId) return;
+      setDisplayed((prev) =>
+        prev.expression === reaction.expression && prev.message === reaction.message
+          ? prev
+          : reaction,
+      );
     };
-    // All four real images preload on mount. Keep the previous image and speech
-    // visible until the next image has decoded, including during rapid choices.
-    if (image?.complete && image.naturalWidth > 0) showReaction();
-    else if (image) void image.decode().then(showReaction).catch(() => {
-      // A failed asset remains a visible browser image error, not a substitute.
-      showReaction();
-    });
-    return () => { cancelled = true; };
-  }, [reaction.expression, reaction.message]);
+
+    // If the mapped expression is unchanged, update only the response text immediately.
+    if (displayed.expression === reaction.expression) {
+      commit();
+      return;
+    }
+
+    const image = images.current[reaction.expression];
+    // All four real images preload on mount without blocking initial paint.
+    // Ensure the incoming portrait is decoded before switching, and guard against
+    // stale resolutions during rapid selection changes.
+    if (image?.complete && image.naturalWidth > 0) {
+      commit();
+    } else if (image) {
+      void image.decode().then(commit).catch(() => {
+        // Keep browser image error visible rather than substituting artwork.
+        commit();
+      });
+    } else {
+      commit();
+    }
+  }, [reaction.expression, reaction.message, displayed.expression]);
 
   return (
     <div className="gift-guide-character-col">
