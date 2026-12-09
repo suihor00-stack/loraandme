@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { products } from "@/data/products";
+import { Link } from "wouter";
+import { products, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
 import type { GiftBudgetId, MarketCode } from "@/config/markets";
 import {
@@ -9,7 +10,6 @@ import {
   type GiftRecipient,
 } from "@/config/gift-guide-metadata";
 import { computeGiftRecommendations } from "@/lib/gift-recommendations";
-import { ProductCard } from "@/components/product-card";
 import { SiteHeader, BagPanel } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./gift-guide.css";
@@ -124,6 +124,78 @@ function HandwrittenArrow() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+function GiftGuideProductCard({
+  product,
+  price,
+  loraNote,
+  onAdd,
+}: {
+  product: Product;
+  price: string;
+  loraNote: string;
+  onAdd: () => void;
+}) {
+  const [added, setAdded] = useState(false);
+
+  const handleAdd = () => {
+    onAdd();
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 2400);
+  };
+
+  return (
+    <article className="gift-guide-card" data-testid={`card-product-${product.id}`}>
+      <Link
+        href={`/products/${product.id}`}
+        className="gift-guide-card-media"
+        data-testid={`link-product-${product.id}`}
+        aria-label={`View ${product.name}`}
+      >
+        <img
+          src={product.image}
+          alt={product.name}
+          className="gift-guide-card-img"
+        />
+        <span className="gift-guide-card-view" aria-hidden="true">
+          View piece
+        </span>
+      </Link>
+
+      <div className="gift-guide-card-body">
+        <div className="gift-guide-card-header">
+          <h3 className="gift-guide-card-title">
+            <Link href={`/products/${product.id}`}>{product.name}</Link>
+          </h3>
+          <span className="gift-guide-card-price" data-testid={`text-price-${product.id}`}>
+            {price}
+          </span>
+        </div>
+
+        <p className="gift-guide-card-note">{loraNote}</p>
+
+        <div className="gift-guide-card-actions">
+          <button
+            type="button"
+            onClick={handleAdd}
+            aria-label={`Add ${product.name} to bag`}
+            data-testid={`button-add-${product.id}`}
+            className={`gift-guide-card-add${added ? " is-added" : ""}`}
+          >
+            {added ? "Added" : "Add to bag"}
+          </button>
+          <p
+            role="status"
+            aria-live="polite"
+            className={`gift-guide-card-status${added ? " is-visible" : ""}`}
+          >
+            {added ? "Good choice. I wear this one too." : ""}
+          </p>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -280,9 +352,11 @@ export default function GiftGuide() {
                   aria-live="polite"
                   data-testid="gift-lora-intro-message"
                 >
-                  {personalMessageLines.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
+                  <span key={personalMessageLines.join("|")} className="gift-guide-message-fade">
+                    {personalMessageLines.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </span>
                 </p>
               </div>
 
@@ -437,7 +511,11 @@ export default function GiftGuide() {
             </h2>
 
             <div className="gift-guide-response-row" aria-live="polite">
-              <p className="gift-guide-response-text" data-testid="gift-lora-response-message">
+              <p
+                key={recommendation.loraMessage}
+                className="gift-guide-response-text gift-guide-message-fade"
+                data-testid="gift-lora-response-message"
+              >
                 {recommendation.loraMessage}
               </p>
             </div>
@@ -445,14 +523,13 @@ export default function GiftGuide() {
             {recommendation.items.length > 0 ? (
               <div className="gift-guide-grid">
                 {recommendation.items.map(({ product, price, loraNote }) => (
-                  <div key={product.id} className="gift-guide-card-cell">
-                    <ProductCard
-                      p={product}
-                      price={price.formatted}
-                      onAdd={() => bag.add(product.id)}
-                    />
-                    <p className="gift-guide-card-note">{loraNote}</p>
-                  </div>
+                  <GiftGuideProductCard
+                    key={product.id}
+                    product={product}
+                    price={price.formatted}
+                    loraNote={loraNote}
+                    onAdd={() => bag.add(product.id)}
+                  />
                 ))}
               </div>
             ) : recommendation.state === "no_budget_match" ? (

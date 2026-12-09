@@ -1540,3 +1540,59 @@ mtime_ms = 1796795886430
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/8d835eca-2c74-4bbb-bd4b-1bd3ab108d70/57987cc7-4cd2-4e5c-8751-815ba48ae3c5"
 storage_version_token = "1796795912747049"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "7TnVWWVuBzJXXXEHKFHrL"
+uri = "file://screenshots/gift-guide-p3-desktop-full-1440.jpg"
+type = "image"
+title = "1. Final Full-Page Desktop Gift Guide (1440px)"
+description = "Complete refined Gift Guide with asymmetric Lora portrait split, handwritten selection underlines, tightened Picked with love. rhythm, simplified olive-free product cards with direct Lora notes, and emotional closing."
+logical_id = "82d0961f-9904-4ca3-b9d1-d9b6754e0380"
+content_hash = "sha256:7e90bcc5d899a2d889f534bf46bfe2ce179a13b4faf56a9f184ecb5360c88e3e"
+size = 302894
+mtime_ms = 1796796186239
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/82d0961f-9904-4ca3-b9d1-d9b6754e0380/5707159c-2901-44d1-883e-71a6ebe34ead"
+storage_version_token = "1796796211157037"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "gtoCrGdYX9jEi1Q_IoADr"
+uri = "file://screenshots/gift-guide-p3-desktop-1536.jpg"
+type = "image"
+title = "2. Desktop Default State (1536px)"
+description = "Clean initial state at 1536px with default Lora portrait message and unselected borderless options."
+logical_id = "ddb3c9c8-ebe6-4f8f-a89b-0b182d60c71e"
+content_hash = "sha256:9cd6a1c5daf1b5b0c990e0049a81c3a3e82bd4628e692b80ce07cc4d16f6d531"
+size = 70991
+mtime_ms = 1796796121422
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/ddb3c9c8-ebe6-4f8f-a89b-0b182d60c71e/66e6a66e-55f7-4e61-8ddc-5933cbebde6d"
+storage_version_token = "1796796212482656"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "s_VZpimCKFOHCAABh6Oi8"
+uri = "file://screenshots/gift-guide-p3-desktop-1920.jpg"
+type = "image"
+title = "3. Wide Desktop Check (1920px)"
+description = "Balanced editorial proportions at 1920px with handwritten underlines and subtle hover tint."
+logical_id = "1db18c67-361a-4e63-a180-8fcb3700bc36"
+content_hash = "sha256:35992f1332455aced1cdcf4df80e9d0e641c4800c7e9eb45ed81d231f89c4b50"
+size = 83509
+mtime_ms = 1796796123690
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/1db18c67-361a-4e63-a180-8fcb3700bc36/fef2cf32-dc6c-417a-a05d-c68e0cf8afc6"
+storage_version_token = "1796796213839990"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "4ytqxXWe0dyhlntNpaVm0"
+uri = "file://screenshots/gift-guide-p3-mobile-full-390.jpg"
+type = "image"
+title = "4. Final Full-Page Mobile Gift Guide (390px — also verified at 375px & 430px)"
+description = "Complete mobile Gift Guide with natural vertical flow, simplified 2-column product cards, direct Lora notes, and zero horizontal overflow."
+logical_id = "d07e2c7b-c3c8-4440-abf9-4b36bec0b6c0"
+content_hash = "sha256:aaf1b19d0736f5270d498b3fd518ec404294bd115a4403a8ee28a96f1fd9b1ae"
+size = 144616
+mtime_ms = 1796796188075
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/d07e2c7b-c3c8-4440-abf9-4b36bec0b6c0/00a10514-73e2-4149-b159-ca69001598a3"
+storage_version_token = "1796796215150759"
+content_type = "image/jpeg"

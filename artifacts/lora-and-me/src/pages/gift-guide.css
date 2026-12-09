@@ -77,7 +77,7 @@
 
 .gift-guide-experience {
   padding-top: clamp(4px, 0.8vw, 8px);
-  padding-bottom: clamp(36px, 4.4vw, 56px);
+  padding-bottom: clamp(22px, 2.8vw, 34px);
 }
 
 .gift-guide-split {
@@ -118,6 +118,19 @@
 
 .gift-guide-character-copy span {
   display: block;
+}
+
+.gift-guide-message-fade {
+  animation: gift-guide-fade-in 200ms ease-out both;
+}
+
+@keyframes gift-guide-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .gift-guide-selection-col {
@@ -340,8 +353,8 @@
 /* ── 4. Recommendation Section ─────────────────────────────────────────── */
 
 .gift-guide-recs {
-  padding-top: clamp(8px, 1.4vw, 16px);
-  padding-bottom: clamp(48px, 5vw, 72px);
+  padding-top: clamp(4px, 0.8vw, 10px);
+  padding-bottom: clamp(44px, 4.8vw, 68px);
 }
 
 .gift-guide-recs-heading {
@@ -381,25 +394,164 @@
 }
 
 .gift-guide-grid {
-  margin-top: clamp(26px, 3vw, 38px);
+  margin-top: clamp(24px, 2.8vw, 34px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 16px;
   row-gap: 36px;
 }
 
-.gift-guide-card-cell {
+.gift-guide-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
+  color: var(--gg-espresso);
+}
+
+.gift-guide-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: #EFE6D8;
+}
+
+.gift-guide-card-media:focus-visible {
+  outline: 2px solid var(--gg-wine);
+  outline-offset: 2px;
+}
+
+.gift-guide-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 420ms ease-out;
+}
+
+.gift-guide-card-media:hover .gift-guide-card-img {
+  transform: scale(1.02);
+}
+
+.gift-guide-card-view {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: none;
+  padding: 11px 12px;
+  background-color: rgba(248, 241, 230, 0.92);
+  color: var(--gg-wine);
+  font-size: 13.5px;
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform 320ms ease-out;
+}
+
+@media (min-width: 768px) {
+  .gift-guide-card-view {
+    display: block;
+  }
+
+  .gift-guide-card-media:hover .gift-guide-card-view,
+  .gift-guide-card-media:focus-visible .gift-guide-card-view {
+    transform: translateY(0);
+  }
+}
+
+.gift-guide-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding-top: 14px;
+}
+
+.gift-guide-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gift-guide-card-title {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(0.95rem, 0.9rem + 0.22vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--gg-espresso);
+}
+
+.gift-guide-card-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+
+.gift-guide-card-title a:hover {
+  color: var(--gg-wine);
+}
+
+.gift-guide-card-price {
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(61, 44, 41, 0.88);
 }
 
 .gift-guide-card-note {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-family: "Satoshi", sans-serif;
-  font-size: 13px;
-  font-style: italic;
-  line-height: 1.5;
-  color: rgba(88, 45, 64, 0.76);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(88, 45, 64, 0.78);
+}
+
+.gift-guide-card-actions {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.gift-guide-card-add {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(88, 45, 64, 0.28);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--gg-wine);
+  font-family: "Satoshi", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
+}
+
+.gift-guide-card-add:hover {
+  border-color: var(--gg-wine);
+  background-color: rgba(247, 235, 192, 0.45);
+}
+
+.gift-guide-card-add.is-added {
+  border-color: var(--gg-wine);
+  background-color: var(--gg-wine);
+  color: var(--gg-ivory);
+}
+
+.gift-guide-card-add:focus-visible {
+  outline: 2px solid var(--gg-wine);
+  outline-offset: 2px;
+}
+
+.gift-guide-card-status {
+  margin: 6px 0 0;
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--gg-wine);
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.gift-guide-card-status.is-visible {
+  opacity: 1;
 }
 
 .gift-guide-empty {
@@ -523,7 +675,15 @@
 @media (prefers-reduced-motion: reduce) {
   .gift-guide-option,
   .gift-guide-start-over,
-  .gift-guide-handwritten-underline {
+  .gift-guide-handwritten-underline,
+  .gift-guide-card-img,
+  .gift-guide-card-view,
+  .gift-guide-card-add,
+  .gift-guide-card-status {
     transition: none;
+  }
+
+  .gift-guide-message-fade {
+    animation: none;
   }
 }
