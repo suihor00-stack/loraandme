@@ -50,8 +50,22 @@ export interface GiftGuideSnapshot {
   shouldRestoreScroll: boolean;
 }
 
+export type ShopSortOption = "featured" | "price-asc" | "price-desc";
+
+export interface ShopStateSnapshot {
+  category: string;
+  priceRange: string | null;
+  materials: string[];
+  sort: ShopSortOption;
+  query: string;
+  market: MarketCode;
+  scrollY: number;
+  shouldRestoreScroll: boolean;
+}
+
 const PRODUCT_NAV_STORAGE_KEY = "lora-me:product-nav-context";
 const GIFT_GUIDE_SNAPSHOT_KEY = "lora-me:gift-guide-snapshot";
+const SHOP_SNAPSHOT_KEY = "lora-me:shop-state-snapshot";
 
 const ALLOWED_STATIC_PATHS = new Set(["/", "/shop", "/gift-guide"]);
 
@@ -250,6 +264,72 @@ export function clearGiftGuideSnapshot(): void {
   if (typeof window === "undefined") return;
   try {
     window.sessionStorage.removeItem(GIFT_GUIDE_SNAPSHOT_KEY);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+const VALID_SHOP_SORTS: ReadonlySet<string> = new Set([
+  "featured",
+  "price-asc",
+  "price-desc",
+]);
+
+export function saveShopStateSnapshot(snapshot: ShopStateSnapshot): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(SHOP_SNAPSHOT_KEY, JSON.stringify(snapshot));
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export function readShopStateSnapshot(): ShopStateSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(SHOP_SNAPSHOT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object") return null;
+
+    const category = typeof parsed.category === "string" ? parsed.category : "all";
+    const priceRange = typeof parsed.priceRange === "string" ? parsed.priceRange : null;
+    const materials = Array.isArray(parsed.materials)
+      ? parsed.materials.filter((item): item is string => typeof item === "string")
+      : [];
+    const sort =
+      typeof parsed.sort === "string" && VALID_SHOP_SORTS.has(parsed.sort)
+        ? (parsed.sort as ShopSortOption)
+        : "featured";
+    const query = typeof parsed.query === "string" ? parsed.query : "";
+    const market =
+      typeof parsed.market === "string" && VALID_MARKETS.has(parsed.market)
+        ? (parsed.market as MarketCode)
+        : "MY";
+    const scrollY =
+      typeof parsed.scrollY === "number" && Number.isFinite(parsed.scrollY) && parsed.scrollY >= 0
+        ? parsed.scrollY
+        : 0;
+
+    return {
+      category,
+      priceRange,
+      materials,
+      sort,
+      query,
+      market,
+      scrollY,
+      shouldRestoreScroll: parsed.shouldRestoreScroll === true,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearShopStateSnapshot(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(SHOP_SNAPSHOT_KEY);
   } catch {
     // Ignore storage failures.
   }

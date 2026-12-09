@@ -1820,3 +1820,31 @@ mtime_ms = 1796808109903
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/e610ba50-5eeb-436d-822b-ac449cb7d860/6283d4e4-cf04-409d-bada-b3bad7f5eda4"
 storage_version_token = "1796808607759190"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "oO2OaFetonAWKC5dkro0H"
+uri = "file://generated-artifacts/shop-all-desktop-1440.jpg"
+type = "image"
+title = "Shop All — Desktop (1440px)"
+description = "Refined editorial Shop All collection on Warm Ivory with Deep Wine Pieces for every day. heading, handwritten-underlined borderless category nav, compact Filter & Sort toolbar, and 4-column product grid."
+logical_id = "ea7597df-9c2f-4e18-ac16-3a06da9b042a"
+content_hash = "sha256:c0e705c9a6598374f0e5996db76ea45d7de55c5e0c625d61bfbac3689a0be43a"
+size = 288112
+mtime_ms = 1796809119876
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/ea7597df-9c2f-4e18-ac16-3a06da9b042a/9eb8e78f-1936-441a-ba44-0d06bbae1cbc"
+storage_version_token = "1796809386370036"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "wpL-f5MSEjNy4GTf8VyHN"
+uri = "file://generated-artifacts/shop-all-mobile-390.jpg"
+type = "image"
+title = "Shop All — Mobile (390px)"
+description = "Mobile 390px Shop All layout with compact editorial opening, naturally wrapped category navigation, accessible Filter & Sort controls, and 2-column product grid with zero horizontal overflow."
+logical_id = "3271b1fc-da19-4171-acff-7c5e6696d95c"
+content_hash = "sha256:ad058cffa5a8f4016d8679340710d9bf434cf9b5684dd5f7b72149c121040d56"
+size = 137718
+mtime_ms = 1796809121588
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/3271b1fc-da19-4171-acff-7c5e6696d95c/86962d20-397e-4d62-a5c7-864fa574316a"
+storage_version_token = "1796809387715437"
+content_type = "image/jpeg"

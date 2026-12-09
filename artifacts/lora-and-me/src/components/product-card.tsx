@@ -50,23 +50,83 @@ export function ProductCard({
   secondaryImage,
   palette = "default",
   navContext,
+  onNavigate,
 }: {
   p: Product;
   price: string;
-  onAdd: () => void;
-  variant?: "detail" | "home";
+  onAdd?: () => void;
+  variant?: "detail" | "home" | "collection";
   secondaryImage?: string;
   palette?: "default" | "brand";
   navContext?: ProductNavContextInput;
+  onNavigate?: () => void;
 }) {
   const [added, setAdded] = useState(false);
   const [noteExpanded, setNoteExpanded] = useState(false);
+  const [secondaryLoaded, setSecondaryLoaded] = useState(false);
   const noteId = useId();
-  const brand = palette === "brand";
+  const brand = palette === "brand" || variant === "collection";
   const linkState = navContext ? createProductLinkState(navContext) : undefined;
   const handleProductClick = () => {
     if (navContext) saveProductNavContext(p.id, navContext);
+    onNavigate?.();
   };
+
+  if (variant === "collection") {
+    return (
+      <article
+        className="product-card shop-product-card group flex h-full flex-col text-[#3D2C29]"
+        data-testid={`card-product-${p.id}`}
+        onPointerEnter={() => {
+          if (secondaryImage && !secondaryLoaded) setSecondaryLoaded(true);
+        }}
+      >
+        <div className="relative overflow-hidden bg-[#582D40]/[0.04]">
+          <Link
+            href={`/products/${p.id}`}
+            state={linkState}
+            onClick={handleProductClick}
+            className="relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40]"
+            data-testid={`link-product-${p.id}`}
+            aria-label={`View ${p.name}`}
+          >
+            <img
+              src={p.image}
+              alt={p.name}
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover"
+            />
+            {secondaryImage && secondaryLoaded && (
+              <img
+                src={secondaryImage}
+                alt={`${p.name} worn view`}
+                loading="lazy"
+                className="shop-card-secondary absolute inset-0 aspect-[4/5] h-full w-full object-cover"
+              />
+            )}
+          </Link>
+        </div>
+        <div className="pt-3.5">
+          <h3 className="text-[15px] font-medium leading-snug text-[#582D40] md:text-base">
+            <Link
+              href={`/products/${p.id}`}
+              state={linkState}
+              onClick={handleProductClick}
+              className="transition-colors duration-200 hover:text-[#582D40]/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40]"
+            >
+              {p.name}
+            </Link>
+          </h3>
+          <p
+            className="mt-1 text-sm text-[#3D2C29]"
+            data-testid={`text-price-${p.id}`}
+          >
+            {price}
+          </p>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article
@@ -110,7 +170,7 @@ export function ProductCard({
             </span>
           )}
         </Link>
-        {variant === "home" && (
+        {variant === "home" && onAdd && (
           <button
             onClick={() => {
               onAdd();
@@ -152,7 +212,7 @@ export function ProductCard({
             {price}
           </span>
         </div>
-        {variant !== "home" && (
+        {variant !== "home" && onAdd && (
           <>
             <button
               onClick={() => setNoteExpanded((open) => !open)}
