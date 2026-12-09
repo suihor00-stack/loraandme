@@ -1624,3 +1624,31 @@ mtime_ms = 1796798996650
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/5f7ab236-06a0-4a34-9079-6af475baa6eb/d9e9da0c-411d-4081-bee8-65bd6d99e732"
 storage_version_token = "1796799026965639"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "-VaAZCOj1iHZvJv_wPgdL"
+uri = "file://generated-artifacts/gift-guide-part-02-playful-desktop.jpg"
+type = "image"
+title = "Part 02 — Playful desktop expression"
+description = "Myself selected: actual Playful cameo and matching response, with the approved Part 01 layout preserved."
+logical_id = "fa5a263c-d253-44f0-8093-15b458e64647"
+content_hash = "sha256:b10fcfde1e85bfa443b015c892b0e7718b680fe129c1ef14f8bf9ee64ec2ca35"
+size = 69511
+mtime_ms = 1796799522774
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/fa5a263c-d253-44f0-8093-15b458e64647/5191f4dd-3433-4428-ae10-2a46406d880f"
+storage_version_token = "1796799981017024"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "JPSwB7wlETyAhfOlVZxQc"
+uri = "file://generated-artifacts/gift-guide-part-02-thinking-mobile.jpg"
+type = "image"
+title = "Part 02 — Thinking mobile expression"
+description = "Thinking cameo and the exact empty-budget response at 390px."
+logical_id = "9fe613aa-2f1d-455a-aa51-8d25faeb6837"
+content_hash = "sha256:c706839b891a63c41283145d6a97b1d7922cfcada340b3725e7ff1a71adba0aa"
+size = 39687
+mtime_ms = 1796799524386
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/9fe613aa-2f1d-455a-aa51-8d25faeb6837/445fb6d3-9a4d-4983-9b05-f98f68b0b0f0"
+storage_version_token = "1796799982338598"
+content_type = "image/jpeg"

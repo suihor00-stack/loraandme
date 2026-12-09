@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Link } from "wouter";
 import { products, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
@@ -12,32 +12,14 @@ import {
 import { computeGiftRecommendations } from "@/lib/gift-recommendations";
 import { SiteHeader, BagPanel } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { GiftGuideCharacter } from "@/components/gift-guide-character";
+import {
+  createGiftInteraction,
+  getGiftReaction,
+  giftInteractionReducer,
+  type InteractionKind,
+} from "@/lib/gift-guide-interaction";
 import "./gift-guide.css";
-
-type InteractionKind = "recipient" | "occasion" | "budget";
-
-const RECIPIENT_MESSAGES: Record<GiftRecipient, string> = {
-  Myself: "Something just for you? I love that.",
-  "My bestie": "The best gifts are the ones that say ‘this is so you’.",
-  "My partner": "Something to remind them of you.",
-  "My family": "Sometimes a small gesture says so much.",
-  "Someone else": "Let's find something that feels just right.",
-};
-
-const OCCASION_MESSAGES: Record<GiftOccasion, string> = {
-  Birthday: "Let's make their day a little more special.",
-  Anniversary: "Something to celebrate your story.",
-  "A little celebration": "Little wins deserve celebrating too!",
-  "A thank you": "A thoughtful little way to say it.",
-  "No occasion. Just because.": "My favourite kind of gift. No reason needed. ♡",
-};
-
-const BUDGET_MESSAGES: Record<GiftBudgetId, string> = {
-  "under-100": "Thoughtful doesn't have to mean expensive.",
-  "100-200": "Let's see what lovely little things we can find.",
-  "above-200": "Let's find something that feels extra special.",
-  "no-preference": "Let's find the right piece first.",
-};
 
 function getDevPreviewState(): {
   recipient: GiftRecipient | null;
@@ -203,12 +185,12 @@ export default function GiftGuide() {
   const bag = useBag();
   const devPreview = useMemo(getDevPreviewState, []);
 
-  const [recipient, setRecipient] = useState<GiftRecipient | null>(devPreview.recipient);
-  const [occasion, setOccasion] = useState<GiftOccasion | null>(devPreview.occasion);
-  const [budget, setBudget] = useState<GiftBudgetId | null>(devPreview.budget);
-  const [lastInteraction, setLastInteraction] = useState<InteractionKind | null>(
-    devPreview.lastInteraction,
+  const [interaction, dispatch] = useReducer(
+    giftInteractionReducer,
+    devPreview,
+    (initial) => createGiftInteraction(initial, initial.lastInteraction),
   );
+  const { recipient, occasion, budget } = interaction;
   const [budgetClearedNotice, setBudgetClearedNotice] = useState<string | null>(null);
   const previousRegionRef = useRef<MarketCode>(bag.region);
 
@@ -232,8 +214,7 @@ export default function GiftGuide() {
     previousRegionRef.current = bag.region;
 
     if (budget && !budgetOptions.some((option) => option.id === budget)) {
-      setBudget(null);
-      setLastInteraction((prev) => (prev === "budget" ? null : prev));
+      dispatch({ type: "clear-budget" });
       setBudgetClearedNotice(
         `Budget filter cleared — your previous range doesn't apply to ${bag.market.displayName}.`,
       );
@@ -257,61 +238,32 @@ export default function GiftGuide() {
 
   const hasSelection = recipient !== null || occasion !== null || budget !== null;
 
-  const personalMessageLines = useMemo<string[]>(() => {
-    const resolveFor = (kind: InteractionKind | null) => {
-      if (kind === "recipient" && recipient) return RECIPIENT_MESSAGES[recipient];
-      if (kind === "occasion" && occasion) return OCCASION_MESSAGES[occasion];
-      if (kind === "budget" && budget) return BUDGET_MESSAGES[budget];
-      return null;
-    };
-
-    const active =
-      resolveFor(lastInteraction) ??
-      (occasion ? OCCASION_MESSAGES[occasion] : null) ??
-      (recipient ? RECIPIENT_MESSAGES[recipient] : null) ??
-      (budget ? BUDGET_MESSAGES[budget] : null);
-
-    if (!active) {
-      return ["You bring the thought.", "I'll help you find the piece."];
-    }
-    return [active];
-  }, [lastInteraction, recipient, occasion, budget]);
+  const reaction = getGiftReaction(interaction, recommendation.state === "no_budget_match");
 
   const selectRecipient = (option: GiftRecipient) => {
-    const next = recipient === option ? null : option;
-    setRecipient(next);
-    setLastInteraction(next ? "recipient" : null);
+    dispatch({ type: "recipient", value: option });
   };
 
   const selectOccasion = (option: GiftOccasion) => {
-    const next = occasion === option ? null : option;
-    setOccasion(next);
-    setLastInteraction(next ? "occasion" : null);
+    dispatch({ type: "occasion", value: option });
   };
 
   const selectBudget = (optionId: GiftBudgetId) => {
-    const next = budget === optionId ? null : optionId;
-    setBudget(next);
-    setLastInteraction(next ? "budget" : null);
+    dispatch({ type: "budget", value: optionId });
     setBudgetClearedNotice(null);
   };
 
   const clearBudgetOnly = () => {
-    setBudget(null);
-    setLastInteraction((prev) => (prev === "budget" ? null : prev));
+    dispatch({ type: "clear-budget" });
     setBudgetClearedNotice(null);
   };
 
   const startOver = () => {
-    setRecipient(null);
-    setOccasion(null);
-    setBudget(null);
-    setLastInteraction(null);
+    dispatch({ type: "reset" });
     setBudgetClearedNotice(null);
   };
 
   const baseUrl = import.meta.env.BASE_URL;
-  const listeningPortraitSrc = `${baseUrl}images/lora/lora-gift-01-listening.webp`;
   const signatureSrc = `${baseUrl}brand/signature-lora-with-heart-wine.svg`;
 
   return (
@@ -336,28 +288,7 @@ export default function GiftGuide() {
           <div className="gift-guide-wide">
             <div className="gift-guide-split">
               {/* Left: supplied cameo artwork + personal message */}
-              <div className="gift-guide-character-col">
-                <img
-                  src={listeningPortraitSrc}
-                  alt="Lora leaning thoughtfully out of her oval cameo frame"
-                  width={960}
-                  height={1200}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  data-testid="gift-lora-intro-portrait"
-                  className="gift-guide-listening-portrait"
-                />
-                <p
-                  className="gift-guide-character-copy"
-                  aria-live="polite"
-                  data-testid="gift-lora-intro-message"
-                >
-                  <span key={personalMessageLines.join("|")} className="gift-guide-message-fade">
-                    “{personalMessageLines.join(" ")}”
-                  </span>
-                </p>
-              </div>
+              <GiftGuideCharacter reaction={reaction} />
 
               {/* Right: Questions + Start over */}
               <div className="gift-guide-selection-col">

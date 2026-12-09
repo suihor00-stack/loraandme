@@ -103,7 +103,7 @@ export function computeGiftRecommendations({
       state: "no_budget_match",
       items: [],
       loraExpression: "thinking",
-      loraMessage: "Nothing quite fits this budget just yet. Shall we try a different range?",
+      loraMessage: "Nothing quite fits this budget just yet. Shall we try another range?",
       activeBudget,
       totalMarketEligible: marketEligible.length,
       totalBudgetEligible: 0,
