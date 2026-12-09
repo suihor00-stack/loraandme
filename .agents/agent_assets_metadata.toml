@@ -1302,3 +1302,73 @@ mtime_ms = 1796743400607
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/80d43469-af3b-421e-beca-f3af374efc27/40d2d9e7-613a-4a66-a2d6-3cdf79be3715"
 storage_version_token = "1796743432842258"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "DS91s-dh9YRMBVD7dTsQn"
+uri = "file://screenshots/gift-guide-s2-initial-1440.jpg"
+type = "image"
+title = "1. Initial & Reset State — Welcome Expression (1440px)"
+description = "HD 1024px Welcome portrait at 144px with original introductory copy, unselected options, and Welcome recommendation state."
+logical_id = "f6d5a785-38aa-4dc0-8c73-d3e21275e6ef"
+content_hash = "sha256:3a676811318b486970e947d209051991bb923fc052a5e00272571cbed14be73f"
+size = 59251
+mtime_ms = 1796783231764
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/f6d5a785-38aa-4dc0-8c73-d3e21275e6ef/cbc7bb71-a652-4fa7-b1ed-0c925921de37"
+storage_version_token = "1796783280967287"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "C-H1tt1MaweAM1tomuA0M"
+uri = "file://screenshots/gift-guide-s2-recipient-wink-1440.jpg"
+type = "image"
+title = "2. Recipient Reaction — Myself / Wink Expression (1440px)"
+description = "Selecting Myself updates the introductory portrait to Wink with 'Something just for you? I love that.' and zero vertical layout shift."
+logical_id = "f89edaad-8914-4f4d-9499-a3d36445c6d3"
+content_hash = "sha256:d6b1f452f5f78026f14c47a66b44c8c634a801f5c0f8ba7a39b79ff61b3023d4"
+size = 59428
+mtime_ms = 1796783233566
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/f89edaad-8914-4f4d-9499-a3d36445c6d3/196ab98b-aa1d-4f87-b648-e1ecff7b3e90"
+storage_version_token = "1796783282321645"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "XncSMwmbOMLq2Xi4V8lJh"
+uri = "file://screenshots/gift-guide-s2-recs-idea-1440.jpg"
+type = "image"
+title = "3. Occasion Reaction & Valid Recommendations — Delighted + Idea (1440px)"
+description = "Selecting 'No occasion. Just because.' shows Delighted intro copy, Idea response portrait at 76px, and verified editorial product notes."
+logical_id = "2f1065ed-5dc5-494d-ac56-159ab641b62b"
+content_hash = "sha256:7f7491b2cfb90b268dd70609af160490b9bcda1bdc804be105c8d56a348ca750"
+size = 329632
+mtime_ms = 1796783255826
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/2f1065ed-5dc5-494d-ac56-159ab641b62b/e4a2af38-0d5b-408c-90d2-403b6c4f6340"
+storage_version_token = "1796783283689831"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "URgXINTnIIy-NbPkaH6qM"
+uri = "file://screenshots/gift-guide-s2-recs-thinking-1440.jpg"
+type = "image"
+title = "4. Higher Budget & No-Match Result — Thinking Expression (1440px)"
+description = "Selecting Above RM200 updates both Lora portraits to Thinking with an honest empty state and quick Show all gift ideas action."
+logical_id = "b522ba08-c749-4411-a120-ead7f40e7b5b"
+content_hash = "sha256:5dc54087d4716727761ee5b5379d6fa51244e26344879eb4a1c9f225a214f81e"
+size = 132882
+mtime_ms = 1796783257826
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/b522ba08-c749-4411-a120-ead7f40e7b5b/6b031658-baab-4cf5-b039-01d81f8ffcd8"
+storage_version_token = "1796783285033969"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "jS43o4EEYbcTBbw22TnCT"
+uri = "file://screenshots/gift-guide-s2-mobile-390.jpg"
+type = "image"
+title = "5. Mobile Reaction Preview (390px)"
+description = "96px introductory portrait with active Delighted reaction and natural option wrapping on mobile."
+logical_id = "a273dfdf-5548-49b8-8698-8feaa19054d8"
+content_hash = "sha256:4a22b72191e1eb5e29239765fee93734623d359b40ef2fa136d691615e58a228"
+size = 34030
+mtime_ms = 1796783238866
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/a273dfdf-5548-49b8-8698-8feaa19054d8/66525d4f-3e7f-4faf-b89e-3b1c0fddf42e"
+storage_version_token = "1796783286340340"
+content_type = "image/jpeg"

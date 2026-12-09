@@ -4,7 +4,7 @@ import { useBag } from "@/hooks/use-bag";
 import { ProductCard } from "@/components/product-card";
 import { SiteHeader, BagPanel } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { loraPortraits, usePrepareLoraPortraits, type LoraExpression } from "@/components/home/lora-avatar";
+import { loraPortraits, type LoraExpression } from "@/components/home/lora-avatar";
 import "./gift-guide.css";
 
 const RECIPIENTS = ["Myself", "My bestie", "My partner", "My family", "Someone else"] as const;
@@ -20,6 +20,7 @@ const OCCASIONS = [
 type Occasion = (typeof OCCASIONS)[number];
 
 type BudgetId = "under-100" | "100-200" | "above-200" | "no-preference";
+type InteractionKind = "recipient" | "occasion" | "budget";
 
 interface BudgetOption {
   id: BudgetId;
@@ -55,96 +56,161 @@ const OCCASION_MOOD: Record<Occasion, Mood> = {
   "No occasion. Just because.": "everyday",
 };
 
-const PRODUCT_GIFT_NOTES: Record<string, string> = {
-  "little-heart": "Easy to wear every day — a sweet little staple that never feels too much.",
-  "pearl-drop": "Soft, dressy and effortless from afternoon plans straight to dinner.",
-  "stack-trio": "Three slim bands she can wear together or split across her hands.",
-  "starry-bracelet": "Delicate beside a watch and quietly thoughtful on its own.",
-  "huggie-hoops": "The pair she'll reach for without thinking twice.",
-  "layer-set": "Already layered for her — an instant favourite right out of the pouch.",
-  "pearl-ring": "A tiny pearl detail that feels personal without needing her exact size.",
-  "name-bar": "Clean, polished and made for busy weekday mornings.",
-  "sparkle-studs": "A small point of light that pairs easily with everything she already owns.",
-  "pearl-bracelet": "Warm gold and soft pearls — gentle, timeless and easy to gift.",
-  "dome-ring": "Quietly sculpted for someone who loves one good ring over a full stack.",
-  "charm-bundle": "A little extra personality when you want a gift that feels playful.",
+const RECIPIENT_REACTIONS: Record<Recipient, { expression: LoraExpression; message: string }> = {
+  Myself: { expression: "wink", message: "Something just for you? I love that." },
+  "My bestie": { expression: "laugh", message: "The best gifts are the ones that say ‘this is so you’." },
+  "My partner": { expression: "welcome", message: "Something to remind them of you." },
+  "My family": { expression: "welcome", message: "Sometimes a small gesture says so much." },
+  "Someone else": { expression: "idea", message: "Let's find something that feels just right." },
 };
 
-function getLoraResponse(
-  recipient: Recipient | null,
-  occasion: Occasion | null,
-  budget: BudgetId | null,
-): { expression: LoraExpression; message: string } {
-  if (occasion === "No occasion. Just because.") {
-    return {
-      expression: "delighted",
-      message:
-        recipient === "Myself"
-          ? "Honestly, the best kind of gift. Here are the pieces I'd treat myself to on an ordinary afternoon."
-          : "My favourite kind of gifting — no calendar needed. These are easy, thoughtful pieces that feel good to open on any random Tuesday.",
+const OCCASION_REACTIONS: Record<Occasion, { expression: LoraExpression; message: string }> = {
+  Birthday: { expression: "delighted", message: "Let's make their day a little more special." },
+  Anniversary: { expression: "welcome", message: "Something to celebrate your story." },
+  "A little celebration": { expression: "laugh", message: "Little wins deserve celebrating too!" },
+  "A thank you": { expression: "welcome", message: "A thoughtful little way to say it." },
+  "No occasion. Just because.": {
+    expression: "delighted",
+    message: "My favourite kind of gift. No reason needed. ♡",
+  },
+};
+
+const BUDGET_REACTIONS: Record<BudgetId, { expression: LoraExpression; message: string }> = {
+  "under-100": { expression: "idea", message: "Thoughtful doesn't have to mean expensive." },
+  "100-200": { expression: "thinking", message: "Let's see what lovely little things we can find." },
+  "above-200": { expression: "thinking", message: "Let's find something that feels extra special." },
+  "no-preference": { expression: "idea", message: "Let's find the right piece first." },
+};
+
+const PRODUCT_GIFT_NOTES: Record<string, string> = {
+  "little-heart": "An easy everyday favourite at the collarbone.",
+  "pearl-drop": "Soft contrast that moves easily from desk to dinner.",
+  "stack-trio": "Wear all three together or split across your hands.",
+  "starry-bracelet": "Barely-there and easy to layer beside a watch.",
+  "huggie-hoops": "Something simple enough to wear again and again.",
+  "layer-set": "Two lengths already paired for a finished neckline.",
+  "pearl-ring": "Classic, with a quiet little pearl detail.",
+  "name-bar": "Clean, unfussy lines for busy weekday mornings.",
+  "sparkle-studs": "Lovely for someone who enjoys the little details.",
+  "pearl-bracelet": "Warm and soft — lovely on its own or stacked.",
+  "dome-ring": "A little more shape without ever feeling loud.",
+  "charm-bundle": "Classic, with a playful twist.",
+};
+
+const ALL_EXPRESSIONS = Object.keys(loraPortraits) as LoraExpression[];
+
+function loraAssetUrl(expression: LoraExpression, format: "png" | "webp"): string {
+  const filename = loraPortraits[expression];
+  const resolved = format === "png" ? filename.replace(/\.webp$/, ".png") : filename;
+  return `${import.meta.env.BASE_URL}images/lora/${resolved}`;
+}
+
+function usePrepareGiftGuideLoraPortraits() {
+  useEffect(() => {
+    let cancelled = false;
+    const preload = () => {
+      if (cancelled) return;
+      for (const expression of ALL_EXPRESSIONS) {
+        if (expression === "welcome") continue;
+        for (const format of ["png", "webp"] as const) {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = loraAssetUrl(expression, format);
+        }
+      }
     };
-  }
-  if (recipient === "My partner" || occasion === "Anniversary") {
-    return {
-      expression: "wink",
-      message:
-        "Something warm, personal and easy to wear close. I pulled pieces with a little softness and light.",
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(preload);
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const frame = window.requestAnimationFrame(preload);
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
     };
-  }
-  if (recipient === "My bestie" || occasion === "A little celebration") {
-    return {
-      expression: "laugh",
-      message:
-        "Fun, wearable and very her — these are the pieces I'd slip into a gift bag for my closest friend.",
-    };
-  }
-  if (recipient === "Myself") {
-    return {
-      expression: "idea",
-      message:
-        "You already have good taste. Start with pieces you'll actually reach for all week.",
-    };
-  }
-  if (recipient === "My family" || occasion === "A thank you") {
-    return {
-      expression: "welcome",
-      message:
-        "Timeless, comfortable and quietly refined — thoughtful pieces that feel good to wear long after the day has passed.",
-    };
-  }
-  if (recipient || occasion || budget) {
-    return {
-      expression: "idea",
-      message:
-        "Here's a little edit based on what you picked — effortless pieces that are easy to love and easy to wear.",
-    };
-  }
-  return {
-    expression: "welcome",
-    message:
-      "Not sure where to start? Pick whatever feels right above, or browse a few of my favourite easy-to-gift pieces below.",
-  };
+  }, []);
+}
+
+function CrossfadeLoraPortrait({
+  expression,
+  format,
+  sizeClass,
+  sizePx,
+  testId,
+  priority = false,
+}: {
+  expression: LoraExpression;
+  format: "png" | "webp";
+  sizeClass: string;
+  sizePx: number;
+  testId: string;
+  priority?: boolean;
+}) {
+  return (
+    <span
+      className={`gift-guide-portrait-frame ${sizeClass}`}
+      data-expression={expression}
+      data-testid={testId}
+    >
+      {ALL_EXPRESSIONS.map((item) => {
+        const isActive = item === expression;
+        return (
+          <img
+            key={item}
+            src={loraAssetUrl(item, format)}
+            alt={isActive ? `Lora, virtual jewellery guide — ${item} expression` : ""}
+            aria-hidden={!isActive}
+            width={sizePx}
+            height={sizePx}
+            loading={priority && item === "welcome" ? "eager" : "lazy"}
+            fetchPriority={priority && item === "welcome" ? "high" : "auto"}
+            decoding="async"
+            className={`gift-guide-portrait-img${isActive ? " is-active" : ""}`}
+          />
+        );
+      })}
+    </span>
+  );
 }
 
 function getDevPreviewState(): {
   recipient: Recipient | null;
   occasion: Occasion | null;
   budget: BudgetId | null;
-  hoverOption: string | null;
+  lastInteraction: InteractionKind | null;
 } {
   if (!import.meta.env.DEV || typeof window === "undefined") {
-    return { recipient: null, occasion: null, budget: null, hoverOption: null };
+    return { recipient: null, occasion: null, budget: null, lastInteraction: null };
   }
   const mode = new URLSearchParams(window.location.search).get("__giftPreview");
-  if (mode === "selected") {
+  if (mode === "recipient") {
+    return {
+      recipient: "Myself",
+      occasion: null,
+      budget: null,
+      lastInteraction: "recipient",
+    };
+  }
+  if (mode === "occasion" || mode === "selected") {
     return {
       recipient: "My bestie",
       occasion: "No occasion. Just because.",
       budget: "under-100",
-      hoverOption: "Birthday",
+      lastInteraction: "occasion",
     };
   }
-  return { recipient: null, occasion: null, budget: null, hoverOption: null };
+  if (mode === "empty") {
+    return {
+      recipient: "My partner",
+      occasion: "Anniversary",
+      budget: "above-200",
+      lastInteraction: "budget",
+    };
+  }
+  return { recipient: null, occasion: null, budget: null, lastInteraction: null };
 }
 
 function HandwrittenArrow() {
@@ -174,13 +240,16 @@ function HandwrittenArrow() {
 }
 
 export default function GiftGuide() {
-  usePrepareLoraPortraits();
+  usePrepareGiftGuideLoraPortraits();
   const bag = useBag();
   const devPreview = useMemo(getDevPreviewState, []);
 
   const [recipient, setRecipient] = useState<Recipient | null>(devPreview.recipient);
   const [occasion, setOccasion] = useState<Occasion | null>(devPreview.occasion);
   const [budget, setBudget] = useState<BudgetId | null>(devPreview.budget);
+  const [lastInteraction, setLastInteraction] = useState<InteractionKind | null>(
+    devPreview.lastInteraction,
+  );
 
   useEffect(() => {
     document.title = "Gift Guide | Lora & Me";
@@ -198,6 +267,7 @@ export default function GiftGuide() {
   useEffect(() => {
     if (budget && !budgetOptions.some((option) => option.id === budget)) {
       setBudget(null);
+      setLastInteraction((prev) => (prev === "budget" ? null : prev));
     }
   }, [budget, budgetOptions]);
 
@@ -228,23 +298,92 @@ export default function GiftGuide() {
     return scored.slice(0, 6);
   }, [bag.region, activeBudget, occasion, recipient]);
 
-  const loraResponse = useMemo(
-    () => getLoraResponse(recipient, occasion, budget),
-    [recipient, occasion, budget],
-  );
-
   const hasSelection = recipient !== null || occasion !== null || budget !== null;
+
+  const introReaction = useMemo<{
+    expression: LoraExpression;
+    lines: string[];
+  }>(() => {
+    const resolveFor = (kind: InteractionKind | null) => {
+      if (kind === "recipient" && recipient) return RECIPIENT_REACTIONS[recipient];
+      if (kind === "occasion" && occasion) return OCCASION_REACTIONS[occasion];
+      if (kind === "budget" && budget) return BUDGET_REACTIONS[budget];
+      return null;
+    };
+
+    const active =
+      resolveFor(lastInteraction) ??
+      (occasion ? OCCASION_REACTIONS[occasion] : null) ??
+      (recipient ? RECIPIENT_REACTIONS[recipient] : null) ??
+      (budget ? BUDGET_REACTIONS[budget] : null);
+
+    if (!active) {
+      return {
+        expression: "welcome",
+        lines: ["You bring the thought.", "I'll help you find the piece."],
+      };
+    }
+    return {
+      expression: active.expression,
+      lines: [active.message],
+    };
+  }, [lastInteraction, recipient, occasion, budget]);
+
+  const recommendationResponse = useMemo<{
+    expression: LoraExpression;
+    message: string;
+  }>(() => {
+    if (!hasSelection) {
+      return {
+        expression: "welcome",
+        message: "Here are a few of my favourites to get you started.",
+      };
+    }
+    if (giftIdeas.length === 0) {
+      return {
+        expression: "thinking",
+        message:
+          "Nothing in our current edit sits in that range just yet — try No preference to see everything available.",
+      };
+    }
+    if (occasion === "No occasion. Just because.") {
+      return {
+        expression: "idea",
+        message: "A few effortless pieces that feel lovely on any ordinary day.",
+      };
+    }
+    return {
+      expression: "idea",
+      message: "Here are a few pieces that fit what you have in mind.",
+    };
+  }, [hasSelection, giftIdeas.length, occasion]);
+
+  const selectRecipient = (option: Recipient) => {
+    const next = recipient === option ? null : option;
+    setRecipient(next);
+    setLastInteraction(next ? "recipient" : null);
+  };
+
+  const selectOccasion = (option: Occasion) => {
+    const next = occasion === option ? null : option;
+    setOccasion(next);
+    setLastInteraction(next ? "occasion" : null);
+  };
+
+  const selectBudget = (optionId: BudgetId) => {
+    const next = budget === optionId ? null : optionId;
+    setBudget(next);
+    setLastInteraction(next ? "budget" : null);
+  };
 
   const startOver = () => {
     setRecipient(null);
     setOccasion(null);
     setBudget(null);
+    setLastInteraction(null);
   };
 
-  const baseUrl = import.meta.env.BASE_URL;
-  const introPortraitSrc = `${baseUrl}images/lora/${loraPortraits.welcome}`;
-  const responsePortraitSrc = `${baseUrl}images/lora/${loraPortraits[loraResponse.expression]}`;
-  const signatureSrc = `${baseUrl}brand/signature-lora-with-heart-wine.svg`;
+  const signatureSrc = `${import.meta.env.BASE_URL}brand/signature-lora-with-heart-wine.svg`;
 
   return (
     <div className="gift-guide-page">
@@ -266,22 +405,27 @@ export default function GiftGuide() {
         <section className="gift-guide-intro" aria-labelledby="gift-guide-lora-heading">
           <div className="gift-guide-narrow">
             <div className="gift-guide-intro-row">
-              <img
-                src={introPortraitSrc}
-                alt="Lora, your virtual jewellery best friend"
-                width={142}
-                height={142}
-                decoding="async"
-                className="gift-guide-portrait-intro"
+              <CrossfadeLoraPortrait
+                expression={introReaction.expression}
+                format="png"
+                sizeClass="gift-guide-portrait-intro"
+                sizePx={144}
+                testId="gift-lora-intro-portrait"
+                priority
               />
               <div>
                 <h2 id="gift-guide-lora-heading" className="gift-guide-intro-heading">
                   <span className="gift-guide-intro-heading-sans">Gifting with</span>
                   <span className="gift-guide-intro-heading-serif">Lora.</span>
                 </h2>
-                <p className="gift-guide-intro-copy">
-                  <span>You bring the thought.</span>
-                  <span>I&apos;ll help you find the piece.</span>
+                <p
+                  className="gift-guide-intro-copy"
+                  aria-live="polite"
+                  data-testid="gift-lora-intro-message"
+                >
+                  {introReaction.lines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
                 </p>
               </div>
             </div>
@@ -306,7 +450,7 @@ export default function GiftGuide() {
                         type="button"
                         aria-pressed={selected}
                         data-testid={`gift-recipient-${option.toLowerCase().replace(/\s+/g, "-")}`}
-                        onClick={() => setRecipient((current) => (current === option ? null : option))}
+                        onClick={() => selectRecipient(option)}
                         className="gift-guide-option"
                       >
                         <span className="gift-guide-option-ghost" aria-hidden="true">
@@ -327,15 +471,14 @@ export default function GiftGuide() {
                 <div className="gift-guide-options">
                   {OCCASIONS.map((option) => {
                     const selected = occasion === option;
-                    const isHoverPreview = devPreview.hoverOption === option;
                     const button = (
                       <button
                         key={option}
                         type="button"
                         aria-pressed={selected}
                         data-testid={`gift-occasion-${option.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                        onClick={() => setOccasion((current) => (current === option ? null : option))}
-                        className={`gift-guide-option${isHoverPreview ? " is-preview-hover" : ""}`}
+                        onClick={() => selectOccasion(option)}
+                        className="gift-guide-option"
                       >
                         <span className="gift-guide-option-ghost" aria-hidden="true">
                           {option}
@@ -375,7 +518,7 @@ export default function GiftGuide() {
                         type="button"
                         aria-pressed={selected}
                         data-testid={`gift-budget-${option.id}`}
-                        onClick={() => setBudget((current) => (current === option.id ? null : option.id))}
+                        onClick={() => selectBudget(option.id)}
                         className="gift-guide-option"
                       >
                         <span className="gift-guide-option-ghost" aria-hidden="true">
@@ -417,15 +560,16 @@ export default function GiftGuide() {
             </h2>
 
             <div className="gift-guide-response-row" aria-live="polite">
-              <img
-                src={responsePortraitSrc}
-                alt={`Lora — ${loraResponse.expression} expression`}
-                width={76}
-                height={76}
-                decoding="async"
-                className="gift-guide-portrait-response"
+              <CrossfadeLoraPortrait
+                expression={recommendationResponse.expression}
+                format="webp"
+                sizeClass="gift-guide-portrait-response"
+                sizePx={76}
+                testId="gift-lora-response-portrait"
               />
-              <p className="gift-guide-response-text">{loraResponse.message}</p>
+              <p className="gift-guide-response-text" data-testid="gift-lora-response-message">
+                {recommendationResponse.message}
+              </p>
             </div>
 
             {giftIdeas.length > 0 ? (
@@ -451,7 +595,7 @@ export default function GiftGuide() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setBudget("no-preference")}
+                  onClick={() => selectBudget("no-preference")}
                   className="gift-guide-start-over mt-3"
                 >
                   Show all gift ideas
