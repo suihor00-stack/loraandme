@@ -2,7 +2,16 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import type { Product } from "@/data/products";
+import {
+  createProductLinkState,
+  saveProductNavContext,
+} from "@/lib/product-navigation";
 import "./loras-picks.css";
+
+const LORAS_PICKS_NAV = {
+  source: "loras-picks" as const,
+  returnTo: "/#loras-picks",
+};
 
 export function LorasPicks({ products, price }: { products: Product[]; price: (product: Product) => string }) {
   const rail = useRef<HTMLDivElement>(null);
@@ -54,7 +63,7 @@ export function LorasPicks({ products, price }: { products: Product[]; price: (p
     } else step(event.key === "ArrowRight" ? 1 : -1);
   };
 
-  return <div id="loras-picks" className="home-picks picks-editorial" role="region" aria-labelledby={`picks-heading-${id}`} data-testid="section-loras-picks">
+  return <div id="loras-picks" className="home-picks picks-editorial scroll-mt-24" role="region" aria-labelledby={`picks-heading-${id}`} data-testid="section-loras-picks">
     <div className="picks-header">
       <h3 id={`picks-heading-${id}`} className="picks-title">Lora's <em>picks.</em></h3>
       <div className="picks-controls">
@@ -68,7 +77,7 @@ export function LorasPicks({ products, price }: { products: Product[]; price: (p
     <p id={`picks-help-${id}`} className="sr-only">Swipe or scroll to explore. Use the left and right arrow keys to browse, or Home and End to reach the first and last pieces.</p>
     <div ref={rail} id={`picks-rail-${id}`} className="home-product-rail picks-rail" role="list" aria-label="Lora's favourite pieces" aria-describedby={`picks-help-${id}`} tabIndex={0} onKeyDown={onKeyDown} data-testid="carousel-loras-picks">
       {products.map(product => <article key={product.id} className="picks-card" role="listitem">
-        <Link href={`/products/${product.id}`} className="picks-piece" aria-label={`View ${product.name}, ${price(product)}`} data-picks-link data-testid={`card-home-product-${product.id}`}>
+        <Link href={`/products/${product.id}`} state={createProductLinkState(LORAS_PICKS_NAV)} onClick={() => saveProductNavContext(product.id, LORAS_PICKS_NAV)} className="picks-piece" aria-label={`View ${product.name}, ${price(product)}`} data-picks-link data-testid={`card-home-product-${product.id}`}>
           <div className="picks-image">
             <img src={product.image} alt={product.name} loading="lazy" width="800" height="1000"/>
             <span className="picks-view" aria-hidden="true">View piece <ArrowUpRight size={13} strokeWidth={1.5}/></span>

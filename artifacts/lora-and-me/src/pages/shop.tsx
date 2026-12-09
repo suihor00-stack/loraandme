@@ -6,6 +6,7 @@ import { useBag } from "@/hooks/use-bag";
 import { ProductCard } from "@/components/product-card";
 import { SiteHeader, BagPanel } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import type { ProductNavContextInput } from "@/lib/product-navigation";
 
 const categories: { label: string; value: Category | "all" }[] = [
   { label: "All pieces", value: "all" }, { label: "Necklaces", value: "necklaces" }, { label: "Earrings", value: "earrings" }, { label: "Rings", value: "rings" }, { label: "Bracelets", value: "bracelets" },
@@ -44,6 +45,22 @@ export default function ShopPage() {
     const search = next.toString();
     setLocation(`/shop${search ? `?${search}` : ""}`);
   };
+  const currentReturnTo = useMemo(() => {
+    const next = new URLSearchParams();
+    if (category !== "all") next.set("category", category);
+    if (query.trim()) next.set("q", query.trim());
+    const qs = next.toString();
+    return `/shop${qs ? `?${qs}` : ""}`;
+  }, [category, query]);
+
+  const cardNavContext: ProductNavContextInput = useMemo(
+    () => ({
+      source: query.trim() ? "search" : "collection",
+      returnTo: currentReturnTo,
+    }),
+    [query, currentReturnTo],
+  );
+
   return <div className="min-h-[100dvh] bg-[#F7F3EE] text-[#2E2622]"><SiteHeader/>
     <main className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-16">
       <div className="flex flex-col justify-between gap-5 border-b border-[#2E2622]/15 pb-7 sm:flex-row sm:items-end">
@@ -55,7 +72,7 @@ export default function ShopPage() {
         {categories.map((item) => <button key={item.value} onClick={() => chooseCategory(item.value)} aria-pressed={category === item.value} className={`shrink-0 border px-3.5 py-2 text-xs transition-colors ${category === item.value ? "border-[#4A4D32] bg-[#4A4D32] text-[#F7F3EE]" : "border-[#2E2622]/20 hover:border-[#4A4D32]"}`}>{item.label}</button>)}
       </div>
       <p className="mt-3 text-xs text-[#2E2622]/55" aria-live="polite">{filtered.length} {filtered.length === 1 ? "piece" : "pieces"}{query ? ` matching “${query}”` : ""}</p>
-      {filtered.length ? <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 md:gap-x-8">{filtered.map((product) => <ProductCard key={product.id} p={product} price={bag.formatPrice(product)} onAdd={() => bag.add(product.id)}/>)}</div> :
+      {filtered.length ? <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 md:gap-x-8">{filtered.map((product) => <ProductCard key={product.id} p={product} price={bag.formatPrice(product)} onAdd={() => bag.add(product.id)} navContext={cardNavContext}/>)}</div> :
         <div className="mt-8 border border-[#2E2622]/10 bg-[#E6E4D6]/40 px-6 py-12 text-center"><p className="font-serif text-3xl">Nothing by that name.</p><p className="mt-2 text-sm text-[#2E2622]/65">Try another search, or see every piece.</p><button onClick={() => { setQuery(""); chooseCategory("all", ""); }} className="mt-5 border-b border-[#4A4D32] pb-1 text-sm">Clear filters</button></div>}
       <p className="mt-12 text-center text-xs text-[#2E2622]/55">Sample collection and specifications; checkout isn’t live.</p>
       <Link href="/gift-guide" className="mx-auto mt-5 block w-fit text-sm underline underline-offset-4">Choosing for someone else? Try the gift guide.</Link>

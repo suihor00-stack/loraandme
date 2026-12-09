@@ -1792,3 +1792,31 @@ mtime_ms = 1796806660367
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/f6feefa4-a9a4-4aaa-8b90-b67ade3a2b95/d8d89fa7-88d7-4938-9bef-136614586980"
 storage_version_token = "1796806936677807"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "DilArZaxai1ojGbPfB64v"
+uri = "file://generated-artifacts/pdp-desktop-1440.jpg"
+type = "image"
+title = "Product Detail Page — Desktop (1440px)"
+description = "Updated Product Detail Page with Warm Ivory background, Deep Wine accents and Add to cart button, flat Soft Butter Yellow Wear it with these section, and no floating Ask me anything widget."
+logical_id = "2abeb5b8-8b54-4cad-bc22-627b4bc055a0"
+content_hash = "sha256:7689f86c58b31223b8fa56ca26c927887172ac4bb2bd2c34206825a5c0d79df1"
+size = 271059
+mtime_ms = 1796808108123
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/2abeb5b8-8b54-4cad-bc22-627b4bc055a0/aa03abb6-2382-46da-b834-1ed03c094c8b"
+storage_version_token = "1796808606408854"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "4XEg7CL9T7Pkd8iptHGvP"
+uri = "file://generated-artifacts/pdp-mobile-390.jpg"
+type = "image"
+title = "Product Detail Page — Mobile (390px)"
+description = "Mobile 390px Product Detail Page with consistent Deep Wine, Warm Ivory, Soft Butter Yellow, and Espresso branding, zero horizontal overflow, and no floating Ask me anything widget."
+logical_id = "e610ba50-5eeb-436d-822b-ac449cb7d860"
+content_hash = "sha256:c1616c4b205ccb16f67823187b979d5b1e3b3de72bb8f986f8b8d2d318572b5f"
+size = 152260
+mtime_ms = 1796808109903
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/e610ba50-5eeb-436d-822b-ac449cb7d860/6283d4e4-cf04-409d-bada-b3bad7f5eda4"
+storage_version_token = "1796808607759190"
+content_type = "image/jpeg"

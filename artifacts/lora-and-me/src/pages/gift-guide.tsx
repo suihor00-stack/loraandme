@@ -19,7 +19,19 @@ import {
   giftInteractionReducer,
   resolveGiftReactionFromSelections,
 } from "@/lib/gift-guide-interaction";
+import {
+  clearGiftGuideSnapshot,
+  createProductLinkState,
+  readGiftGuideSnapshot,
+  saveGiftGuideSnapshot,
+  saveProductNavContext,
+} from "@/lib/product-navigation";
 import "./gift-guide.css";
+
+const GIFT_GUIDE_PRODUCT_NAV = {
+  source: "gift-guide" as const,
+  returnTo: "/gift-guide",
+};
 
 function getDevPreviewState(): {
   recipient: GiftRecipient | null;
@@ -110,13 +122,16 @@ function GiftGuideProductCard({
   price,
   loraNote,
   onAdd,
+  onOpenProduct,
 }: {
   product: Product;
   price: string;
   loraNote: string;
   onAdd: () => void;
+  onOpenProduct: (productId: string) => void;
 }) {
   const [added, setAdded] = useState(false);
+  const linkState = createProductLinkState(GIFT_GUIDE_PRODUCT_NAV);
 
   const handleAdd = () => {
     onAdd();
@@ -128,6 +143,8 @@ function GiftGuideProductCard({
     <article className="gift-guide-card" data-testid={`card-product-${product.id}`}>
       <Link
         href={`/products/${product.id}`}
+        state={linkState}
+        onClick={() => onOpenProduct(product.id)}
         className="gift-guide-card-media"
         data-testid={`link-product-${product.id}`}
         aria-label={`View ${product.name}`}
@@ -145,7 +162,13 @@ function GiftGuideProductCard({
       <div className="gift-guide-card-body">
         <div className="gift-guide-card-header">
           <h3 className="gift-guide-card-title">
-            <Link href={`/products/${product.id}`}>{product.name}</Link>
+            <Link
+              href={`/products/${product.id}`}
+              state={linkState}
+              onClick={() => onOpenProduct(product.id)}
+            >
+              {product.name}
+            </Link>
           </h3>
           <span className="gift-guide-card-price" data-testid={`text-price-${product.id}`}>
             {price}
@@ -180,14 +203,52 @@ function GiftGuideProductCard({
 export default function GiftGuide() {
   const bag = useBag();
   const devPreview = useMemo(getDevPreviewState, []);
+  const hasDevPreview =
+    devPreview.recipient !== null ||
+    devPreview.occasion !== null ||
+    devPreview.budget !== null;
+
+  const initialSnapshotRef = useRef<ReturnType<typeof readGiftGuideSnapshot> | null>(null);
+  if (initialSnapshotRef.current === null && !hasDevPreview) {
+    initialSnapshotRef.current = readGiftGuideSnapshot();
+  }
+  const initialSnapshot = initialSnapshotRef.current;
+
+  const budgetConfig = bag.market.giftBudgets;
+  const budgetOptions = budgetConfig.tiers;
 
   const [interaction, dispatch] = useReducer(
     giftInteractionReducer,
-    devPreview,
-    (initial) => createGiftInteraction(initial),
+    null,
+    () => {
+      if (hasDevPreview) {
+        return createGiftInteraction(devPreview);
+      }
+      if (initialSnapshot) {
+        const budgetStillValid =
+          initialSnapshot.budget !== null &&
+          budgetOptions.some((option) => option.id === initialSnapshot.budget);
+        return createGiftInteraction({
+          recipient: initialSnapshot.recipient,
+          occasion: initialSnapshot.occasion,
+          budget: budgetStillValid ? initialSnapshot.budget : null,
+        });
+      }
+      return createGiftInteraction();
+    },
   );
   const { recipient, occasion, budget } = interaction;
-  const [budgetClearedNotice, setBudgetClearedNotice] = useState<string | null>(null);
+  const [budgetClearedNotice, setBudgetClearedNotice] = useState<string | null>(() => {
+    if (
+      !hasDevPreview &&
+      initialSnapshot &&
+      initialSnapshot.budget !== null &&
+      !budgetOptions.some((option) => option.id === initialSnapshot.budget)
+    ) {
+      return `Budget filter cleared — your previous range doesn't apply to ${bag.market.displayName}.`;
+    }
+    return null;
+  });
   const previousRegionRef = useRef<MarketCode>(bag.region);
   const recsSectionRef = useRef<HTMLElement>(null);
   const recsHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -200,11 +261,44 @@ export default function GiftGuide() {
         "content",
         "Thoughtful everyday jewellery gift recommendations curated with Lora. Choose who you're shopping for, the occasion and your budget.",
       );
+
+    if (!hasDevPreview && initialSnapshot?.shouldRestoreScroll && initialSnapshot.scrollY > 0) {
+      const targetScrollY = initialSnapshot.scrollY;
+      saveGiftGuideSnapshot({
+        ...initialSnapshot,
+        shouldRestoreScroll: false,
+      });
+      let frame2 = 0;
+      const frame1 = requestAnimationFrame(() => {
+        frame2 = requestAnimationFrame(() => {
+          window.scrollTo({ top: targetScrollY, behavior: "auto" });
+        });
+      });
+      return () => {
+        cancelAnimationFrame(frame1);
+        cancelAnimationFrame(frame2);
+      };
+    }
+
     window.scrollTo({ top: 0, behavior: "auto" });
+    return undefined;
   }, []);
 
-  const budgetConfig = bag.market.giftBudgets;
-  const budgetOptions = budgetConfig.tiers;
+  useEffect(() => {
+    if (hasDevPreview) return;
+    if (recipient === null && occasion === null && budget === null) {
+      clearGiftGuideSnapshot();
+      return;
+    }
+    saveGiftGuideSnapshot({
+      recipient,
+      occasion,
+      budget,
+      market: bag.region,
+      scrollY: typeof window !== "undefined" ? window.scrollY : 0,
+      shouldRestoreScroll: false,
+    });
+  }, [hasDevPreview, recipient, occasion, budget, bag.region]);
 
   useEffect(() => {
     const previousRegion = previousRegionRef.current;
@@ -280,6 +374,19 @@ export default function GiftGuide() {
   const startOver = () => {
     dispatch({ type: "reset" });
     setBudgetClearedNotice(null);
+    clearGiftGuideSnapshot();
+  };
+
+  const handleOpenProduct = (productId: string) => {
+    saveProductNavContext(productId, GIFT_GUIDE_PRODUCT_NAV);
+    saveGiftGuideSnapshot({
+      recipient,
+      occasion,
+      budget,
+      market: bag.region,
+      scrollY: typeof window !== "undefined" ? window.scrollY : 0,
+      shouldRestoreScroll: true,
+    });
   };
 
   const baseUrl = import.meta.env.BASE_URL;
@@ -519,6 +626,7 @@ export default function GiftGuide() {
                     price={price.formatted}
                     loraNote={loraNote}
                     onAdd={() => bag.add(product.id)}
+                    onOpenProduct={handleOpenProduct}
                   />
                 ))}
               </div>

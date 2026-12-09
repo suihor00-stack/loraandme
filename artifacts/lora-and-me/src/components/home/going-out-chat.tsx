@@ -3,6 +3,10 @@ import { Link } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
 import { products, type Product } from "@/data/products";
 import { useBag } from "@/hooks/use-bag";
+import {
+  createProductLinkState,
+  saveProductNavContext,
+} from "@/lib/product-navigation";
 import "./going-out-chat.css";
 
 const plans = ["Work", "Date", "Coffee with friends"] as const;
@@ -361,10 +365,15 @@ function Recommendation({
   add: () => void;
 }) {
   const [added, setAdded] = useState(false);
+  const navContext = { source: "collection" as const, returnTo: "/shop" };
+  const linkState = createProductLinkState(navContext);
+  const handleProductClick = () => saveProductNavContext(product.id, navContext);
   return (
     <article className="home-chat-product min-w-0 border border-[#F7F3EE]/15 bg-[#F7F3EE]/5">
       <Link
         href={`/products/${product.id}`}
+        state={linkState}
+        onClick={handleProductClick}
         className="block"
         data-testid={`link-chat-product-${product.id}`}
       >
@@ -379,6 +388,8 @@ function Recommendation({
       <div className="p-3">
         <Link
           href={`/products/${product.id}`}
+          state={linkState}
+          onClick={handleProductClick}
           className="block text-sm leading-snug hover:text-[#D1BE9D]"
         >
           {product.name}
