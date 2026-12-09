@@ -1484,3 +1484,59 @@ mtime_ms = 1796795530638
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/238bd766-7e4e-4f9d-b2a7-674fcf948f91/644ca97b-970b-4e58-ba0b-ff5a4ae8b787"
 storage_version_token = "1796795560618401"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "7sctV5PxE-XHQfqKyAlDc"
+uri = "file://screenshots/gift-guide-p2-default-1440.jpg"
+type = "image"
+title = "1. Default State — Clean Borderless Options (1440px)"
+description = "Unselected Gift Guide options on Warm Ivory with transparent background, Deep Wine text, and reserved space for the handwritten underline."
+logical_id = "7821957a-4099-49e2-8080-c75305e65ff4"
+content_hash = "sha256:041220b40b680da87f01fe66ecada8771f10e2d261a94f4ae54cf3f448a835a4"
+size = 69429
+mtime_ms = 1796795880610
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/7821957a-4099-49e2-8080-c75305e65ff4/38698805-17c9-4d8b-9e8e-f170c7a70c07"
+storage_version_token = "1796795908851704"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "m4lHIAR9w2hyzqnZwY_3K"
+uri = "file://screenshots/gift-guide-p2-selected-hover-1440.jpg"
+type = "image"
+title = "2. Handwritten Underline Selected & Subtle Hover State (1440px)"
+description = "Our Story's exact hand-drawn Deep Wine SVG underline beneath My bestie, No occasion. Just because., and Under RM100 alongside subtle Butter Yellow hover tint on Birthday and non-overlapping 'my favourite!' annotation."
+logical_id = "612016c7-586f-4368-b0ca-356d1484c752"
+content_hash = "sha256:700a885563f1ffd795f31bedefc53aac47bdbe824a56094ae9654313cede7333"
+size = 70255
+mtime_ms = 1796795882938
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/612016c7-586f-4368-b0ca-356d1484c752/52a7c25b-c46a-49c0-8b5a-b8d80c116b05"
+storage_version_token = "1796795910170131"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "5WonzE4EWoWYzxIEWvum5"
+uri = "file://screenshots/gift-guide-p2-mobile-390.jpg"
+type = "image"
+title = "3. Mobile Handwritten Selection Preview (390px)"
+description = "Handwritten underlines tracking exact option text width on mobile with zero overlap against 'my favourite!' and zero horizontal overflow."
+logical_id = "344fb1be-c64a-4996-8da0-9b9cb022135f"
+content_hash = "sha256:b69b43f5e5a03b0d99027ca26630d4d89f2b07103de20f6c2d8b2fdb88c65ba6"
+size = 34607
+mtime_ms = 1796795884718
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/344fb1be-c64a-4996-8da0-9b9cb022135f/1221b31c-424b-4ad4-a48b-e651e041e64b"
+storage_version_token = "1796795911470587"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "02guGd3K9RFsv-3vtG8ko"
+uri = "file://screenshots/gift-guide-p2-mobile-430.jpg"
+type = "image"
+title = "4. Mobile Handwritten Selection Preview (430px)"
+description = "Balanced wrapping and 44px interactive targets at 430px."
+logical_id = "8d835eca-2c74-4bbb-bd4b-1bd3ab108d70"
+content_hash = "sha256:f099c4fd431727f72865093a552f6ead3cffe4cf57a8b95929d43983c88ee84c"
+size = 38110
+mtime_ms = 1796795886430
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/8d835eca-2c74-4bbb-bd4b-1bd3ab108d70/57987cc7-4cd2-4e5c-8751-815ba48ae3c5"
+storage_version_token = "1796795912747049"
+content_type = "image/jpeg"

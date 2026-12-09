@@ -44,9 +44,10 @@ function getDevPreviewState(): {
   occasion: GiftOccasion | null;
   budget: GiftBudgetId | null;
   lastInteraction: InteractionKind | null;
+  hoverOption: string | null;
 } {
   if (!import.meta.env.DEV || typeof window === "undefined") {
-    return { recipient: null, occasion: null, budget: null, lastInteraction: null };
+    return { recipient: null, occasion: null, budget: null, lastInteraction: null, hoverOption: null };
   }
   const mode = new URLSearchParams(window.location.search).get("__giftPreview");
   if (mode === "recipient") {
@@ -55,6 +56,7 @@ function getDevPreviewState(): {
       occasion: null,
       budget: null,
       lastInteraction: "recipient",
+      hoverOption: null,
     };
   }
   if (mode === "occasion" || mode === "selected") {
@@ -63,6 +65,7 @@ function getDevPreviewState(): {
       occasion: "No occasion. Just because.",
       budget: "under-100",
       lastInteraction: "occasion",
+      hoverOption: "Birthday",
     };
   }
   if (mode === "empty") {
@@ -71,9 +74,31 @@ function getDevPreviewState(): {
       occasion: "Anniversary",
       budget: "above-200",
       lastInteraction: "budget",
+      hoverOption: null,
     };
   }
-  return { recipient: null, occasion: null, budget: null, lastInteraction: null };
+  return { recipient: null, occasion: null, budget: null, lastInteraction: null, hoverOption: null };
+}
+
+function HandwrittenUnderline() {
+  return (
+    <svg
+      className="gift-guide-handwritten-underline"
+      viewBox="0 0 120 10"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M2 6.8 C 28 3.6, 74 8.0, 118 4.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
 }
 
 function HandwrittenArrow() {
@@ -286,10 +311,13 @@ export default function GiftGuide() {
                             onClick={() => selectRecipient(option)}
                             className="gift-guide-option"
                           >
-                            <span className="gift-guide-option-ghost" aria-hidden="true">
-                              {option}
+                            <span className="gift-guide-option-inner">
+                              <span className="gift-guide-option-ghost" aria-hidden="true">
+                                {option}
+                              </span>
+                              <span className="gift-guide-option-text">{option}</span>
+                              <HandwrittenUnderline />
                             </span>
-                            <span className="gift-guide-option-text">{option}</span>
                           </button>
                         );
                       })}
@@ -304,6 +332,7 @@ export default function GiftGuide() {
                     <div className="gift-guide-options">
                       {GIFT_OCCASIONS.map((option) => {
                         const selected = occasion === option;
+                        const isHoverPreview = devPreview.hoverOption === option;
                         const button = (
                           <button
                             key={option}
@@ -311,12 +340,15 @@ export default function GiftGuide() {
                             aria-pressed={selected}
                             data-testid={`gift-occasion-${option.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                             onClick={() => selectOccasion(option)}
-                            className="gift-guide-option"
+                            className={`gift-guide-option${isHoverPreview ? " is-preview-hover" : ""}`}
                           >
-                            <span className="gift-guide-option-ghost" aria-hidden="true">
-                              {option}
+                            <span className="gift-guide-option-inner">
+                              <span className="gift-guide-option-ghost" aria-hidden="true">
+                                {option}
+                              </span>
+                              <span className="gift-guide-option-text">{option}</span>
+                              <HandwrittenUnderline />
                             </span>
-                            <span className="gift-guide-option-text">{option}</span>
                           </button>
                         );
 
@@ -354,10 +386,13 @@ export default function GiftGuide() {
                             onClick={() => selectBudget(option.id)}
                             className="gift-guide-option"
                           >
-                            <span className="gift-guide-option-ghost" aria-hidden="true">
-                              {option.label}
+                            <span className="gift-guide-option-inner">
+                              <span className="gift-guide-option-ghost" aria-hidden="true">
+                                {option.label}
+                              </span>
+                              <span className="gift-guide-option-text">{option.label}</span>
+                              <HandwrittenUnderline />
                             </span>
-                            <span className="gift-guide-option-text">{option.label}</span>
                           </button>
                         );
                       })}
