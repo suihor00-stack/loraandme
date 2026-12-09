@@ -9,6 +9,10 @@ const plans = ["Work", "Date", "Coffee with friends"] as const;
 type Plan = typeof plans[number];
 type Occasion = Plan | "Gift";
 
+const allOptions: readonly Occasion[] = [...plans, "Gift"];
+const TAP_GLOW_CONFIRM_MS = 180;
+const SCROLL_CANCEL_PX = 10;
+
 const suggestions: Record<Plan, { line: string; products: { id: string; image: string }[] }> = {
   Work: {
     line: "Let's keep it polished, but still a little you.",
@@ -36,40 +40,6 @@ const suggestions: Record<Plan, { line: string; products: { id: string; image: s
   },
 };
 
-function IncomingTail() {
-  return (
-    <svg
-      className="home-chat-tail home-chat-tail-in"
-      viewBox="0 0 14 18"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M14 0 C14 9 9.5 14.8 0.5 17.2 C6.2 17.8 11.4 16 14 12 Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function OutgoingTail() {
-  return (
-    <svg
-      className="home-chat-tail home-chat-tail-out"
-      viewBox="0 0 14 18"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M0 0 C0 9 4.5 14.8 13.5 17.2 C7.8 17.8 2.6 16 0 12 Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
 function ChatLoraAvatar({ testId }: { testId: string }) {
   return (
     <span className="home-chat-avatar-wrap" data-testid={testId}>
@@ -88,10 +58,16 @@ function ChatLoraAvatar({ testId }: { testId: string }) {
 export function GoingOutChat() {
   const bag = useBag();
   const [choice, setChoice] = useState<Occasion | null>(null);
+  const [pressedOption, setPressedOption] = useState<Occasion | null>(null);
+  const [confirmingOption, setConfirmingOption] = useState<Occasion | null>(null);
   const reply = choice && choice !== "Gift" ? choice : null;
   const reducedMotion = useReducedMotion();
   const conversation = useRef<HTMLDivElement>(null);
   const [panelHeight, setPanelHeight] = useState<number | null>(null);
+
+  const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pointerStartRef = useRef<{ option: Occasion; x: number; y: number } | null>(null);
+  const lastPointerTypeRef = useRef<string>("mouse");
 
   useEffect(() => {
     const content = conversation.current;
@@ -116,13 +92,70 @@ export function GoingOutChat() {
     };
   }, []);
 
-  const choose = (plan: Occasion) => setChoice(plan);
-  const resetPlan = () => setChoice(null);
+  useEffect(() => {
+    return () => {
+      if (confirmTimerRef.current !== null) {
+        clearTimeout(confirmTimerRef.current);
+      }
+    };
+  }, []);
+
+  const clearPressed = () => {
+    pointerStartRef.current = null;
+    setPressedOption(null);
+  };
+
+  const handlePointerDown = (option: Occasion, event: React.PointerEvent<HTMLButtonElement>) => {
+    if (confirmingOption !== null || choice !== null) return;
+    lastPointerTypeRef.current = event.pointerType;
+    pointerStartRef.current = { option, x: event.clientX, y: event.clientY };
+    setPressedOption(option);
+  };
+
+  const handlePointerMove = (option: Occasion, event: React.PointerEvent<HTMLButtonElement>) => {
+    const start = pointerStartRef.current;
+    if (!start || start.option !== option) return;
+    const dx = Math.abs(event.clientX - start.x);
+    const dy = Math.abs(event.clientY - start.y);
+    if (dx > SCROLL_CANCEL_PX || dy > SCROLL_CANCEL_PX) {
+      clearPressed();
+    }
+  };
+
+  const choose = (plan: Occasion) => {
+    if (confirmingOption !== null || choice !== null) return;
+    clearPressed();
+
+    const shouldHoldGlow =
+      !reducedMotion &&
+      (lastPointerTypeRef.current === "touch" || lastPointerTypeRef.current === "pen");
+    if (!shouldHoldGlow) {
+      setChoice(plan);
+      return;
+    }
+
+    setConfirmingOption(plan);
+    confirmTimerRef.current = setTimeout(() => {
+      confirmTimerRef.current = null;
+      setConfirmingOption(null);
+      setChoice(plan);
+    }, TAP_GLOW_CONFIRM_MS);
+  };
+
+  const resetPlan = () => {
+    if (confirmTimerRef.current !== null) {
+      clearTimeout(confirmTimerRef.current);
+      confirmTimerRef.current = null;
+    }
+    clearPressed();
+    setConfirmingOption(null);
+    setChoice(null);
+  };
 
   return (
     <section
       id="today"
-      className="home-chat home-scroll-reveal scroll-mt-12 overflow-hidden bg-[#4A4D32] py-14 text-[#F7F3EE] md:py-24"
+      className="home-chat home-scroll-reveal scroll-mt-12 overflow-x-clip bg-[#4A4D32] py-14 text-[#F7F3EE] md:py-24"
       data-testid="section-going-out-chat"
     >
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 md:grid-cols-[.65fr_1.35fr] md:gap-12 md:px-[8vw]">
@@ -142,7 +175,9 @@ export function GoingOutChat() {
           initial={false}
           animate={{ height: panelHeight ?? "auto" }}
           transition={{ duration: reducedMotion ? 0 : 0.28, ease: "easeOut" }}
-          className="home-chat-window min-w-0 self-start overflow-hidden p-2 sm:p-6 md:p-8"
+          className={`home-chat-window min-w-0 self-start p-2 sm:p-6 md:p-8 ${
+            choice ? "overflow-hidden" : "overflow-visible"
+          }`}
           aria-label="Chat with Lora"
           data-state={choice ? "expanded" : "compact"}
         >
@@ -162,7 +197,6 @@ export function GoingOutChat() {
                   data-testid="text-chat-lora-opening"
                 >
                   Where are you going today?
-                  <IncomingTail />
                 </p>
               </div>
             </div>
@@ -174,25 +208,40 @@ export function GoingOutChat() {
                 role="group"
                 aria-label="Choose your plans"
               >
-                {plans.map((plan) => (
-                  <button
-                    key={plan}
-                    type="button"
-                    onClick={() => choose(plan)}
-                    className="home-chat-quick-reply"
-                    data-testid={`button-chat-choice-${plan.toLowerCase().replaceAll(" ", "-")}`}
-                  >
-                    {plan}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => choose("Gift")}
-                  className="home-chat-quick-reply"
-                  data-testid="link-chat-gift"
-                >
-                  Gift
-                </button>
+                {allOptions.map((option) => {
+                  const isPressed = pressedOption === option;
+                  const isConfirming = confirmingOption === option;
+                  const testId =
+                    option === "Gift"
+                      ? "link-chat-gift"
+                      : `button-chat-choice-${option.toLowerCase().replaceAll(" ", "-")}`;
+
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onPointerDown={(e) => handlePointerDown(option, e)}
+                      onPointerMove={(e) => handlePointerMove(option, e)}
+                      onPointerUp={clearPressed}
+                      onPointerCancel={clearPressed}
+                      onPointerLeave={clearPressed}
+                      onBlur={clearPressed}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          lastPointerTypeRef.current = "keyboard";
+                        }
+                      }}
+                      onClick={() => choose(option)}
+                      className={`home-chat-quick-reply${isPressed ? " is-pressed" : ""}${
+                        isConfirming ? " is-confirming" : ""
+                      }`}
+                      data-testid={testId}
+                      data-pressed={isPressed || isConfirming ? "true" : undefined}
+                    >
+                      {option}
+                    </button>
+                  );
+                })}
               </div>
             )}
 
@@ -204,7 +253,6 @@ export function GoingOutChat() {
                 data-testid="text-chat-user-choice"
               >
                 {choice}
-                <OutgoingTail />
               </p>
             )}
 
@@ -232,7 +280,6 @@ export function GoingOutChat() {
                         >
                           Let&apos;s find it.
                         </Link>
-                        <IncomingTail />
                       </p>
                     </div>
                   </div>
@@ -260,7 +307,6 @@ export function GoingOutChat() {
                         data-testid="text-chat-lora-reply"
                       >
                         {suggestions[reply].line}
-                        <IncomingTail />
                       </p>
                     </div>
                   </div>

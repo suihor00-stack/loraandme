@@ -1764,3 +1764,31 @@ mtime_ms = 1796803510386
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/47929d76-3dcf-4964-a8a3-8cc786ab18de/3b039504-fa69-4727-a12d-26368a3b60ac"
 storage_version_token = "1796803781945581"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "qzluBSvQmLtGdOBO4Uf4H"
+uri = "file://generated-artifacts/home-chat-fix-desktop-1440.jpg"
+type = "image"
+title = "Homepage Chat Fix — Desktop (1440px)"
+description = "Natural iMessage-style rounded-rectangle bubbles with seamless concave bottom-left tail, single circular avatar, and softly rounded Butter Yellow quick replies."
+logical_id = "cb355cc1-baa5-4ef9-b8ad-e734f06d5f8f"
+content_hash = "sha256:96fc4fbbe8019b44f7af033b20a647001eae38797387c198efbbce726b8835fd"
+size = 96857
+mtime_ms = 1796806658355
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/cb355cc1-baa5-4ef9-b8ad-e734f06d5f8f/6925492d-aea1-4263-9d67-572de2ea8882"
+storage_version_token = "1796806935318506"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "KyBEPPOq3kcHYGd7U_WMk"
+uri = "file://generated-artifacts/home-chat-fix-mobile-390.jpg"
+type = "image"
+title = "Homepage Chat Fix — Mobile (390px)"
+description = "Mobile 390px view showing natural rounded-rectangle incoming bubbles, seamless concave tail, 46px circular avatar, and naturally wrapped quick-reply pills with zero horizontal overflow."
+logical_id = "f6feefa4-a9a4-4aaa-8b90-b67ade3a2b95"
+content_hash = "sha256:3e1dcb983744a6d42453ab438295a01a41760ba7406851c3d5a99696fccb9977"
+size = 39924
+mtime_ms = 1796806660367
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/f6feefa4-a9a4-4aaa-8b90-b67ade3a2b95/d8d89fa7-88d7-4938-9bef-136614586980"
+storage_version_token = "1796806936677807"
+content_type = "image/jpeg"
