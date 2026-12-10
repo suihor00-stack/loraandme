@@ -1960,3 +1960,17 @@ mtime_ms = 1796838415035
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/50f2ee1f-ac79-4c99-81ca-a74099bb8b7d/cf1ab2cb-f811-4f94-9a61-6928370bc24c"
 storage_version_token = "1796838863981968"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "RHSMEg9mZyTJTWqA47a0x"
+uri = "file://generated-artifacts/lora-and-me-source.zip"
+type = "unspecified"
+title = "Lora & Me Source Code (Clean ZIP for GitHub)"
+description = "Clean source archive (249 files, 9.79 MB) containing the Lora & Me website, API server, shared libs, and workspace config — excluding node_modules, build output, temporary files, and secrets."
+logical_id = "fd0368a2-2c3c-4a2b-bcc8-7d09a99eee36"
+content_hash = "sha256:d5089ec6db9e42c89b6341fb6aff7431ce2762fe3d5a8610bef4e901fc893ff4"
+size = 10260623
+mtime_ms = 1796913761129
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1a6d855f-a49c-4264-a8b6-c416e959343d/fd0368a2-2c3c-4a2b-bcc8-7d09a99eee36/b55a8462-30bc-4fee-b8b6-f5a493459199"
+storage_version_token = "1796913771920189"
+content_type = "application/octet-stream"
