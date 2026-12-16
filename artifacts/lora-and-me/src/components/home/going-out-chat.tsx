@@ -356,7 +356,8 @@ export function GoingOutChat() {
                     data-testid="list-chat-recommendations"
                   >
                     {suggestions[reply].products.map(({ id, image }) => {
-                      const product = products.find((item) => item.id === id)!;
+                      const product = products.find((item) => item.id === id);
+                      if (!product) return null;
                       return (
                         <Recommendation
                           key={id}

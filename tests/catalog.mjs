@@ -1,0 +1,164 @@
+// Run from the repository root with Node 22+ and @electric-sql/pglite installed.
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { onRequest } from "../functions/api/admin/[[action]].js";
+import { onRequestGet } from "../functions/api/catalog.js";
+const db = new PGlite();
+const uid = "00000000-0000-4000-8000-000000000001";
+await db.exec(`create role anon; create role authenticated; create schema auth;
+create table auth.users(id uuid primary key); insert into auth.users values ('${uid}');
+create function auth.uid() returns uuid language sql as $$select '${uid}'::uuid$$;
+grant usage on schema auth to authenticated;`);
+await db.exec(readFileSync("supabase/migrations/001_lora.sql", "utf8"));
+const query = async (sql) => (await db.query(sql)).rows;
+await db.exec("set role anon");
+const catalog = () => query("select * from lora_catalog()");
+const rows = await catalog();
+assert.equal(rows.length, 12);
+assert.equal(rows[0].myr_cents, 4900);
+assert.equal(rows[0].sgd_cents, 1500);
+assert(!("sku" in rows[0] || "stock" in rows[0]));
+await assert.rejects(query("select * from lora_products"));
+await db.exec("set role authenticated");
+assert.deepEqual(await query("select * from lora_products"), []);
+await assert.rejects(query(`insert into lora_admins values ('${uid}')`));
+assert.deepEqual(
+  await query("update lora_products set stock=0 returning *"),
+  [],
+);
+await db.exec(
+  `reset role; insert into lora_admins values ('${uid}');set role authenticated`,
+);
+const [initial] = await query(
+  "select * from lora_products where id='little-heart'",
+);
+await assert.rejects(query("update lora_products set stock=-1"));
+await assert.rejects(query("update lora_products set myr_cents=0"));
+await assert.rejects(query("delete from lora_products"));
+await db.exec(
+  "update lora_products set published=false where id='stack-trio';update lora_products set stock=0 where id='pearl-drop'",
+);
+assert.equal((await catalog()).length, 10);
+console.log("Postgres permissions, constraints, catalog filters and seeds OK");
+const env = {
+  SUPABASE_URL: "https://project.invalid",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_local",
+};
+const rawFetch = global.fetch;
+const list = () => query("select * from lora_products order by position,id");
+let member = true;
+global.fetch = async (url, options) => {
+  const path = new URL(url).pathname;
+  const data = options.body ? JSON.parse(options.body) : null;
+  if (path === "/auth/v1/token")
+    return Response.json({ access_token: "test-session", expires_in: 600 });
+  if (path === "/rest/v1/rpc/lora_catalog")
+    return Response.json(await catalog());
+  assert.equal(options.headers.Authorization, "Bearer test-session");
+  if (path === "/rest/v1/lora_admins")
+    return Response.json(member ? [{ user_id: uid }] : []);
+  if (path === "/auth/v1/logout") return new Response(null, { status: 204 });
+  assert.equal(path, "/rest/v1/lora_products");
+  if (options.method === "GET") return Response.json(await list());
+  const cols = Object.keys(data);
+  assert(cols.every((c) => Object.hasOwn(initial, c)));
+  const params = cols.map((c, i) => "$" + (i + 1));
+  const filters = new URL(url).searchParams;
+  const values = Object.values(data);
+  let stmt;
+  if (options.method === "PATCH") {
+    values.push(filters.get("id").slice(3), filters.get("revision").slice(3));
+    stmt =
+      "update lora_products set " +
+      cols.map((c, i) => c + "=" + params[i]).join(",") +
+      " where id=$" +
+      (cols.length + 1) +
+      " and revision=$" +
+      (cols.length + 2);
+  } else
+    stmt =
+      "insert into lora_products(" +
+      cols.join(",") +
+      ") values (" +
+      params.join(",") +
+      ")";
+  const result = await db.query(stmt + " returning *", values);
+  return Response.json(result.rows);
+};
+const call = (
+  action,
+  method = "GET",
+  data,
+  cookie = "__Host-lora_admin=test-session",
+  origin = "https://store.test",
+) =>
+  onRequest({
+    env,
+    request: new Request("https://store.test/api/admin/" + action, {
+      method,
+      headers: { cookie, origin, "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }),
+  });
+assert.equal((await call("products", "GET", undefined, "")).status, 401);
+assert.equal(
+  (
+    await call(
+      "products",
+      "PATCH",
+      initial,
+      undefined,
+      "https://elsewhere.test",
+    )
+  ).status,
+  403,
+);
+member = false;
+assert.equal((await call("products")).status, 403);
+member = true;
+const login = await call(
+  "login",
+  "POST",
+  { email: "store@example.org", password: "local-only" },
+  "",
+);
+assert.match(
+  login.headers.get("set-cookie"),
+  /Secure; HttpOnly; SameSite=Strict/,
+);
+assert.deepEqual(await login.json(), { ok: true });
+assert.equal(
+  (await call("products", "PATCH", { ...initial, stock: -1 })).status,
+  400,
+);
+const saved = await call("products", "PATCH", {
+  ...initial,
+  myr_cents: 5880,
+  stock: 5,
+});
+assert.equal(saved.status, 200);
+assert.equal((await saved.json()).revision, 2);
+assert.equal((await call("products", "PATCH", initial)).status, 409);
+assert.equal((await (await onRequestGet({ env })).json())[0].myr_cents, 5880);
+assert.equal(
+  (
+    await call("products", "POST", {
+      ...initial,
+      stock: 5,
+      id: "new",
+      sku: "NEW",
+      published: false,
+    })
+  ).status,
+  200,
+);
+assert.equal((await catalog()).length, 10);
+assert.equal((await list()).length, 13);
+assert.match(
+  (await call("logout", "POST", {})).headers.get("set-cookie"),
+  /Max-Age=0/,
+);
+console.log("Pages Functions with mock Auth and REST transport OK");
+global.fetch = rawFetch;
+await db.close();

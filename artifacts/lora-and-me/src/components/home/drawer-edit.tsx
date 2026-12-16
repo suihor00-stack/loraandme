@@ -6,11 +6,12 @@ import {
   readHomeDrawerSnapshot,
   saveHomeDrawerSnapshot,
 } from "@/lib/product-navigation";
-import { drawerSpots, placeDrawerPopover, type PopoverPlacement } from "./drawer-geometry";
+import { drawerSpots as allSpots, placeDrawerPopover, type PopoverPlacement } from "./drawer-geometry";
 import { DrawerProductDetail, type DrawerDetailMode } from "./drawer-product-detail";
 import "./drawer-editorial.css";
 
 export function DrawerEdit({ imageSrc, price, add }: { imageSrc: string; price: (product: Product) => string; add: (id: string) => void }) {
+  const drawerSpots = allSpots.filter(spot => products.some(p => p.id === spot.id));
   const [active, setActive] = useState<string | null>(() => {
     const snap = readHomeDrawerSnapshot();
     if (snap?.shouldRestore && snap.selectedProductId && drawerSpots.some((s) => s.id === snap.selectedProductId)) {

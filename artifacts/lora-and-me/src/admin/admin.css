@@ -1,0 +1,504 @@
+.lmAdmin {
+  --wine: #642438;
+  --ink: #372a27;
+  --line: #e7e0d8;
+  --paper: #fffefa;
+  --mute: #776862;
+  background: #f8f6f1;
+  min-height: 100dvh;
+  color: var(--ink);
+  font:
+    14px/1.5 "DM Sans",
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.lmAdmin * {
+  box-sizing: border-box;
+}
+.lmAdmin :is(h1, h2, p) {
+  margin: 0;
+}
+.lmAdmin :is(button, a) {
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: none;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+}
+.lmAdmin button:hover {
+  color: var(--wine);
+}
+.lmAdmin button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.lmAdmin :focus-visible {
+  outline: 2px solid #976137;
+  outline-offset: 2px;
+}
+.lmAdmin button.lmPrimary {
+  background: var(--wine);
+  color: white;
+  border-radius: 9px;
+  padding: 12px 21px;
+  font-weight: 500;
+  min-height: 44px;
+}
+.lmAdmin .lmPrimary:hover {
+  background: #812e46;
+}
+.lmAdmin header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: static;
+  padding: 0;
+}
+.lmWrap {
+  width: min(1140px, 91vw);
+  margin: auto;
+}
+.lmAdmin header .lmWrap,
+.lmTitle,
+.lmBar,
+.lmTools,
+.lmRight,
+.lmLogin small,
+.lmAdmin .lmSearch,
+.lmChecks,
+.lmChecks label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.lmAdmin header .lmWrap {
+  height: 82px;
+}
+.lmLogo {
+  width: 86px;
+}
+.lmOver {
+  color: var(--wine);
+  font:
+    600 10px/1.4 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.2em;
+}
+header .lmOver {
+  border-left: 1px solid #dbd0c6;
+  padding: 5px 0 5px 20px;
+}
+.lmRight {
+  margin-left: auto;
+  gap: 24px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.lmTitle,
+.lmBar {
+  justify-content: space-between;
+}
+.lmTitle {
+  padding: 38px 0 26px;
+}
+.lmAdmin h1,
+.lmAdmin h2 {
+  font:
+    500 31px/1.35 "Fraunces",
+    "Songti SC",
+    serif;
+  letter-spacing: 0.025em;
+  color: var(--ink);
+}
+.lmAdmin h1 {
+  margin-top: 6px;
+}
+.lmAdmin h2 {
+  font-size: 23px;
+}
+.lmStats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.lmStats button {
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  background: var(--paper);
+  padding: 19px 22px 15px;
+  border: 1px solid var(--line);
+  color: var(--mute);
+  border-radius: 13px;
+  gap: 5px;
+  font-size: 13px;
+}
+.lmStats button b {
+  font:
+    400 35px/1.2 "Fraunces",
+    Georgia,
+    serif;
+  color: var(--ink);
+}
+.lmStats button:hover {
+  border-color: #b39991;
+}
+.lmStats button[aria-pressed="true"] {
+  background: var(--wine);
+  color: #fcf4e4;
+  border-color: var(--wine);
+}
+.lmStats button[aria-pressed="true"] b {
+  color: inherit;
+}
+.lmTools {
+  margin: 28px 0 14px;
+  gap: 10px;
+}
+.lmAdmin :is(input:not([type="checkbox"]), textarea, select),
+.lmSearch,
+.lmTools button {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 13px;
+  min-width: 0;
+  border: 1px solid #dfd7cc;
+  border-radius: 8px;
+  font: inherit;
+  width: 100%;
+  line-height: 1.5;
+}
+.lmSearch {
+  flex: 1;
+  max-width: 355px;
+  margin-right: auto;
+  color: var(--mute);
+}
+.lmAdmin .lmSearch input:not([type="checkbox"]) {
+  border: none;
+  padding: 0;
+}
+.lmAdmin .lmTools select,
+.lmTools button {
+  width: auto;
+}
+.lmTools button {
+  padding: 12px;
+}
+.lmList {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.lmAdmin .lmGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 3.1fr) 0.9fr 1.15fr 1.15fr 0.9fr 0.85fr 18px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 23px;
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.lmHead {
+  font-size: 12px;
+  color: var(--mute);
+  background: #f1eee7;
+}
+.lmAdmin .lmRow {
+  border-top: 1px solid #eee9e1;
+}
+.lmAdmin .lmRow:hover {
+  background: #fbf5ec;
+}
+.lmProduct {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.lmProduct img {
+  width: 52px;
+  height: 57px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.lmAdmin small {
+  display: block;
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.lmAdmin .lmProduct small {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.lmBadge {
+  font-size: 12px;
+  color: #744731;
+  background: #f7eadd;
+  border-radius: 20px;
+  padding: 5px 10px;
+  justify-self: start;
+}
+.lmBadge.isLive {
+  color: #375339;
+  background: #e7efe4;
+}
+.lmBadge:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin: 0 6px 2px 0;
+  background: currentColor;
+}
+.lmQty,
+.lmCat,
+.lmRow > svg,
+.lmAdmin .lmFoot {
+  color: var(--mute);
+  font-size: 13px;
+}
+.lmAdmin .lmFoot {
+  padding: 18px 0 48px;
+}
+.lmEmpty {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  padding: 50px;
+  gap: 12px;
+}
+.lmEmpty button {
+  text-decoration: underline;
+}
+.lmAdmin dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: min(510px, 100%);
+  height: 100dvh;
+  max-width: 100%;
+  max-height: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+.lmAdmin dialog::backdrop {
+  background: #291c1e6b;
+}
+body:has(.lmAdmin dialog[open]) {
+  overflow: hidden;
+}
+.lmAdmin dialog form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.lmBar {
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--line);
+}
+.lmBar:last-child {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+}
+.lmAdmin fieldset {
+  border: none;
+  padding: 22px 26px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+}
+.lmAdmin fieldset,
+.lmAdmin label,
+.lmLogin form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lmAdmin label {
+  font-size: 13px;
+  gap: 7px;
+}
+.lmAdmin label :is(input, textarea, select) {
+  font-size: 15px;
+}
+.lmAdmin .lmChecks {
+  flex-wrap: wrap;
+}
+.lmChecks label {
+  flex-direction: row;
+}
+.lmChecks input {
+  accent-color: var(--wine);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.lmPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.lmAdmin [role="alert"] {
+  background: #fff0e9;
+  color: #962f23;
+  padding: 12px 18px;
+}
+.lmToast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #323d2d;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lmLogin {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+.lmPhoto {
+  background: center / cover url("/images/v2-wide.jpg");
+}
+.lmLogin section {
+  display: grid;
+  place-items: center;
+}
+.lmLogin form {
+  width: min(360px, 85%);
+  gap: 22px;
+}
+.lmLogin .lmLogo {
+  width: 115px;
+  margin-bottom: 18px;
+}
+.lmLogin h1 {
+  margin-top: -18px;
+  margin-bottom: 8px;
+}
+.lmLogin small {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+@media (max-width: 850px) {
+  .lmLogin {
+    grid-template-columns: 1fr;
+  }
+  .lmPhoto {
+    display: none;
+  }
+  .lmAdmin header .lmWrap {
+    height: 68px;
+  }
+  .lmLogo {
+    width: 75px;
+  }
+  .lmStats {
+    gap: 6px;
+  }
+  .lmStats button {
+    padding: 12px 6px;
+    justify-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .lmStats button b {
+    font-size: 26px;
+  }
+  .lmAdmin .lmGrid {
+    grid-template-columns: 2fr 1fr 1fr 0.75fr 0.85fr 15px;
+    font-size: 13px;
+    padding: 12px;
+    gap: 6px;
+  }
+  .lmCat,
+  .lmHead span:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  .lmAdmin header .lmOver,
+  .lmAdmin .lmHead,
+  .lmRow > svg {
+    display: none;
+  }
+  .lmTitle {
+    padding: 23px 0 18px;
+  }
+  .lmAdmin h1 {
+    font-size: 25px;
+  }
+  .lmAdmin button.lmPrimary {
+    padding: 10px 15px;
+  }
+  .lmRight {
+    gap: 14px;
+    font-size: 12px;
+  }
+  .lmTools {
+    gap: 6px;
+    margin: 18px 0 12px;
+  }
+  .lmAdmin .lmSearch {
+    gap: 6px;
+    padding: 10px;
+  }
+  .lmAdmin .lmTools select {
+    padding: 10px 5px;
+  }
+  .lmAdmin .lmGrid {
+    grid-template-columns: auto auto 1fr;
+    gap: 8px 14px;
+    padding: 14px;
+    font-size: 13px;
+  }
+  .lmProduct {
+    grid-column: 1/3;
+    gap: 10px;
+  }
+  .lmProduct img {
+    width: 43px;
+    height: 48px;
+  }
+  .lmQty {
+    justify-self: end;
+  }
+  .lmQty:before {
+    content: "库存 ";
+  }
+  .lmBadge {
+    grid-area: 1/3;
+    justify-self: end;
+    white-space: nowrap;
+  }
+  .lmBar,
+  .lmAdmin fieldset {
+    padding: 16px;
+  }
+  .lmAdmin .lmChecks {
+    gap: 12px;
+  }
+}

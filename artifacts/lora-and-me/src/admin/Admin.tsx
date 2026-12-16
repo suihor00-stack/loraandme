@@ -1,0 +1,621 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  ArrowUpRight,
+  Plus,
+  Search,
+  ChevronRight,
+  LogOut,
+  X,
+  RefreshCw,
+  Check,
+  LockKeyhole,
+  ArrowRight,
+  PackageOpen,
+} from "lucide-react";
+import type { RecordRow } from "./catalog";
+import "./admin.css";
+
+const categories = {
+  necklaces: "项链",
+  earrings: "耳饰",
+  rings: "戒指",
+  bracelets: "手链",
+};
+const tags = {
+  everyday: "日常",
+  "date-night": "约会",
+  "work-days": "通勤",
+  gift: "礼物",
+};
+const qualities = {
+  hypoallergenic: "低敏",
+  waterResistant: "防水",
+  tarnishResistant: "抗氧化",
+};
+const empty: RecordRow = {
+  id: "",
+  sku: "",
+  revision: 0,
+  name: "",
+  category: "necklaces",
+  image: "",
+  note: "",
+  stock: 0,
+  myr_cents: 0,
+  sgd_cents: 0,
+  published: false,
+  featured: false,
+  moods: [],
+  specs: {
+    size: "",
+    material: "",
+    hypoallergenic: false,
+    waterResistant: false,
+    tarnishResistant: false,
+  },
+};
+const visible = (p: RecordRow) => p.published && p.stock !== 0;
+const money = (n: number) => (n / 100).toFixed(2);
+const status = (p: RecordRow) =>
+  !p.published ? "已下架" : p.stock === 0 ? "售罄" : "上架中";
+const tabs = [
+  { label: "全部商品", match: () => true },
+  { label: "上架中", match: visible },
+  { label: "待盘点", match: (p: RecordRow) => p.stock === null },
+  {
+    label: "低库存",
+    match: (p: RecordRow) => p.stock !== null && p.stock <= 5,
+  },
+  { label: "已下架", match: (p: RecordRow) => !p.published },
+];
+type Client = (action: string, method?: string, data?: unknown) => Promise<any>;
+class LoginRequired extends Error {}
+const api: Client = async (action, method = "GET", data) => {
+  const r = await fetch("/api/admin/" + action, {
+    method,
+    cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+    body: data ? JSON.stringify(data) : undefined,
+    signal: AbortSignal.timeout(18000),
+  });
+  if (!r.headers.get("content-type")?.includes("application/json"))
+    throw Error("未连接 Pages Functions");
+  const out = await r.json();
+  if (action === "products" && (r.status === 401 || r.status === 403))
+    throw new LoginRequired(out.error);
+  if (!r.ok) throw Error(out.error || "连接失败");
+  return out;
+};
+const message = (e: unknown) => (e instanceof Error ? e.message : "请稍后重试");
+export default function Admin({
+  client = api,
+  demo = false,
+}: {
+  client?: Client;
+  demo?: boolean;
+}) {
+  const [items, setItems] = useState<RecordRow[] | null>(null),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(true);
+  const [editing, edit] = useState<RecordRow | null>(null),
+    [q, search] = useState(""),
+    [tab, setTab] = useState(0),
+    [category, setCategory] = useState("");
+  const [toast, setToast] = useState("");
+  function reset() {
+    setItems(null);
+    edit(null);
+    search("");
+    setTab(0);
+    setCategory("");
+    setToast("");
+  }
+  async function refresh(login?: FormData) {
+    setBusy(true);
+    setError("");
+    try {
+      if (login) await client("login", "POST", Object.fromEntries(login));
+      setItems(await client("products"));
+    } catch (e) {
+      if (e instanceof LoginRequired) reset();
+      if (!(e instanceof LoginRequired && e.message === "请重新登录" && !items))
+        setError(message(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  useEffect(() => {
+    document.title = "商品管理 · Lora & Me";
+    void refresh();
+  }, []);
+  useEffect(() => {
+    if (toast) {
+      const t = setTimeout(() => setToast(""), 3200);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+  }, [toast]);
+  async function logout() {
+    setBusy(true);
+    setError("");
+    try {
+      await client("logout", "POST", {});
+      reset();
+    } catch {
+      setError("登出失败，请重试");
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function save(row: RecordRow) {
+    try {
+      const updated: RecordRow = await client(
+        "products",
+        row.revision ? "PATCH" : "POST",
+        row,
+      );
+      setItems((prev) =>
+        row.revision
+          ? prev!.map((r) => (r.id === row.id ? updated : r))
+          : [updated, ...prev!],
+      );
+      edit(null);
+      setToast(updated.name + " 已保存");
+      setError("");
+      if (!row.revision) {
+        setTab(0);
+        search("");
+        setCategory("");
+      }
+    } catch (e) {
+      if (e instanceof LoginRequired) {
+        reset();
+        setError(e.message);
+      } else throw e;
+    }
+  }
+  const logo = (
+    <img
+      src="/brand/logo-stacked-wine.svg"
+      alt="Lora & Me"
+      className="lmLogo"
+    />
+  );
+  if (!items)
+    return (
+      <main className="lmAdmin lmLogin">
+        <div className="lmPhoto" />
+        <section>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void refresh(new FormData(e.currentTarget));
+            }}
+          >
+            {logo}
+            <p className="lmOver">STORE ADMIN</p>
+            <h1>管理员登录</h1>
+            <label>
+              邮箱
+              <input
+                name="email"
+                type="email"
+                required
+                autoComplete="username"
+              />
+            </label>
+            <label>
+              密码
+              <input
+                name="password"
+                type="password"
+                required
+                autoComplete="current-password"
+              />
+            </label>
+            {error && <p role="alert">{error}</p>}
+            <button className="lmPrimary" disabled={busy}>
+              {busy ? "正在连接…" : "登录后台"} <ArrowRight size={17} />
+            </button>
+            <small>
+              <LockKeyhole size={14} /> 仅限已授权的店铺管理员
+            </small>
+          </form>
+        </section>
+      </main>
+    );
+  const rows = items.filter(
+    (p) =>
+      tabs[tab].match(p) &&
+      (!category || category === p.category) &&
+      [p.name, p.id, p.sku, categories[p.category]]
+        .join(" ")
+        .toLowerCase()
+        .includes(q.trim().toLowerCase()),
+  );
+  return (
+    <div className="lmAdmin">
+      <header>
+        <div className="lmWrap">
+          {logo}
+          <span className="lmOver">STORE ADMIN</span>
+          <div className="lmRight">
+            {demo ? (
+              <span>离线体验 · 刷新后重置</span>
+            ) : (
+              <>
+                <a href="/shop" target="_blank" rel="noreferrer">
+                  查看店铺 <ArrowUpRight size={15} />
+                </a>
+                <button onClick={logout} disabled={busy}>
+                  <LogOut size={16} />
+                  退出
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+      <main className="lmWrap">
+        <div className="lmTitle">
+          <div>
+            <p className="lmOver">COLLECTION</p>
+            <h1>商品管理</h1>
+          </div>
+          <button
+            className="lmPrimary"
+            disabled={busy}
+            onClick={() => edit(empty)}
+          >
+            <Plus size={18} />
+            新增商品
+          </button>
+        </div>
+        <section className="lmStats">
+          {tabs.map((t, i) => (
+            <button
+              key={t.label}
+              aria-pressed={i === tab}
+              onClick={() => setTab(i)}
+            >
+              <span>{t.label}</span>
+              <b>{items.filter(t.match).length}</b>
+            </button>
+          ))}
+        </section>
+        <div className="lmTools">
+          <div className="lmSearch">
+            <Search size={18} />
+            <input
+              aria-label="搜索商品"
+              value={q}
+              onChange={(e) => search(e.target.value)}
+              placeholder="搜索名称或 SKU"
+            />
+          </div>
+          <select
+            aria-label="筛选分类"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="">全部分类</option>
+            {Object.entries(categories).map(([k, v]) => (
+              <option value={k} key={k}>
+                {v}
+              </option>
+            ))}
+          </select>
+          <button
+            disabled={busy}
+            onClick={() => refresh()}
+            aria-label="刷新商品"
+          >
+            <RefreshCw size={17} />
+          </button>
+        </div>
+        {error && <p role="alert">{error}</p>}
+        <section className="lmList">
+          <div className="lmGrid lmHead">
+            <span>商品 · {rows.length}</span>
+            <span>分类</span>
+            <span>马来西亚</span>
+            <span>新加坡</span>
+            <span>库存</span>
+            <span>状态</span>
+          </div>
+          {rows.map((p) => (
+            <button
+              disabled={busy}
+              className="lmGrid lmRow"
+              key={p.id}
+              onClick={() => edit(p)}
+            >
+              <span className="lmProduct">
+                <img src={p.image} alt="" />
+                <span>
+                  {p.name}
+                  <small>{p.sku}</small>
+                </span>
+              </span>
+              <span className="lmCat">{categories[p.category]}</span>
+              <span>RM {money(p.myr_cents)}</span>
+              <span>S$ {money(p.sgd_cents)}</span>
+              <span className="lmQty">
+                {p.stock === null ? "待盘点" : p.stock}
+              </span>
+              <span className={"lmBadge " + (visible(p) ? "isLive" : "")}>
+                {status(p)}
+              </span>
+              <ChevronRight size={16} />
+            </button>
+          ))}
+          {!rows.length && (
+            <div className="lmEmpty">
+              <PackageOpen />
+              <p>没有符合条件的商品</p>
+              <button
+                onClick={() => {
+                  setTab(0);
+                  search("");
+                  setCategory("");
+                }}
+              >
+                清除筛选
+              </button>
+            </div>
+          )}
+        </section>
+        <p className="lmFoot">
+          低库存包含 0 至 5 件。待盘点表示库存未知，库存为 0 时商品会自动隐藏。
+        </p>
+      </main>
+      {toast && (
+        <div className="lmToast" role="status">
+          <Check size={16} />
+          {toast}
+        </div>
+      )}
+      {editing && <Editor row={editing} close={() => edit(null)} save={save} />}
+    </div>
+  );
+}
+function Editor({
+  row: p,
+  close,
+  save,
+}: {
+  row: RecordRow;
+  close: () => void;
+  save: (r: RecordRow) => Promise<void>;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  useEffect(() => {
+    const el = ref.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    const data = new FormData(e.currentTarget);
+    const str = (key: string) => String(data.get(key) || "").trim();
+    const cents = (key: string) => Math.round(Number(str(key)) * 100);
+    const sku = str("sku").toUpperCase();
+    try {
+      await save({
+        id: p.id || str("id"),
+        revision: p.revision,
+        sku,
+        name: str("name"),
+        image: str("image"),
+        note: str("note"),
+        stock: str("stock") === "" ? null : Number(str("stock")),
+        myr_cents: cents("myr"),
+        sgd_cents: cents("sgd"),
+        featured: data.has("featured"),
+        published: data.has("published"),
+        category: str("category") as RecordRow["category"],
+        moods: data.getAll("moods") as RecordRow["moods"],
+        specs: {
+          size: str("size"),
+          material: str("material"),
+          hypoallergenic: data.has("hypoallergenic"),
+          tarnishResistant: data.has("tarnishResistant"),
+          waterResistant: data.has("waterResistant"),
+        },
+      });
+    } catch (e) {
+      setError(message(e));
+      setBusy(false);
+    }
+  }
+  return (
+    <dialog
+      ref={ref}
+      aria-label="商品资料"
+      onCancel={(e) => {
+        e.preventDefault();
+        if (!busy) close();
+      }}
+    >
+      <form onSubmit={submit}>
+        <div className="lmBar">
+          <h2>{p.id ? "编辑商品" : "新增商品"}</h2>
+          <button
+            aria-label="关闭"
+            type="button"
+            disabled={busy}
+            onClick={close}
+          >
+            <X size={21} />
+          </button>
+        </div>
+        <fieldset disabled={busy}>
+          <label>
+            商品名称
+            <input required maxLength={120} name="name" defaultValue={p.name} />
+          </label>
+          {!p.id && (
+            <label>
+              网址代号（英文小写、数字和短横线）
+              <input
+                required
+                maxLength={63}
+                pattern="[a-z0-9][a-z0-9\-]*"
+                placeholder="gold-heart"
+                name="id"
+              />
+            </label>
+          )}
+          <div className="lmPair">
+            <label>
+              SKU
+              <input
+                required
+                maxLength={48}
+                name="sku"
+                pattern="[A-Za-z0-9][A-Za-z0-9_\-]*"
+                defaultValue={p.sku}
+              />
+            </label>
+            <label>
+              分类
+              <select name="category" defaultValue={p.category}>
+                {Object.entries(categories).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="lmPair">
+            {(["myr", "sgd"] as const).map((k) => (
+              <label key={k}>
+                {k === "myr" ? "马来西亚 · RM" : "新加坡 · S$"}
+                <input
+                  name={k}
+                  type="number"
+                  min=".01"
+                  max="999999.99"
+                  step=".01"
+                  required
+                  defaultValue={
+                    p.id
+                      ? money(p[(k + "_cents") as "myr_cents" | "sgd_cents"])
+                      : ""
+                  }
+                />
+              </label>
+            ))}
+          </div>
+          <label>
+            库存数量
+            <input
+              name="stock"
+              placeholder="待盘点"
+              required={p.stock !== null}
+              type="number"
+              min="0"
+              max="1000000"
+              defaultValue={p.stock ?? ""}
+            />
+          </label>
+          <div className="lmChecks">
+            <label>
+              <input
+                type="checkbox"
+                name="published"
+                defaultChecked={p.published}
+              />
+              上架
+            </label>
+            <label>
+              <input
+                name="featured"
+                type="checkbox"
+                defaultChecked={p.featured}
+              />
+              首页推荐
+            </label>
+          </div>
+          <small>库存为 0 时自动隐藏，补货后已勾选上架的商品会恢复展示。</small>
+          <label>
+            图片地址（/images/ 路径或 HTTPS 链接）
+            <input
+              name="image"
+              required
+              maxLength={1000}
+              defaultValue={p.image}
+              placeholder="/images/v2-p-necklace.jpg"
+            />
+          </label>
+          <label>
+            商品介绍
+            <textarea
+              name="note"
+              maxLength={1500}
+              rows={3}
+              defaultValue={p.note}
+            />
+          </label>
+          <label>
+            材质
+            <input
+              required
+              name="material"
+              maxLength={300}
+              defaultValue={p.specs.material}
+            />
+          </label>
+          <label>
+            尺寸
+            <input
+              required
+              name="size"
+              maxLength={200}
+              defaultValue={p.specs.size}
+            />
+          </label>
+          <div className="lmChecks">
+            {Object.entries(qualities).map(([k, v]) => (
+              <label key={k}>
+                <input
+                  type="checkbox"
+                  name={k}
+                  defaultChecked={!!p.specs[k as keyof typeof qualities]}
+                />
+                {v}
+              </label>
+            ))}
+          </div>
+          <div className="lmChecks">
+            {Object.entries(tags).map(([k, v]) => (
+              <label key={k}>
+                <input
+                  type="checkbox"
+                  name="moods"
+                  value={k}
+                  defaultChecked={p.moods.includes(k as keyof typeof tags)}
+                />
+                {v}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {error && <p role="alert">{error}</p>}
+        <div className="lmBar">
+          <button type="button" disabled={busy} onClick={close}>
+            取消
+          </button>
+          <button className="lmPrimary" disabled={busy}>
+            {busy ? "保存中…" : "保存商品"}
+          </button>
+        </div>
+      </form>
+    </dialog>
+  );
+}

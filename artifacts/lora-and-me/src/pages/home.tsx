@@ -40,7 +40,7 @@ export default function Home() {
     };
   }, []);
 
-  const featured = featuredIds.map((id) => products.find((product) => product.id === id)).filter((product): product is Product => !!product);
+  const featured = import.meta.env.VITE_LIVE_CATALOG === "true" ? products.filter(p => p.featured) : featuredIds.map((id) => products.find((product) => product.id === id)).filter((product): product is Product => !!product);
   const price = (product: Product) => bag.formatPrice(product);
 
   return <div className={`min-h-[100dvh] overflow-x-clip bg-[#F7F3EE] text-[#2E2622] ${burgundyColourway ? "home-burgundy-colorway" : "home-original-colorway"}`} data-colourway={burgundyColourway ? "burgundy" : "original"}>
@@ -70,7 +70,7 @@ export default function Home() {
         </div>
         <DrawerEdit imageSrc={image("drawer.jpg")} price={price} add={bag.add}/>
 
-        <LorasPicks products={featured} price={price}/>
+        {featured.length > 0 && <LorasPicks products={featured} price={price}/>}
       </section>
 
       <GoingOutChat/>
