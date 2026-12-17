@@ -75,12 +75,31 @@ const Ctx = createContext<BagCtx | null>(null);
 const KEY = "lora-me-preview-bag";
 const CARD_KEY = "lora-me-gift-card";
 
+// Variant IDs are stable when a merchant changes the SKU, price or photo.
+function resolveLine(id: string): Product | undefined {
+  const [productId, optionId, extra] = id.split(":");
+  const product = products.find((item) => item.id === productId);
+  if (!product || extra !== undefined) return;
+  const options = product.specs.options;
+  if (!options?.length) return optionId === undefined ? product : undefined;
+  const selected = options.find((option) => option.id === optionId && option.available);
+  if (!selected) return;
+  const label = [selected.color, selected.size].filter(Boolean).join(" / ");
+  return {
+    ...product,
+    name: product.name + " · " + label,
+    image: [product.image, ...(product.specs.gallery ?? [])][selected.photo] || product.image,
+    price: selected.myr_cents / 100,
+    sgd: selected.sgd_cents / 100,
+  };
+}
+
 function readBag(): Line[] {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "[]");
     if (!Array.isArray(v)) return [];
     return v
-      .filter((l) => l && typeof l.id === "string" && products.some((p) => p.id === l.id))
+      .filter((l) => l && typeof l.id === "string" && resolveLine(l.id))
       .map((l) => ({ id: l.id, qty: Math.max(1, Math.min(99, Math.floor(Number(l.qty)) || 1)) }));
   } catch {
     return [];
@@ -170,7 +189,11 @@ export function BagProvider({ children }: { children: ReactNode }) {
     return resolveProductMarketPrice(productId, region);
   };
 
-  const formatPrice = (p: Product | string): string => resolvePrice(p).formatted;
+  const formatPrice = (p: Product | string): string => {
+    const price = resolvePrice(p);
+    const product = typeof p === "string" ? products.find(item => item.id === p) : p;
+    return product?.specs.options?.length && price.status === "confirmed" ? "From " + price.formatted : price.formatted;
+  };
   const priceOf = (p: Product): number | null => resolvePrice(p).amount;
   const fmt = (n: number): string => formatMarketAmount(n, market);
 
@@ -178,9 +201,9 @@ export function BagProvider({ children }: { children: ReactNode }) {
     () =>
       raw
         .map((line) => {
-          const product = products.find((item) => item.id === line.id);
+          const product = resolveLine(line.id);
           if (!product) return null;
-          const pricing = resolveProductMarketPrice(product.id, region);
+          const pricing = resolveProductMarketPrice(line.id, region);
           const lineTotal = pricing.status === "confirmed" && pricing.amount !== null ? pricing.amount * line.qty : null;
           return { ...line, product, pricing, lineTotal };
         })
@@ -208,12 +231,18 @@ export function BagProvider({ children }: { children: ReactNode }) {
     [region, lines],
   );
 
-  const add = (id: string) =>
+  const add = (id: string) => {
+    if (products.find(p => p.id === id)?.specs.options?.length) {
+      window.location.assign("/products/" + encodeURIComponent(id));
+      return;
+    }
+    if (!resolveLine(id)) return;
     setRaw((r) =>
       r.some((l) => l.id === id)
         ? r.map((l) => (l.id === id ? { ...l, qty: Math.min(99, l.qty + 1) } : l))
         : [...r, { id, qty: 1 }],
     );
+  };
 
   const setQty = (id: string, qty: number) =>
     setRaw((r) => (qty <= 0 ? r.filter((l) => l.id !== id) : r.map((l) => (l.id === id ? { ...l, qty: Math.min(99, qty) } : l))));

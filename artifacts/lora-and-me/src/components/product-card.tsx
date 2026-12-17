@@ -191,7 +191,7 @@ export function ProductCard({
               setAdded(true);
               window.setTimeout(() => setAdded(false), 2400);
             }}
-            aria-label={`Add ${p.name} to bag`}
+            aria-label={p.specs.options?.length ? "Choose options for " + p.name : `Add ${p.name} to bag`}
             className={`product-home-add absolute bottom-3 left-3 border px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8976A] ${
               added
                 ? "border-[#4A4D32] bg-[#4A4D32] text-[#F7F3EE]"
@@ -199,7 +199,7 @@ export function ProductCard({
             }`}
             data-testid={`button-add-${p.id}`}
           >
-            {added ? "Added" : "Add to bag"}
+            {p.specs.options?.length ? "Choose options" : added ? "Added" : "Add to bag"}
           </button>
         )}
       </div>
@@ -260,7 +260,7 @@ export function ProductCard({
                 setAdded(true);
                 window.setTimeout(() => setAdded(false), 2400);
               }}
-              aria-label={`Add ${p.name} to ${brand ? "cart" : "bag"}`}
+              aria-label={p.specs.options?.length ? "Choose options for " + p.name : `Add ${p.name} to ${brand ? "cart" : "bag"}`}
               className={
                 brand
                   ? `mt-5 w-full rounded-[4px] border px-3 py-3 text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#582D40] ${
@@ -276,7 +276,7 @@ export function ProductCard({
               }
               data-testid={`button-add-${p.id}`}
             >
-              {added ? "Added" : brand ? "Add to cart" : "Add to bag"}
+              {p.specs.options?.length ? "Choose options" : added ? "Added" : brand ? "Add to cart" : "Add to bag"}
             </button>
             <p
               role="status"

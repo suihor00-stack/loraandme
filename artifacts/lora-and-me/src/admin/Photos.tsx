@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import { useRef, useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight, ImagePlus, X } from "lucide-react";
 
@@ -67,6 +68,7 @@ export function Photos({
   setPhotos: (photos: Photo[]) => void;
   demo: boolean;
 }) {
+  const { tr } = useLanguage();
   const picker = useRef<HTMLInputElement>(null);
   const owned = useRef(new Set<string>());
   const [entry, change] = useState(""),
@@ -127,9 +129,9 @@ export function Photos({
     warn("");
   }
   return (
-    <section className="lmPhotos" aria-label="商品照片">
+    <section className="lmPhotos" aria-label={tr("商品照片")}>
       <div className="lmPhotoTitle">
-        商品照片 <span>{photos.length} / 6</span>
+        {tr("商品照片")} <span>{photos.length} / 6</span>
       </div>
       {photos.length > 0 && (
         <div className="lmPhotoGrid">
@@ -137,13 +139,13 @@ export function Photos({
             <div className="lmThumb" key={src}>
               <img
                 src={src}
-                alt={"商品照片 " + (i + 1)}
+                alt={tr("商品照片 ") + (i + 1)}
                 referrerPolicy="no-referrer"
               />
               <button
                 type="button"
                 className="lmRemove"
-                aria-label={"移除照片 " + (i + 1)}
+                aria-label={tr("移除照片 ") + (i + 1)}
                 onClick={() => remove(i)}
               >
                 <X size={15} />
@@ -151,22 +153,22 @@ export function Photos({
               <div>
                 <button
                   type="button"
-                  aria-label={"前移照片 " + (i + 1)}
+                  aria-label={tr("前移照片 ") + (i + 1)}
                   disabled={i === 0}
                   onClick={() => move(i, i - 1)}
                 >
                   <ArrowLeft size={14} />
                 </button>
                 {i === 0 ? (
-                  <b>主图</b>
+                  <b>{tr("主图")}</b>
                 ) : (
                   <button type="button" onClick={() => move(i, 0)}>
-                    设主图
+                    {tr("设主图")}
                   </button>
                 )}
                 <button
                   type="button"
-                  aria-label={"后移照片 " + (i + 1)}
+                  aria-label={tr("后移照片 ") + (i + 1)}
                   disabled={i === photos.length - 1}
                   onClick={() => move(i, i + 1)}
                 >
@@ -207,20 +209,22 @@ export function Photos({
             }}
           >
             <ImagePlus size={21} />
-            选择或拖入照片
+            {tr("选择或拖入照片")}
           </button>
           <small>
-            JPG、PNG 或 WebP，每张最多 15 MB。
+            {tr("JPG、PNG 或 WebP，每张最多 15 MB。")}
             {demo
-              ? "离线体验仅本页预览。"
-              : "保存时压缩并上传，持有链接的人可查看图片。移除照片不会删除云端文件。"}
+              ? tr("离线体验仅本页预览。")
+              : tr(
+                  "保存时压缩并上传，持有链接的人可查看图片。移除照片不会删除云端文件。",
+                )}
           </small>
           <details>
-            <summary>使用图片链接</summary>
+            <summary>{tr("使用图片链接")}</summary>
             <div className="lmAttach">
               <input
-                aria-label="图片地址"
-                placeholder="/images/ 或 https://"
+                aria-label={tr("图片地址")}
+                placeholder={tr("/images/ 或 https://")}
                 value={entry}
                 maxLength={1000}
                 onChange={(e) => change(e.target.value)}
@@ -232,13 +236,13 @@ export function Photos({
                 }}
               />
               <button type="button" onClick={attach}>
-                添加
+                {tr("添加")}
               </button>
             </div>
           </details>
         </>
       )}
-      {warning && <p role="alert">{warning}</p>}
+      {warning && <p role="alert">{tr(warning)}</p>}
     </section>
   );
 }

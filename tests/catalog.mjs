@@ -21,6 +21,7 @@ grant insert on storage.objects to authenticated;`);
 await db.exec(
   readFileSync("supabase/migrations/002_product_photos.sql", "utf8"),
 );
+await db.exec(readFileSync("supabase/migrations/003_variants.sql", "utf8"));
 const photoInsert =
   "insert into storage.objects values ('lora-product-photos','catalog/11111111-2222-3333-4444-555555555555.jpg')";
 const query = async (sql) => (await db.query(sql)).rows;
@@ -94,7 +95,9 @@ global.fetch = async (url, options) => {
   assert(cols.every((c) => Object.hasOwn(initial, c)));
   const params = cols.map((c, i) => "$" + (i + 1));
   const filters = new URL(url).searchParams;
-  const values = Object.values(data);
+  const values = cols.map((k) =>
+    k === "variants" ? JSON.stringify(data[k]) : data[k],
+  );
   let stmt;
   if (options.method === "PATCH") {
     values.push(filters.get("id").slice(3), filters.get("revision").slice(3));
@@ -230,5 +233,66 @@ assert.match(
   /Max-Age=0/,
 );
 console.log("Pages Functions with mock Auth and REST transport OK");
+const v = {
+  id: "bbbbbbbb-1111-4444-bbbb-100000000001",
+  color: "Gold",
+  size: "40 cm",
+  sku: "LM-G40",
+  myr_cents: 5900,
+  sgd_cents: 1900,
+  stock: 2,
+  photo: 0,
+};
+const v2 = {
+  ...v,
+  id: "bbbbbbbb-1111-4444-bbbb-100000000002",
+  size: "45 cm",
+  sku: "LM-G45",
+  stock: 3,
+  myr_cents: 6200,
+  sgd_cents: 1750,
+  photo: 1,
+};
+const current = (await list())[0];
+for (const invalid of [
+  [v, v],
+  [v, { ...v2, size: "40 CM" }],
+  [{ ...v, sku: current.sku }],
+  [{ ...v, stock: -1 }],
+  [{ ...v, photo: 6 }],
+])
+  assert.equal(
+    (await call("products", "PATCH", { ...current, variants: invalid })).status,
+    400,
+  );
+const writeVariants = (row, variants) =>
+  call("products", "PATCH", { ...row, variants });
+const product = await (await writeVariants(current, [v, v2])).json();
+assert.equal(product.stock, 5);
+assert.equal(product.myr_cents, 5900);
+assert.equal(product.sgd_cents, 1750);
+assert.equal(product.variants[1].sku, v2.sku);
+const publicOptions = (await catalog())[0].specs.options;
+assert.equal(publicOptions.length, 2);
+assert.equal(publicOptions[1].photo, 1);
+assert(!("sku" in publicOptions[0] || "stock" in publicOptions[0]));
+await assert.rejects(
+  query("update lora_products set sku='LM-G40' where id='layer-set'"),
+);
+await assert.rejects(query("select * from lora_sku_registry"));
+const partial = await (
+  await writeVariants(product, [{ ...v, stock: 0 }, v2])
+).json();
+assert.equal(partial.myr_cents, 6200);
+assert.equal((await catalog())[0].specs.options[0].available, false);
+assert.equal((await writeVariants(product, [v])).status, 409);
+const zero = await (await writeVariants(partial, [{ ...v, stock: 0 }])).json();
+assert.equal(zero.stock, 0);
+assert.equal((await catalog()).length, 9);
+assert.equal((await writeVariants({ ...zero, stock: 3 }, [])).status, 200);
+assert.equal((await catalog()).length, 10);
+console.log(
+  "Variant pricing, shared stock, private SKUs, atomic edits, duplicate and sold out checks OK",
+);
 global.fetch = rawFetch;
 await db.close();

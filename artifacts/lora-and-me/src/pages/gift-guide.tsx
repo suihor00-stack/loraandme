@@ -187,11 +187,11 @@ function GiftGuideProductCard({
           <button
             type="button"
             onClick={handleAdd}
-            aria-label={`Add ${product.name} to bag`}
+            aria-label={product.specs.options?.length ? "Choose options for " + product.name : `Add ${product.name} to bag`}
             data-testid={`button-add-${product.id}`}
             className={`gift-guide-card-add${added ? " is-added" : ""}`}
           >
-            {added ? "Added" : "Add to bag"}
+            {product.specs.options?.length ? "Choose options" : added ? "Added" : "Add to bag"}
           </button>
           <p
             role="status"

@@ -21,6 +21,7 @@ export default function ProductPage() {
   const bag = useBag();
   const product = products.find((item) => item.id === id);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [optionId, selectOption] = useState("");
   const [status, setStatus] = useState("");
   const [backNav, setBackNav] = useState<ResolvedProductBackNav>(() =>
     readProductNavContext(id),
@@ -29,6 +30,7 @@ export default function ProductPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     setSelectedImage(0);
+    selectOption("");
     setStatus("");
     setBackNav(readProductNavContext(id));
     if (product) {
@@ -48,7 +50,11 @@ export default function ProductPage() {
     }
   }, [id, product]);
 
-  const price = product ? bag.formatPrice(product) : "";
+  const options = product?.specs.options ?? [];
+  const selected = options.find((v) => v.id === optionId && v.available);
+  const needsSelection = options.length > 0 && !selected;
+  const lineId = selected ? id + ":" + selected.id : id;
+  const price = product ? bag.formatPrice(lineId) : "";
   const detailSpecs = product
     ? [
         ["Material", product.specs.material],
@@ -69,8 +75,8 @@ export default function ProductPage() {
     : [];
 
   const add = () => {
-    if (!product) return;
-    bag.add(product.id);
+    if (!product || needsSelection) return;
+    bag.add(lineId);
     setStatus("Good choice. I wear this one too.");
     window.setTimeout(() => setStatus(""), 3000);
   };
@@ -162,7 +168,33 @@ export default function ProductPage() {
             <h1 className="mt-3 text-4xl font-bold leading-tight text-[#582D40] md:text-6xl">
               {product.name}
             </h1>
-            <p className="mt-4 text-xl text-[#3D2C29]">{price}</p>
+            <p aria-live="polite" className="mt-4 text-xl text-[#3D2C29]">{price}</p>
+            {options.length > 0 && (
+              <fieldset className="mt-6">
+                <legend className="mb-3 text-sm font-semibold text-[#582D40]">
+                  {[options.some(v => v.color) && "Color", options.some(v => v.size) && "Size"].filter(Boolean).join(" / ")}
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {options.map((v) => (
+                    <button
+                      key={v.id}
+                      type="button"
+                      disabled={!v.available}
+                      aria-pressed={selected?.id === v.id}
+                      onClick={() => {
+                        selectOption(v.id);
+                        setSelectedImage(v.photo);
+                        setStatus("");
+                      }}
+                      className="min-h-11 max-w-full break-words rounded-sm border border-[#582D40]/30 px-4 py-2 text-sm text-[#582D40] hover:border-[#582D40] aria-pressed:bg-[#582D40] aria-pressed:text-[#F8F1E6] disabled:cursor-not-allowed disabled:opacity-55"
+                    >
+                      {[v.color, v.size].filter(Boolean).join(" / ")}
+                      {!v.available && " · Sold out"}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
 
             <div className="mt-8 border-y border-[#582D40]/15 py-6">
               <p className="text-sm font-semibold text-[#582D40]">
@@ -220,10 +252,11 @@ export default function ProductPage() {
             <button
               type="button"
               onClick={add}
+              disabled={needsSelection}
               className="mt-8 w-full bg-[#582D40] px-6 py-4 font-medium text-[#F8F1E6] transition-colors duration-200 hover:bg-[#F7EBC0] hover:text-[#582D40] active:bg-[#EFE0A8] active:text-[#582D40] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#582D40] disabled:cursor-not-allowed disabled:bg-[#582D40]/40 disabled:text-[#F8F1E6]/80"
               data-testid={`button-add-product-${product.id}`}
             >
-              Add to cart · {price}
+              {needsSelection ? "Choose an option" : "Add to cart · " + price}
             </button>
             <p
               role="status"

@@ -25,6 +25,57 @@ const isImage = (value) =>
   validText(value, 1000) &&
   ((/^\/images\/[\w./-]+$/.test(value) && !value.includes("..")) ||
     /^https:\/\/[^\s/]+\/\S+$/.test(value));
+function variants(input, row) {
+  if (!Array.isArray(input) || input.length > 60) return null;
+  const skus = new Set([row.sku]),
+    ids = new Set(),
+    pairs = new Set();
+  const rows = [];
+  let total = 0;
+  for (const v of input) {
+    if (
+      !v ||
+      typeof v.color !== "string" ||
+      typeof v.size !== "string" ||
+      typeof v.sku !== "string" ||
+      typeof v.id !== "string" ||
+      !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(v.id) ||
+      !validInt(v.myr_cents, 99999999, 1) ||
+      !validInt(v.sgd_cents, 99999999, 1) ||
+      !validInt(v.stock, 1000000) ||
+      !validInt(v.photo, row.specs.gallery?.length || 0)
+    )
+      return null;
+    const { id, myr_cents, sgd_cents, stock, photo } = v;
+    const color = v.color.trim(),
+      size = v.size.trim(),
+      sku = v.sku.trim().toUpperCase();
+    const pair = JSON.stringify([color.toLowerCase(), size.toLowerCase()]);
+    if (
+      (!color && !size) ||
+      color.length > 48 ||
+      size.length > 48 ||
+      !/^[A-Z0-9][A-Z0-9_-]{0,47}$/.test(sku) ||
+      ids.has(id) ||
+      skus.has(sku) ||
+      pairs.has(pair)
+    )
+      return null;
+    ids.add(id);
+    skus.add(sku);
+    pairs.add(pair);
+    total += stock;
+    rows.push({ id, sku, color, size, myr_cents, sgd_cents, stock, photo });
+  }
+  if (total > 1000000) return null;
+  if (rows.length) {
+    const priced = total ? rows.filter((x) => x.stock > 0) : rows;
+    row.stock = total;
+    row.myr_cents = Math.min(...priced.map((x) => x.myr_cents));
+    row.sgd_cents = Math.min(...priced.map((x) => x.sgd_cents));
+  }
+  return rows;
+}
 function fields(p) {
   const gallery = p.specs?.gallery;
   if (
@@ -107,11 +158,11 @@ export async function onRequest({ request, env }) {
     return fail(403, "请求来源无效");
   let body = {};
   if (write && !upload) {
-    if (Number(request.headers.get("Content-Length")) > 24000)
+    if (Number(request.headers.get("Content-Length")) > 64000)
       return fail(413, "数据过长");
     try {
       const raw = await request.text();
-      body = raw.length <= 24000 && JSON.parse(raw);
+      body = raw.length <= 64000 && JSON.parse(raw);
     } catch {
       body = null;
     }
@@ -250,6 +301,10 @@ export async function onRequest({ request, env }) {
       !/^[a-z0-9][a-z0-9-]*$/.test(body.id)
     )
       return fail(400, "请检查商品资料、图片地址、价格和库存");
+    if (body.variants !== undefined) {
+      row.variants = variants(body.variants, row);
+      if (!row.variants) return fail(400, "请检查规格、库存及重复的 SKU");
+    }
     let query = "";
     if (method === "PATCH") {
       if (!validInt(body.revision, 2147483647, 1))
@@ -261,7 +316,12 @@ export async function onRequest({ request, env }) {
     }
     const res = await call(table + query, method, row);
     if (res.status === 409) return fail(409, "商品网址或 SKU 已被使用");
-    if (!res.ok) return fail(400, "保存失败，请检查资料与权限");
+    if (!res.ok) {
+      const issue = await res.json().catch(() => null);
+      if (issue?.code === "PGRST204" && row.variants)
+        return fail(503, "请先执行 003_variants.sql，再刷新后台");
+      return fail(400, "保存失败，请检查资料与权限");
+    }
     const [updated] = await res.json();
     return updated ? reply(updated) : fail(409, "商品已被修改，请刷新后重试");
   } catch {

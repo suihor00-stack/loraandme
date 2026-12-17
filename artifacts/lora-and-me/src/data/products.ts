@@ -5,7 +5,18 @@
 export type Category = "necklaces" | "earrings" | "rings" | "bracelets";
 export type Mood = "everyday" | "date-night" | "work-days" | "gift";
 
+export interface ProductOption {
+  id: string;
+  color: string;
+  size: string;
+  myr_cents: number;
+  sgd_cents: number;
+  photo: number;
+  available: boolean;
+}
+
 export interface Specs {
+  options?: ProductOption[];
   gallery?: string[]; // Secondary images, ordered after Product.image
   material: string;
   hypoallergenic: boolean;

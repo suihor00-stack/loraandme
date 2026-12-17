@@ -1,3 +1,5 @@
+import { useLanguage, LanguageButton } from "./language";
+import { Variants, readVariants, type Draft } from "./Variants";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
@@ -65,7 +67,10 @@ const tabs = [
   { label: "待盘点", match: (p: RecordRow) => p.stock === null },
   {
     label: "低库存",
-    match: (p: RecordRow) => p.stock !== null && p.stock <= 5,
+    match: (p: RecordRow) =>
+      p.variants?.length
+        ? p.variants.some((v) => v.stock <= 5)
+        : p.stock !== null && p.stock <= 5,
   },
   { label: "已下架", match: (p: RecordRow) => !p.published },
 ];
@@ -95,6 +100,7 @@ export default function Admin({
   client?: Client;
   demo?: boolean;
 }) {
+  const { lang, tr } = useLanguage();
   const [items, setItems] = useState<RecordRow[] | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(true);
@@ -126,7 +132,9 @@ export default function Admin({
     }
   }
   useEffect(() => {
-    document.title = "商品管理 · Lora & Me";
+    document.title = tr("商品管理") + " · Lora & Me";
+  }, [tr]);
+  useEffect(() => {
     void refresh();
   }, []);
   useEffect(() => {
@@ -161,7 +169,7 @@ export default function Admin({
           : [updated, ...prev!],
       );
       edit(null);
-      setToast(updated.name + " 已保存");
+      setToast(updated.name + " " + tr("已保存"));
       setError("");
       if (!row.revision) {
         setTab(0);
@@ -184,7 +192,7 @@ export default function Admin({
   );
   if (!items)
     return (
-      <main className="lmAdmin lmLogin">
+      <main lang={lang} className="lmAdmin lmLogin">
         <div className="lmPhoto" />
         <section>
           <form
@@ -193,11 +201,14 @@ export default function Admin({
               void refresh(new FormData(e.currentTarget));
             }}
           >
-            {logo}
+            <div className="lmVariantHead">
+              {logo}
+              <LanguageButton />
+            </div>
             <p className="lmOver">STORE ADMIN</p>
-            <h1>管理员登录</h1>
+            <h1>{tr("管理员登录")}</h1>
             <label>
-              邮箱
+              {tr("邮箱")}
               <input
                 name="email"
                 type="email"
@@ -206,7 +217,7 @@ export default function Admin({
               />
             </label>
             <label>
-              密码
+              {tr("密码")}
               <input
                 name="password"
                 type="password"
@@ -214,12 +225,12 @@ export default function Admin({
                 autoComplete="current-password"
               />
             </label>
-            {error && <p role="alert">{error}</p>}
+            {error && <p role="alert">{tr(error)}</p>}
             <button className="lmPrimary" disabled={busy}>
-              {busy ? "正在连接…" : "登录后台"} <ArrowRight size={17} />
+              {busy ? tr("正在连接…") : tr("登录后台")} <ArrowRight size={17} />
             </button>
             <small>
-              <LockKeyhole size={14} /> 仅限已授权的店铺管理员
+              <LockKeyhole size={14} /> {tr("仅限已授权的店铺管理员")}
             </small>
           </form>
         </section>
@@ -229,28 +240,36 @@ export default function Admin({
     (p) =>
       tabs[tab].match(p) &&
       (!category || category === p.category) &&
-      [p.name, p.id, p.sku, categories[p.category]]
+      [
+        p.name,
+        p.id,
+        p.sku,
+        categories[p.category],
+        tr(categories[p.category]),
+        ...(p.variants ?? []).flatMap((v) => [v.sku, v.color, v.size]),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
   );
   return (
-    <div className="lmAdmin">
+    <div lang={lang} className="lmAdmin">
       <header>
         <div className="lmWrap">
           {logo}
           <span className="lmOver">STORE ADMIN</span>
           <div className="lmRight">
+            <LanguageButton />
             {demo ? (
-              <span>离线体验 · 刷新后重置</span>
+              <span>{tr("离线体验 · 刷新后重置")}</span>
             ) : (
               <>
                 <a href="/shop" target="_blank" rel="noreferrer">
-                  查看店铺 <ArrowUpRight size={15} />
+                  {tr("查看店铺")} <ArrowUpRight size={15} />
                 </a>
                 <button onClick={logout} disabled={busy}>
                   <LogOut size={16} />
-                  退出
+                  {tr("退出")}
                 </button>
               </>
             )}
@@ -261,7 +280,7 @@ export default function Admin({
         <div className="lmTitle">
           <div>
             <p className="lmOver">COLLECTION</p>
-            <h1>商品管理</h1>
+            <h1>{tr("商品管理")}</h1>
           </div>
           <button
             className="lmPrimary"
@@ -269,7 +288,7 @@ export default function Admin({
             onClick={() => edit(empty)}
           >
             <Plus size={18} />
-            新增商品
+            {tr("新增商品")}
           </button>
         </div>
         <section className="lmStats">
@@ -279,7 +298,7 @@ export default function Admin({
               aria-pressed={i === tab}
               onClick={() => setTab(i)}
             >
-              <span>{t.label}</span>
+              <span>{tr(t.label)}</span>
               <b>{items.filter(t.match).length}</b>
             </button>
           ))}
@@ -288,41 +307,43 @@ export default function Admin({
           <div className="lmSearch">
             <Search size={18} />
             <input
-              aria-label="搜索商品"
+              aria-label={tr("搜索商品")}
               value={q}
               onChange={(e) => search(e.target.value)}
-              placeholder="搜索名称或 SKU"
+              placeholder={tr("搜索名称或 SKU")}
             />
           </div>
           <select
-            aria-label="筛选分类"
+            aria-label={tr("筛选分类")}
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >
-            <option value="">全部分类</option>
+            <option value="">{tr("全部分类")}</option>
             {Object.entries(categories).map(([k, v]) => (
               <option value={k} key={k}>
-                {v}
+                {tr(v)}
               </option>
             ))}
           </select>
           <button
             disabled={busy}
             onClick={() => refresh()}
-            aria-label="刷新商品"
+            aria-label={tr("刷新商品")}
           >
             <RefreshCw size={17} />
           </button>
         </div>
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert">{tr(error)}</p>}
         <section className="lmList">
           <div className="lmGrid lmHead">
-            <span>商品 · {rows.length}</span>
-            <span>分类</span>
-            <span>马来西亚</span>
-            <span>新加坡</span>
-            <span>库存</span>
-            <span>状态</span>
+            <span>
+              {tr("商品 ·")} {rows.length}
+            </span>
+            <span>{tr("分类")}</span>
+            <span>{tr("马来西亚")}</span>
+            <span>{tr("新加坡")}</span>
+            <span>{tr("库存")}</span>
+            <span>{tr("状态")}</span>
           </div>
           {rows.map((p) => (
             <button
@@ -335,17 +356,25 @@ export default function Admin({
                 <img src={p.image} alt="" />
                 <span>
                   {p.name}
-                  <small>{p.sku}</small>
+                  <small>
+                    {p.sku}
+                    {!!p.variants?.length &&
+                      " · " + tr("规格") + " × " + p.variants.length}
+                  </small>
                 </span>
               </span>
-              <span className="lmCat">{categories[p.category]}</span>
-              <span>RM {money(p.myr_cents)}</span>
-              <span>S$ {money(p.sgd_cents)}</span>
+              <span className="lmCat">{tr(categories[p.category])}</span>
+              <span>
+                {!!p.variants?.length && tr("起价 ")}RM {money(p.myr_cents)}
+              </span>
+              <span>
+                {!!p.variants?.length && tr("起价 ")}S$ {money(p.sgd_cents)}
+              </span>
               <span className="lmQty">
-                {p.stock === null ? "待盘点" : p.stock}
+                {p.stock === null ? tr("待盘点") : p.stock}
               </span>
               <span className={"lmBadge " + (visible(p) ? "isLive" : "")}>
-                {status(p)}
+                {tr(status(p))}
               </span>
               <ChevronRight size={16} />
             </button>
@@ -353,7 +382,7 @@ export default function Admin({
           {!rows.length && (
             <div className="lmEmpty">
               <PackageOpen />
-              <p>没有符合条件的商品</p>
+              <p>{tr("没有符合条件的商品")}</p>
               <button
                 onClick={() => {
                   setTab(0);
@@ -361,13 +390,15 @@ export default function Admin({
                   setCategory("");
                 }}
               >
-                清除筛选
+                {tr("清除筛选")}
               </button>
             </div>
           )}
         </section>
         <p className="lmFoot">
-          低库存包含 0 至 5 件。待盘点表示库存未知，库存为 0 时商品会自动隐藏。
+          {tr(
+            "单品或任一规格剩余 0 至 5 件计为低库存。待盘点表示库存未知，库存合计为 0 时商品会自动隐藏。",
+          )}
         </p>
       </main>
       {toast && (
@@ -379,6 +410,7 @@ export default function Admin({
       {editing && (
         <Editor
           demo={demo}
+          allowNewVariants={!items.length || items[0].variants !== undefined}
           row={editing}
           close={() => edit(null)}
           save={save}
@@ -389,11 +421,13 @@ export default function Admin({
 }
 function Editor({
   demo,
+  allowNewVariants,
   row: p,
   close,
   save,
 }: {
   demo: boolean;
+  allowNewVariants: boolean;
   row: RecordRow;
   close: () => void;
   save: (r: RecordRow) => Promise<void>;
@@ -404,6 +438,10 @@ function Editor({
     [p.image, ...(p.specs.gallery ?? [])]
       .filter(Boolean)
       .map((src) => ({ src })),
+  );
+  const { tr } = useLanguage();
+  const [drafts, setDrafts] = useState<Draft[]>(() =>
+    (p.variants ?? []).map((v) => ({ ...v, src: photos[v.photo]?.src })),
   );
   const [changed, markChanged] = useState(false);
   const [busy, setBusy] = useState(false),
@@ -423,6 +461,9 @@ function Editor({
     const sku = str("sku").toUpperCase();
     try {
       if (!photos.length) throw Error("请至少添加一张商品照片");
+      const variants = readVariants(drafts, photos, data, sku);
+      const available = variants.filter((v) => v.stock > 0);
+      const priced = available.length ? available : variants;
       const [image, ...gallery] = demo
         ? photos.map((photo) =>
             photo.file ? URL.createObjectURL(photo.file) : photo.src,
@@ -436,9 +477,18 @@ function Editor({
         name: str("name"),
         image,
         note: str("note"),
-        stock: str("stock") === "" ? null : Number(str("stock")),
-        myr_cents: cents("myr"),
-        sgd_cents: cents("sgd"),
+        ...(variants.length || p.variants?.length ? { variants } : {}),
+        stock: variants.length
+          ? variants.reduce((n, v) => n + v.stock, 0)
+          : str("stock") === ""
+            ? null
+            : Number(str("stock")),
+        myr_cents: variants.length
+          ? Math.min(...priced.map((v) => v.myr_cents))
+          : cents("myr"),
+        sgd_cents: variants.length
+          ? Math.min(...priced.map((v) => v.sgd_cents))
+          : cents("sgd"),
         featured: data.has("featured"),
         published: data.has("published"),
         category: str("category") as RecordRow["category"],
@@ -460,7 +510,7 @@ function Editor({
   return (
     <dialog
       ref={ref}
-      aria-label="商品资料"
+      aria-label={tr("商品资料")}
       onCancel={(e) => {
         e.preventDefault();
         if (!busy) close();
@@ -468,9 +518,10 @@ function Editor({
     >
       <form onSubmit={submit}>
         <div className="lmBar">
-          <h2>{p.id ? "编辑商品" : "新增商品"}</h2>
+          <h2>{p.id ? tr("编辑商品") : tr("新增商品")}</h2>
+          <LanguageButton />
           <button
-            aria-label="关闭"
+            aria-label={tr("关闭")}
             type="button"
             disabled={busy}
             onClick={close}
@@ -480,12 +531,12 @@ function Editor({
         </div>
         <fieldset disabled={busy}>
           <label>
-            商品名称
+            {tr("商品名称")}
             <input required maxLength={120} name="name" defaultValue={p.name} />
           </label>
           {!p.id && (
             <label>
-              网址代号（英文小写、数字和短横线）
+              {tr("网址代号（英文小写、数字和短横线）")}
               <input
                 required
                 maxLength={63}
@@ -507,48 +558,52 @@ function Editor({
               />
             </label>
             <label>
-              分类
+              {tr("分类")}
               <select name="category" defaultValue={p.category}>
                 {Object.entries(categories).map(([k, v]) => (
                   <option key={k} value={k}>
-                    {v}
+                    {tr(v)}
                   </option>
                 ))}
               </select>
             </label>
           </div>
-          <div className="lmPair">
-            {(["myr", "sgd"] as const).map((k) => (
-              <label key={k}>
-                {k === "myr" ? "马来西亚 · RM" : "新加坡 · S$"}
-                <input
-                  name={k}
-                  type="number"
-                  min=".01"
-                  max="999999.99"
-                  step=".01"
-                  required
-                  defaultValue={
-                    p.id
-                      ? money(p[(k + "_cents") as "myr_cents" | "sgd_cents"])
-                      : ""
-                  }
-                />
-              </label>
-            ))}
+          <div className="lmSingle" hidden={!!drafts.length}>
+            <div className="lmPair">
+              {(["myr", "sgd"] as const).map((k) => (
+                <label key={k}>
+                  {k === "myr" ? tr("马来西亚 · RM") : tr("新加坡 · S$")}
+                  <input
+                    name={k}
+                    disabled={!!drafts.length}
+                    type="number"
+                    min=".01"
+                    max="999999.99"
+                    step=".01"
+                    required
+                    defaultValue={
+                      p.id
+                        ? money(p[(k + "_cents") as "myr_cents" | "sgd_cents"])
+                        : ""
+                    }
+                  />
+                </label>
+              ))}
+            </div>
+            <label>
+              {tr("库存数量")}
+              <input
+                name="stock"
+                disabled={!!drafts.length}
+                placeholder={tr("待盘点")}
+                required={p.stock !== null}
+                type="number"
+                min="0"
+                max="1000000"
+                defaultValue={p.stock ?? ""}
+              />
+            </label>
           </div>
-          <label>
-            库存数量
-            <input
-              name="stock"
-              placeholder="待盘点"
-              required={p.stock !== null}
-              type="number"
-              min="0"
-              max="1000000"
-              defaultValue={p.stock ?? ""}
-            />
-          </label>
           <div className="lmChecks">
             <label>
               <input
@@ -556,7 +611,7 @@ function Editor({
                 name="published"
                 defaultChecked={p.published}
               />
-              上架
+              {tr("上架")}
             </label>
             <label>
               <input
@@ -564,10 +619,12 @@ function Editor({
                 type="checkbox"
                 defaultChecked={p.featured}
               />
-              首页推荐
+              {tr("首页推荐")}
             </label>
           </div>
-          <small>库存为 0 时自动隐藏，补货后已勾选上架的商品会恢复展示。</small>
+          <small>
+            {tr("库存为 0 时自动隐藏，补货后已勾选上架的商品会恢复展示。")}
+          </small>
           <Photos
             demo={demo}
             photos={photos}
@@ -576,8 +633,13 @@ function Editor({
               setPhotos(next);
             }}
           />
+          {demo || p.variants !== undefined || (!p.id && allowNewVariants) ? (
+            <Variants drafts={drafts} change={setDrafts} photos={photos} />
+          ) : (
+            <small>{tr("请先执行 003_variants.sql，再刷新后台")}</small>
+          )}
           <label>
-            商品介绍
+            {tr("商品介绍")}
             <textarea
               name="note"
               maxLength={1500}
@@ -586,7 +648,7 @@ function Editor({
             />
           </label>
           <label>
-            材质
+            {tr("材质")}
             <input
               required
               name="material"
@@ -595,7 +657,7 @@ function Editor({
             />
           </label>
           <label>
-            尺寸
+            {drafts.length ? tr("尺寸说明") : tr("尺寸")}
             <input
               required
               name="size"
@@ -611,7 +673,7 @@ function Editor({
                   name={k}
                   defaultChecked={!!p.specs[k as keyof typeof qualities]}
                 />
-                {v}
+                {tr(v)}
               </label>
             ))}
           </div>
@@ -624,18 +686,18 @@ function Editor({
                   value={k}
                   defaultChecked={p.moods.includes(k as keyof typeof tags)}
                 />
-                {v}
+                {tr(v)}
               </label>
             ))}
           </div>
         </fieldset>
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert">{tr(error)}</p>}
         <div className="lmBar">
           <button type="button" disabled={busy} onClick={close}>
-            取消
+            {tr("取消")}
           </button>
           <button className="lmPrimary" disabled={busy}>
-            {busy ? progress || "保存中…" : "保存商品"}
+            {busy ? tr(progress) || tr("保存中…") : tr("保存商品")}
           </button>
         </div>
       </form>

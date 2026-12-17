@@ -460,7 +460,7 @@ function Recommendation({
             className="hidden min-h-10 px-1 text-xs text-[#D1BE9D] underline underline-offset-4 md:inline-flex md:items-center"
             data-testid={`button-chat-add-${product.id}`}
           >
-            {added ? "Added" : "Add to bag"}
+            {product.specs.options?.length ? "Choose options" : added ? "Added" : "Add to bag"}
           </button>
         </div>
         <Link

@@ -73,7 +73,7 @@ export const DrawerProductDetail = forwardRef<HTMLElement, Props>(function Drawe
         <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
       </Link>
     ) : (
-      <button type="button" onClick={() => { if (!added) onAdded(); }} className="drawer-detail-add" data-testid={`button-drawer-add-${product.id}`}>{added ? "Added to bag" : "Add to bag"}<span aria-hidden="true">{added ? "✓" : "+"}</span></button>
+      <button type="button" onClick={() => { if (!added) onAdded(); }} className="drawer-detail-add" data-testid={`button-drawer-add-${product.id}`}>{product.specs.options?.length ? "Choose options" : added ? "Added to bag" : "Add to bag"}<span aria-hidden="true">{added ? "✓" : "+"}</span></button>
     )}
   </aside>;
 });
