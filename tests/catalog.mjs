@@ -48,11 +48,15 @@ const env = {
 const rawFetch = global.fetch;
 const list = () => query("select * from lora_products order by position,id");
 let member = true;
+let redirectLogin = false;
 global.fetch = async (url, options) => {
   const path = new URL(url).pathname;
   const data = options.body ? JSON.parse(options.body) : null;
-  if (path === "/auth/v1/token")
+  if (path === "/auth/v1/token") {
+    assert.equal(options.redirect, "manual");
+    if (redirectLogin) return Response.redirect("https://elsewhere.invalid", 307);
     return Response.json({ access_token: "test-session", expires_in: 600 });
+  }
   if (path === "/rest/v1/rpc/lora_catalog")
     return Response.json(await catalog());
   assert.equal(options.headers.Authorization, "Bearer test-session");
@@ -117,12 +121,13 @@ assert.equal(
 member = false;
 assert.equal((await call("products")).status, 403);
 member = true;
-const login = await call(
-  "login",
-  "POST",
-  { email: "store@example.org", password: "local-only" },
-  "",
-);
+const credentials = { email: "store@example.org", password: "local-only" };
+redirectLogin = true;
+const redirected = await call("login", "POST", credentials, "");
+assert.equal(redirected.status, 503);
+assert.equal(redirected.headers.get("set-cookie"), null);
+redirectLogin = false;
+const login = await call("login", "POST", credentials, "");
 assert.match(
   login.headers.get("set-cookie"),
   /Secure; HttpOnly; SameSite=Strict/,

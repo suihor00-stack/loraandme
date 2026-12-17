@@ -109,8 +109,8 @@ export async function onRequest({ request, env }) {
     ?.split(/;\s*/)
     .find((x) => x.startsWith(cookie + "="))
     ?.slice(cookie.length + 1);
-  const call = (path, method = "GET", data) =>
-    fetch(url + path, {
+  const call = async (path, method = "GET", data) => {
+    const response = await fetch(url + path, {
       method,
       headers: {
         apikey,
@@ -120,8 +120,13 @@ export async function onRequest({ request, env }) {
       },
       body: data ? JSON.stringify(data) : undefined,
       signal: AbortSignal.timeout(9000),
-      redirect: "error",
+      // Workers supports manual or follow. Never forward a password or token.
+      redirect: "manual",
     });
+    if (response.status >= 300 && response.status < 400)
+      throw new Error("Unexpected Supabase redirect");
+    return response;
+  };
   const expired = () => reply({ error: "请重新登录" }, 401, session());
   try {
     if (action === "logout" && method === "POST") {
