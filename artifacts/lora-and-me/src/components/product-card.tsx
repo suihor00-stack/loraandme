@@ -48,7 +48,7 @@ export function ProductCard({
   price,
   onAdd,
   variant = "detail",
-  secondaryImage,
+  secondaryImage = p.specs.gallery?.[0],
   palette = "default",
   navContext,
   onNavigate,

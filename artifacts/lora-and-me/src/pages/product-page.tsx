@@ -58,8 +58,9 @@ export default function ProductPage() {
         ["Size", product.specs.size],
       ]
     : [];
+  const gallery = product?.specs.gallery;
   const images = product
-    ? [product.image, "illustrative-model-warm.jpg", "illustrative-model-deep.jpg"]
+    ? [product.image, ...(gallery ?? ["illustrative-model-warm.jpg", "illustrative-model-deep.jpg"])]
     : [];
   const pairs = product
     ? products
@@ -121,8 +122,8 @@ export default function ProductPage() {
           <div className="grid self-start gap-3 sm:grid-cols-[92px_1fr] md:grid-cols-[100px_1fr]">
             <div className="order-1 overflow-hidden bg-[#582D40]/[0.04] sm:order-2">
               <img
-                src={gallerySrc(images[selectedImage])}
-                alt={`${product.name}${selectedImage ? " illustrative on-model styling" : ""}`}
+                src={gallerySrc(images[selectedImage] ?? product.image)}
+                alt={`${product.name}${selectedImage ? gallery ? " · " + (selectedImage+1) : " illustrative on-model styling" : ""}`}
                 className="aspect-[4/5] w-full object-cover"
               />
             </div>
@@ -148,10 +149,10 @@ export default function ProductPage() {
                 </button>
               ))}
             </div>
-            <p className="order-3 text-xs text-[#3D2C29]/65 sm:col-start-2">
+            {!gallery && <p className="order-3 text-xs text-[#3D2C29]/65 sm:col-start-2">
               On-model images are illustrative styling, shown on different skin
               tones. Not measured fit.
-            </p>
+            </p>}
           </div>
 
           <div className="self-center md:py-10">

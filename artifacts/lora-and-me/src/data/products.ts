@@ -6,6 +6,7 @@ export type Category = "necklaces" | "earrings" | "rings" | "bracelets";
 export type Mood = "everyday" | "date-night" | "work-days" | "gift";
 
 export interface Specs {
+  gallery?: string[]; // Secondary images, ordered after Product.image
   material: string;
   hypoallergenic: boolean;
   waterResistant: boolean;

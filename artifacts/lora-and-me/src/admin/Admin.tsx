@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { RecordRow } from "./catalog";
 import "./admin.css";
+import { Photos, uploadPhotos, type Photo } from "./Photos";
 
 const categories = {
   necklaces: "项链",
@@ -375,20 +376,36 @@ export default function Admin({
           {toast}
         </div>
       )}
-      {editing && <Editor row={editing} close={() => edit(null)} save={save} />}
+      {editing && (
+        <Editor
+          demo={demo}
+          row={editing}
+          close={() => edit(null)}
+          save={save}
+        />
+      )}
     </div>
   );
 }
 function Editor({
+  demo,
   row: p,
   close,
   save,
 }: {
+  demo: boolean;
   row: RecordRow;
   close: () => void;
   save: (r: RecordRow) => Promise<void>;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [progress, setProgress] = useState("");
+  const [photos, setPhotos] = useState<Photo[]>(() =>
+    [p.image, ...(p.specs.gallery ?? [])]
+      .filter(Boolean)
+      .map((src) => ({ src })),
+  );
+  const [changed, markChanged] = useState(false);
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   useEffect(() => {
@@ -405,12 +422,19 @@ function Editor({
     const cents = (key: string) => Math.round(Number(str(key)) * 100);
     const sku = str("sku").toUpperCase();
     try {
+      if (!photos.length) throw Error("请至少添加一张商品照片");
+      const [image, ...gallery] = demo
+        ? photos.map((photo) =>
+            photo.file ? URL.createObjectURL(photo.file) : photo.src,
+          )
+        : await uploadPhotos(photos, setProgress);
+      setProgress("");
       await save({
         id: p.id || str("id"),
         revision: p.revision,
         sku,
         name: str("name"),
-        image: str("image"),
+        image,
         note: str("note"),
         stock: str("stock") === "" ? null : Number(str("stock")),
         myr_cents: cents("myr"),
@@ -420,6 +444,7 @@ function Editor({
         category: str("category") as RecordRow["category"],
         moods: data.getAll("moods") as RecordRow["moods"],
         specs: {
+          ...(changed || p.specs.gallery ? { gallery } : {}),
           size: str("size"),
           material: str("material"),
           hypoallergenic: data.has("hypoallergenic"),
@@ -543,16 +568,14 @@ function Editor({
             </label>
           </div>
           <small>库存为 0 时自动隐藏，补货后已勾选上架的商品会恢复展示。</small>
-          <label>
-            图片地址（/images/ 路径或 HTTPS 链接）
-            <input
-              name="image"
-              required
-              maxLength={1000}
-              defaultValue={p.image}
-              placeholder="/images/v2-p-necklace.jpg"
-            />
-          </label>
+          <Photos
+            demo={demo}
+            photos={photos}
+            setPhotos={(next) => {
+              markChanged(true);
+              setPhotos(next);
+            }}
+          />
           <label>
             商品介绍
             <textarea
@@ -612,7 +635,7 @@ function Editor({
             取消
           </button>
           <button className="lmPrimary" disabled={busy}>
-            {busy ? "保存中…" : "保存商品"}
+            {busy ? progress || "保存中…" : "保存商品"}
           </button>
         </div>
       </form>

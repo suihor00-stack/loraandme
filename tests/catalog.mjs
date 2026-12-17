@@ -11,6 +11,18 @@ create table auth.users(id uuid primary key); insert into auth.users values ('${
 create function auth.uid() returns uuid language sql as $$select '${uid}'::uuid$$;
 grant usage on schema auth to authenticated;`);
 await db.exec(readFileSync("supabase/migrations/001_lora.sql", "utf8"));
+// Minimal Storage schema to exercise our insert policy on PostgreSQL.
+await db.exec(`create schema storage;
+create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+create table storage.objects(bucket_id text,name text);
+alter table storage.objects enable row level security;
+grant usage on schema storage to authenticated;
+grant insert on storage.objects to authenticated;`);
+await db.exec(
+  readFileSync("supabase/migrations/002_product_photos.sql", "utf8"),
+);
+const photoInsert =
+  "insert into storage.objects values ('lora-product-photos','catalog/11111111-2222-3333-4444-555555555555.jpg')";
 const query = async (sql) => (await db.query(sql)).rows;
 await db.exec("set role anon");
 const catalog = () => query("select * from lora_catalog()");
@@ -22,6 +34,7 @@ assert(!("sku" in rows[0] || "stock" in rows[0]));
 await assert.rejects(query("select * from lora_products"));
 await db.exec("set role authenticated");
 assert.deepEqual(await query("select * from lora_products"), []);
+await assert.rejects(query(photoInsert));
 await assert.rejects(query(`insert into lora_admins values ('${uid}')`));
 assert.deepEqual(
   await query("update lora_products set stock=0 returning *"),
@@ -29,6 +42,11 @@ assert.deepEqual(
 );
 await db.exec(
   `reset role; insert into lora_admins values ('${uid}');set role authenticated`,
+);
+await query(photoInsert);
+await assert.rejects(query(photoInsert.replace("catalog/", "other/")));
+await assert.rejects(
+  query(photoInsert.replace("lora-product-photos", "other")),
 );
 const [initial] = await query(
   "select * from lora_products where id='little-heart'",
@@ -51,10 +69,17 @@ let member = true;
 let redirectLogin = false;
 global.fetch = async (url, options) => {
   const path = new URL(url).pathname;
+  if (path.startsWith("/storage/v1/object/lora-product-photos/catalog/")) {
+    assert.equal(options.headers.Authorization, "Bearer test-session");
+    assert.equal(options.headers["Content-Type"], "image/jpeg");
+    assert.equal(options.redirect, "manual");
+    return Response.json({ ok: true });
+  }
   const data = options.body ? JSON.parse(options.body) : null;
   if (path === "/auth/v1/token") {
     assert.equal(options.redirect, "manual");
-    if (redirectLogin) return Response.redirect("https://elsewhere.invalid", 307);
+    if (redirectLogin)
+      return Response.redirect("https://elsewhere.invalid", 307);
     return Response.json({ access_token: "test-session", expires_in: 600 });
   }
   if (path === "/rest/v1/rpc/lora_catalog")
@@ -118,9 +143,47 @@ assert.equal(
   ).status,
   403,
 );
+const jpeg = readFileSync(
+  "artifacts/lora-and-me/public/images/v2-p-necklace.jpg",
+);
+const upload = (data = jpeg, cookie = "__Host-lora_admin=test-session") =>
+  onRequest({
+    env,
+    request: new Request("https://store.test/api/admin/photos", {
+      method: "POST",
+      headers: {
+        origin: "https://store.test",
+        cookie,
+        "Content-Type": "image/jpeg",
+        "Content-Length": String(data.length),
+      },
+      body: data,
+    }),
+  });
+assert.equal((await upload(jpeg, "")).status, 401);
 member = false;
+assert.equal((await upload()).status, 403);
 assert.equal((await call("products")).status, 403);
 member = true;
+assert.equal((await upload(Buffer.from("invalid"))).status, 400);
+assert.equal((await upload(Buffer.alloc(3145729))).status, 413);
+const photo = await upload();
+assert.equal(photo.status, 201);
+const { image } = await photo.json();
+assert(
+  image.startsWith(
+    env.SUPABASE_URL + "/storage/v1/object/public/lora-product-photos/catalog/",
+  ),
+);
+assert.equal(
+  (
+    await call("products", "PATCH", {
+      ...initial,
+      specs: { ...initial.specs, gallery: [initial.image] },
+    })
+  ).status,
+  400,
+);
 const credentials = { email: "store@example.org", password: "local-only" };
 redirectLogin = true;
 const redirected = await call("login", "POST", credentials, "");
@@ -140,10 +203,12 @@ assert.equal(
 const saved = await call("products", "PATCH", {
   ...initial,
   myr_cents: 5880,
+  specs: { ...initial.specs, gallery: [image] },
   stock: 5,
 });
 assert.equal(saved.status, 200);
 assert.equal((await saved.json()).revision, 2);
+assert.deepEqual((await catalog())[0].specs.gallery, [image]);
 assert.equal((await call("products", "PATCH", initial)).status, 409);
 assert.equal((await (await onRequestGet({ env })).json())[0].myr_cents, 5880);
 assert.equal(

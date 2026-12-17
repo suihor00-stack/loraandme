@@ -21,14 +21,23 @@ const validText = (s, n) =>
 const validInt = (x, max, min = 0) =>
   Number.isInteger(x) && x >= min && x <= max;
 const flags = ["hypoallergenic", "tarnishResistant", "waterResistant"];
+const isImage = (value) =>
+  validText(value, 1000) &&
+  ((/^\/images\/[\w./-]+$/.test(value) && !value.includes("..")) ||
+    /^https:\/\/[^\s/]+\/\S+$/.test(value));
 function fields(p) {
+  const gallery = p.specs?.gallery;
   if (
     !validText(p.name, 120) ||
     !validText(p.sku, 48) ||
     !/^[A-Z0-9][A-Z0-9_-]*$/.test(p.sku) ||
     !["necklaces", "earrings", "bracelets", "rings"].includes(p.category) ||
-    !validText(p.image, 1000) ||
-    !/^(\/images\/[\w./-]+|https:\/\/[^\s/]+\/\S+)$/.test(p.image) ||
+    !isImage(p.image) ||
+    (gallery !== undefined &&
+      (!Array.isArray(gallery) ||
+        gallery.length > 5 ||
+        gallery.some((x) => !isImage(x)) ||
+        new Set([p.image, ...gallery]).size !== gallery.length + 1)) ||
     typeof p.note !== "string" ||
     p.note.length > 1500 ||
     !validText(p.specs?.material, 300) ||
@@ -73,7 +82,14 @@ function fields(p) {
     sgd_cents,
     stock,
     published,
-    specs: { material, size, hypoallergenic, tarnishResistant, waterResistant },
+    specs: {
+      material,
+      size,
+      hypoallergenic,
+      tarnishResistant,
+      waterResistant,
+      ...(gallery === undefined ? {} : { gallery }),
+    },
   };
 }
 export async function onRequest({ request, env }) {
@@ -81,14 +97,16 @@ export async function onRequest({ request, env }) {
   const action = pathname.split("/").pop(),
     method = request.method;
   const write = method !== "GET";
+  const upload = action === "photos" && method === "POST";
   if (
     write &&
     (request.headers.get("Origin") !== origin ||
-      request.headers.get("Content-Type")?.split(";")[0] !== "application/json")
+      request.headers.get("Content-Type")?.split(";")[0] !==
+        (upload ? "image/jpeg" : "application/json"))
   )
     return fail(403, "请求来源无效");
   let body = {};
-  if (write) {
+  if (write && !upload) {
     if (Number(request.headers.get("Content-Length")) > 24000)
       return fail(413, "数据过长");
     try {
@@ -158,6 +176,66 @@ export async function onRequest({ request, env }) {
     if (!(await me.json()).length)
       return reply({ error: "此账号没有管理员权限" }, 403, session());
     if (login) return reply({ ok: true }, 200, session(token, age));
+    if (upload) {
+      const limit = 3 * 1024 * 1024;
+      // Pages may stream requests without Content-Length. Limit actual bytes.
+      const tooLarge = () => fail(413, "单张图片压缩后不能超过 3 MB");
+      if (Number(request.headers.get("Content-Length")) > limit)
+        return tooLarge();
+      if (!request.body) return fail(400, "请选择照片");
+      const reader = request.body.getReader();
+      const buffer = new Uint8Array(limit);
+      let offset = 0;
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (value.byteLength > limit - offset) {
+          await reader.cancel();
+          return tooLarge();
+        }
+        buffer.set(value, offset);
+        offset += value.byteLength;
+      }
+      const data = buffer.subarray(0, offset);
+      if (
+        data.length < 4 ||
+        data[0] !== 255 ||
+        data[1] !== 216 ||
+        data[2] !== 255 ||
+        data.at(-2) !== 255 ||
+        data.at(-1) !== 217
+      )
+        return fail(400, "图片格式有误，请重新选择");
+      const path =
+        "lora-product-photos/catalog/" + crypto.randomUUID() + ".jpg";
+      const storage = await fetch(url + "/storage/v1/object/" + path, {
+        method: "POST",
+        body: data,
+        redirect: "manual",
+        signal: AbortSignal.timeout(25000),
+        headers: {
+          apikey,
+          Authorization: "Bearer " + token,
+          "Content-Type": "image/jpeg",
+          "x-upsert": "false",
+        },
+      });
+      if (!storage.ok) {
+        if (storage.status === 401) return expired();
+        if (storage.status === 413) return fail(413, "图片超出存储限制");
+        if (
+          storage.status === 404 ||
+          storage.status === 400 ||
+          storage.status === 403
+        )
+          return fail(
+            503,
+            "请确认已在 Supabase 运行 002_product_photos.sql 并检查图片上传权限",
+          );
+        return fail(503, "图片上传失败，请稍后重试");
+      }
+      return reply({ image: url + "/storage/v1/object/public/" + path }, 201);
+    }
     if (action !== "products") return fail(404, "找不到接口");
     const table = "/rest/v1/lora_products";
     if (method === "GET") {
