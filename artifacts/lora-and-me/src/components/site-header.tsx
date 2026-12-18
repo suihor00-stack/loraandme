@@ -1,3 +1,4 @@
+import { orderPreview } from "../orders/common";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Check, ChevronDown, Globe, Mail, Menu, Search, ShoppingCart } from "lucide-react";
@@ -558,9 +559,11 @@ export function BagPanel() {
             <span>Subtotal</span>
             <span data-testid="bag-subtotal">{bag.total !== null ? bag.fmt(bag.total) : `${bag.market.currency} price TBC`}</span>
           </div>
+          {orderPreview && bag.region!=="INTL" && !hasUnavailable && !hasUnpriced ?
+          <a className="mt-4 flex justify-center rounded-lg bg-[#642438] p-3 text-[#fffefa]" href="/checkout">Test checkout</a> :
           <p className="mt-3 text-xs text-[#3D2C29]/65" data-testid="bag-checkout-notice">
             {bag.checkout.customerMessage}
-          </p>
+          </p>}
         </div>
       </> : <div className="flex-1 pt-8">
         <p className="font-serif text-2xl text-[#582D40]">A little room for something lovely.</p>
@@ -569,6 +572,7 @@ export function BagPanel() {
           <p className="mt-6 text-xs text-[#3D2C29]/65" data-testid="bag-checkout-notice">{bag.market.checkout.customerMessage}</p>
         )}
       </div>}
+      {orderPreview && <a href="/checkout?history=1" className="mt-3 text-center text-sm text-[#642438] underline underline-offset-4">My orders</a>}
     </SheetContent>
   </Sheet>;
 }

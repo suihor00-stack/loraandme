@@ -1,0 +1,170 @@
+.lmSections {
+  display: flex;
+  gap: 30px;
+  padding: 20px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.lmSections button {
+  padding: 0 0 14px;
+  color: var(--mute);
+  border-bottom: 2px solid transparent;
+}
+.lmSections button[aria-pressed="true"] {
+  color: var(--wine);
+  border-color: var(--wine);
+  font-weight: 600;
+}
+.lmOrders .loTest {
+  color: white;
+  padding: 12px 17px;
+  border-radius: 9px;
+  background: var(--wine);
+  white-space: nowrap;
+}
+.lmOrders .loHint,
+.loConfirm {
+  background: #f1e9df;
+  padding: 14px 18px;
+  color: #654636;
+  border-radius: 10px;
+}
+.loHeading,
+.loSearch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lmOrders > .loHeading {
+  margin: 26px 0 16px;
+}
+.lmOrders select {
+  width: auto;
+  max-width: 46%;
+  padding: 9px 12px;
+}
+.loSearch {
+  margin-bottom: 15px;
+}
+.loSearch input {
+  max-width: 430px;
+}
+.loReports {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.loReports article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 22px 24px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.loReports strong {
+  display: block;
+  font:
+    34px Georgia,
+    serif;
+  color: var(--wine);
+  margin: 8px 0 14px;
+}
+.lmOrders button.loRow {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr 1fr 16px;
+  width: 100%;
+  text-align: left;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.loRow:hover {
+  background: #f8f2ea;
+}
+.lmOrders small {
+  display: block;
+  color: var(--mute);
+  font-size: 12px;
+}
+.loStatus {
+  color: #725329;
+  background: #f6ead1;
+  border-radius: 20px;
+  padding: 5px 12px;
+  justify-self: end;
+  font-size: 13px;
+}
+.loStatus:is(.paid, .shipped, .delivered) {
+  color: #305738;
+  background: #e7f0e3;
+}
+.loStatus:is(.cancelled, .expired, .refunded) {
+  color: #625955;
+  background: #ede9e5;
+}
+.loDetails {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.loInside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: auto;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.loPart,
+.lmOrders dialog form.loShip,
+.loConfirm {
+  display: grid;
+  gap: 10px;
+  height: auto;
+}
+.loPart,
+.lmOrders dialog form.loShip {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.lmOrders button.loDanger {
+  color: var(--wine);
+  border: 1px solid #c9a9ab;
+  border-radius: 8px;
+  padding: 12px;
+}
+@media (max-width: 670px) {
+  .loReports {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .loReports article {
+    padding: 14px;
+  }
+  .loReports strong {
+    font-size: 26px;
+    margin: 4px 0;
+  }
+  .lmOrders button.loRow {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px;
+    font-size: 13px;
+  }
+  .loRow span:nth-child(2) {
+    text-align: right;
+  }
+  .loRow svg {
+    display: none;
+  }
+  .lmOrders .loTest {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .lmOrders .lmTitle {
+    flex-wrap: wrap;
+  }
+  .loInside {
+    padding: 16px;
+  }
+}

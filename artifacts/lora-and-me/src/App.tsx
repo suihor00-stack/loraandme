@@ -1,3 +1,5 @@
+import Checkout from "./orders/Checkout";
+import { orderPreview } from "./orders/common";
 import { type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
@@ -35,6 +37,7 @@ function Router() {
     // survives a page crash.
     <RoutedErrorBoundary>
       <Switch>
+        {orderPreview && <Route path="/checkout" component={Checkout} />}
         <Route path="/" component={Home} />
         <Route path="/shop" component={ShopPage} />
         <Route path="/gift-guide" component={GiftGuide} />

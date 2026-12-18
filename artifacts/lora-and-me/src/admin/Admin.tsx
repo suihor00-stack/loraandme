@@ -1,3 +1,5 @@
+import Orders from "./Orders";
+import { orderPreview } from "../orders/common";
 import { useLanguage, LanguageButton } from "./language";
 import { Variants, readVariants, type Draft } from "./Variants";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -108,8 +110,12 @@ export default function Admin({
     [q, search] = useState(""),
     [tab, setTab] = useState(0),
     [category, setCategory] = useState("");
+  const [sales, showSales] = useState(
+    location.hash === "#orders" && orderPreview && !demo,
+  );
   const [toast, setToast] = useState("");
   function reset() {
+    showSales(false);
     setItems(null);
     edit(null);
     search("");
@@ -277,129 +283,157 @@ export default function Admin({
         </div>
       </header>
       <main className="lmWrap">
-        <div className="lmTitle">
-          <div>
-            <p className="lmOver">COLLECTION</p>
-            <h1>{tr("商品管理")}</h1>
-          </div>
-          <button
-            className="lmPrimary"
-            disabled={busy}
-            onClick={() => edit(empty)}
-          >
-            <Plus size={18} />
-            {tr("新增商品")}
-          </button>
-        </div>
-        <section className="lmStats">
-          {tabs.map((t, i) => (
+        {orderPreview && !demo && (
+          <nav className="lmSections">
             <button
-              key={t.label}
-              aria-pressed={i === tab}
-              onClick={() => setTab(i)}
+              aria-pressed={!sales}
+              onClick={() => {
+                showSales(false);
+                history.replaceState(null, "", location.pathname);
+              }}
             >
-              <span>{tr(t.label)}</span>
-              <b>{items.filter(t.match).length}</b>
+              {tr("商品管理")}
             </button>
-          ))}
-        </section>
-        <div className="lmTools">
-          <div className="lmSearch">
-            <Search size={18} />
-            <input
-              aria-label={tr("搜索商品")}
-              value={q}
-              onChange={(e) => search(e.target.value)}
-              placeholder={tr("搜索名称或 SKU")}
-            />
-          </div>
-          <select
-            aria-label={tr("筛选分类")}
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="">{tr("全部分类")}</option>
-            {Object.entries(categories).map(([k, v]) => (
-              <option value={k} key={k}>
-                {tr(v)}
-              </option>
-            ))}
-          </select>
-          <button
-            disabled={busy}
-            onClick={() => refresh()}
-            aria-label={tr("刷新商品")}
-          >
-            <RefreshCw size={17} />
-          </button>
-        </div>
-        {error && <p role="alert">{tr(error)}</p>}
-        <section className="lmList">
-          <div className="lmGrid lmHead">
-            <span>
-              {tr("商品 ·")} {rows.length}
-            </span>
-            <span>{tr("分类")}</span>
-            <span>{tr("马来西亚")}</span>
-            <span>{tr("新加坡")}</span>
-            <span>{tr("库存")}</span>
-            <span>{tr("状态")}</span>
-          </div>
-          {rows.map((p) => (
             <button
-              disabled={busy}
-              className="lmGrid lmRow"
-              key={p.id}
-              onClick={() => edit(p)}
+              aria-pressed={sales}
+              onClick={() => {
+                showSales(true);
+                history.replaceState(null, "", "#orders");
+              }}
             >
-              <span className="lmProduct">
-                <img src={p.image} alt="" />
-                <span>
-                  {p.name}
-                  <small>
-                    {p.sku}
-                    {!!p.variants?.length &&
-                      " · " + tr("规格") + " × " + p.variants.length}
-                  </small>
-                </span>
-              </span>
-              <span className="lmCat">{tr(categories[p.category])}</span>
-              <span>
-                {!!p.variants?.length && tr("起价 ")}RM {money(p.myr_cents)}
-              </span>
-              <span>
-                {!!p.variants?.length && tr("起价 ")}S$ {money(p.sgd_cents)}
-              </span>
-              <span className="lmQty">
-                {p.stock === null ? tr("待盘点") : p.stock}
-              </span>
-              <span className={"lmBadge " + (visible(p) ? "isLive" : "")}>
-                {tr(status(p))}
-              </span>
-              <ChevronRight size={16} />
+              {lang === "zh" ? "订单与报表" : "Orders & reports"}
             </button>
-          ))}
-          {!rows.length && (
-            <div className="lmEmpty">
-              <PackageOpen />
-              <p>{tr("没有符合条件的商品")}</p>
+          </nav>
+        )}
+        {sales ? (
+          <Orders />
+        ) : (
+          <>
+            <div className="lmTitle">
+              <div>
+                <p className="lmOver">COLLECTION</p>
+                <h1>{tr("商品管理")}</h1>
+              </div>
               <button
-                onClick={() => {
-                  setTab(0);
-                  search("");
-                  setCategory("");
-                }}
+                className="lmPrimary"
+                disabled={busy}
+                onClick={() => edit(empty)}
               >
-                {tr("清除筛选")}
+                <Plus size={18} />
+                {tr("新增商品")}
               </button>
             </div>
-          )}
-        </section>
-        <p className="lmFoot">
-          {tr(
-            "单品或任一规格剩余 0 至 5 件计为低库存。待盘点表示库存未知，库存合计为 0 时商品会自动隐藏。",
-          )}
-        </p>
+            <section className="lmStats">
+              {tabs.map((t, i) => (
+                <button
+                  key={t.label}
+                  aria-pressed={i === tab}
+                  onClick={() => setTab(i)}
+                >
+                  <span>{tr(t.label)}</span>
+                  <b>{items.filter(t.match).length}</b>
+                </button>
+              ))}
+            </section>
+            <div className="lmTools">
+              <div className="lmSearch">
+                <Search size={18} />
+                <input
+                  aria-label={tr("搜索商品")}
+                  value={q}
+                  onChange={(e) => search(e.target.value)}
+                  placeholder={tr("搜索名称或 SKU")}
+                />
+              </div>
+              <select
+                aria-label={tr("筛选分类")}
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="">{tr("全部分类")}</option>
+                {Object.entries(categories).map(([k, v]) => (
+                  <option value={k} key={k}>
+                    {tr(v)}
+                  </option>
+                ))}
+              </select>
+              <button
+                disabled={busy}
+                onClick={() => refresh()}
+                aria-label={tr("刷新商品")}
+              >
+                <RefreshCw size={17} />
+              </button>
+            </div>
+            {error && <p role="alert">{tr(error)}</p>}
+            <section className="lmList">
+              <div className="lmGrid lmHead">
+                <span>
+                  {tr("商品 ·")} {rows.length}
+                </span>
+                <span>{tr("分类")}</span>
+                <span>{tr("马来西亚")}</span>
+                <span>{tr("新加坡")}</span>
+                <span>{tr("库存")}</span>
+                <span>{tr("状态")}</span>
+              </div>
+              {rows.map((p) => (
+                <button
+                  disabled={busy}
+                  className="lmGrid lmRow"
+                  key={p.id}
+                  onClick={() => edit(p)}
+                >
+                  <span className="lmProduct">
+                    <img src={p.image} alt="" />
+                    <span>
+                      {p.name}
+                      <small>
+                        {p.sku}
+                        {!!p.variants?.length &&
+                          " · " + tr("规格") + " × " + p.variants.length}
+                      </small>
+                    </span>
+                  </span>
+                  <span className="lmCat">{tr(categories[p.category])}</span>
+                  <span>
+                    {!!p.variants?.length && tr("起价 ")}RM {money(p.myr_cents)}
+                  </span>
+                  <span>
+                    {!!p.variants?.length && tr("起价 ")}S$ {money(p.sgd_cents)}
+                  </span>
+                  <span className="lmQty">
+                    {p.stock === null ? tr("待盘点") : p.stock}
+                  </span>
+                  <span className={"lmBadge " + (visible(p) ? "isLive" : "")}>
+                    {tr(status(p))}
+                  </span>
+                  <ChevronRight size={16} />
+                </button>
+              ))}
+              {!rows.length && (
+                <div className="lmEmpty">
+                  <PackageOpen />
+                  <p>{tr("没有符合条件的商品")}</p>
+                  <button
+                    onClick={() => {
+                      setTab(0);
+                      search("");
+                      setCategory("");
+                    }}
+                  >
+                    {tr("清除筛选")}
+                  </button>
+                </div>
+              )}
+            </section>
+            <p className="lmFoot">
+              {tr(
+                "单品或任一规格剩余 0 至 5 件计为低库存。待盘点表示库存未知，库存合计为 0 时商品会自动隐藏。",
+              )}
+            </p>
+          </>
+        )}
       </main>
       {toast && (
         <div className="lmToast" role="status">

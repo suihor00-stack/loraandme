@@ -1,6 +1,28 @@
-# Lora & Me 商品后台 · 颜色、尺寸与共用库存
+# Lora & Me 商品、订单与报表
 
-此包基于 GitHub 的 suihor00-stack/loraandme，版本 1482beb。保留现有店铺设计、市场判断、美元待定及关闭结账的状态。后台提供商品、相册、单规格或多规格库存管理，马新价格分别设置。未启用订单、收款、自动扣库存、云端文件删除或商品删除操作。
+此包基于 GitHub 的 suihor00-stack/loraandme，版本 1482beb。新增的订单流程只在 feature-catalog-admin.loraandme.pages.dev 开放给已登录的店铺管理员测试，暂不接受真实付款。商品和规格仍共用现有的 Supabase 商品库。下载的离线版只演示商品管理。
+
+## 已完成 001 至 003 的店铺从这里开始
+
+1. 确认 Supabase 项目为 loraandme，保存现有资料。在 SQL Editor → New query 中只运行一次 supabase/migrations/004_order_preview.sql。首次运行最后一行应显示 order_preview 为 ready，test_orders 为 0。此脚本新增独立的测试订单表与访问函数，保留现有商品、库存和管理员资料。无需重新运行 001 至 003。
+2. 刷新 https://feature-catalog-admin.loraandme.pages.dev/admin#orders ，登录后进入「订单与报表」。未填写 Stripe 测试设置时默认模拟付款。若只填了一部分，付款将暂停。
+3. 在同一浏览器打开 https://feature-catalog-admin.loraandme.pages.dev/products/little-heart ，选择有库存的规格并加入购物袋。选择 Malaysia 或 Singapore → Test checkout → Guest。只用测试资料，例如 guest@example.com、0000000000 和虚构地址。马来西亚邮编填 5 位，新加坡填 6 位。测试运费暂为 0，待店主提供规则。暂未另计税费。
+4. 先点 Review simulated payment，再点 Simulate payment。无需银行卡。回到「订单与报表」刷新并核对订单号、商品规格、金额和状态。可另开一单测试取消，或在已付款订单测试全额退款。物流公司和单号由店主输入，送达状态也由店主手动更新。报表以新加坡时间分别显示 MYR 和 SGD 收款、退款及净额，含模拟和 Stripe 测试订单。
+5. 访客可在原浏览器保留最新一张访客回执七天，请保存回执网址。会员可从购物袋的 My orders 查看该账号的订单及物流。Register 会在 Supabase Auth 真实创建用户，按项目设置可能发送验证邮件。请使用自己控制的邮箱，先检查注册开关、邮件发送和确认跳转设置。会员账号和店铺管理员的登录相互独立。
+
+待盘点商品可展示，结账要求有库存。测试可售数量为商品库存减去测试订单已预留和售出的数量，马新共享。下单时服务端核对价格、数量并预留库存，模拟付款 45 分钟内未付会过期。Stripe 订单以 Stripe 确认过期或取消为准。取消和未发货全额退款可释放测试库存。已发货退款不自动补货。商品后台中的实物库存始终保留原值。
+
+## 接入 Stripe 测试环境
+
+使用独立测试环境或确认只有可信代码能部署到此 Pages 项目的 Preview。Cloudflare Preview 变量可能供其他预览分支使用。密钥只填在 Cloudflare 下述 Secret 栏，请勿通过聊天、截图、GitHub、前端或 VITE_ 变量传递。不要使用正式密钥或真实银行卡。
+
+1. 在 Stripe Sandbox 或测试模式的开发者面板添加 Webhook endpoint，URL 为 https://feature-catalog-admin.loraandme.pages.dev/api/orders?webhook=stripe 。选择 checkout.session.completed、checkout.session.expired、refund.created、refund.updated 和 refund.failed。
+2. 在完成 004 的 Supabase 项目中单独运行 supabase/stripe_test_bridge.sql。此操作会产生一个只显示一次的随机令牌，再次运行将使旧令牌失效。只将结果填入下一步的 LORA_ORDER_TOKEN，不要分享结果。
+3. 在 Cloudflare Pages 的 loraandme → Settings → Variables and secrets → Preview 中新增三项 Secret，保留现有 Supabase 变量。STRIPE_TEST_KEY 填 Stripe 的 sk_test_ 测试密钥，STRIPE_TEST_WEBHOOK_SECRET 填该端点的 whsec_ 签名密钥，LORA_ORDER_TOKEN 填上一步结果。保存后重新部署预览分支。不要操作同名 Worker 或 Production。
+4. 刷新后台看到 Stripe test 后，分别选择 Malaysia 和 Singapore 结账。只在 Stripe 测试页使用测试卡 4242 4242 4242 4242、未来有效期、任意三位 CVC 和虚构资料。核对 Stripe 测试面板、回执与订单后台的币种、金额和支付状态。再从订单后台发起全额退款，核对 Stripe 退款记录。若回调延迟，请在后台同步订单状态。不要重复下单。
+5. 上线前仍需要正式支付与订单权限、风控、运费和税费、实物库存扣减与退货流程、邮件通知、隐私和退款政策验证。不要把测试脚本或测试密钥当作正式收款设置。
+
+以下为首次安装和商品管理参考。已有预览店铺无需重复安装。
 
 ## 1  先确认数据库和账号
 
