@@ -73,6 +73,54 @@ export async function call(action: string, data: object = {}) {
 }
 export const explain = (error: unknown, en = true) => {
   const errors: Record<string, [string, string]> = {
+    account_email: [
+      "请先填邮箱。",
+      "Enter your email before applying the code.",
+    ],
+    promo_setup: [
+      "请先运行 006_promotions.sql。",
+      "Promotions require 006_promotions.sql in Supabase.",
+    ],
+    promo_unavailable: [
+      "优惠码无效或已过期。",
+      "This code is invalid, inactive or outside its dates.",
+    ],
+    promo_changed: [
+      "折扣有变动，请重新应用。",
+      "Discount changed. Remove and reapply your code.",
+    ],
+    promo_limit: [
+      "优惠码已达到使用上限。",
+      "This code has reached its usage limit.",
+    ],
+    promo_excluded: [
+      "购物袋内没有符合条件的商品，或免邮码遇到排除商品。",
+      "This code does not apply to these items.",
+    ],
+    promo_zone: [
+      "此优惠不适用于所选配送地区。",
+      "This code is unavailable for this destination.",
+    ],
+    promo_min: [
+      "符合条件的商品未达到最低消费。",
+      "Eligible items are below the minimum spend.",
+    ],
+    promo_no_saving: [
+      "此优惠无法降低总额或会使商品金额归零。请调整购物袋或折扣。",
+      "This code would not reduce the total or would leave no merchandise balance. Review your bag or remove the code.",
+    ],
+    invalid_cost: [
+      "请填写有效金额或百分比。",
+      "Check cost amounts and percentages.",
+    ],
+    invalid_promo: [
+      "请检查优惠码、日期、地区和折扣金额。",
+      "Check the code, dates, destinations and discount amounts.",
+    ],
+    edit_conflict: [
+      "代码重复或资料已更新，请刷新后重试。",
+      "Duplicate code or settings changed. Refresh and try again.",
+    ],
     shipping_setup: [
       "请在 Supabase 运行 005_shipping.sql。",
       "Delivery setup is pending. Run 005_shipping.sql in Supabase.",

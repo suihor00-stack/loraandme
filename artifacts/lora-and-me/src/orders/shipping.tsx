@@ -17,6 +17,10 @@ export type Settings = {
   rates: Record<Zone, { fee: number; threshold: number }>;
 };
 export type Quote = {
+  code?: string;
+  discount?: number;
+  stack?: boolean;
+  promoRevision?: number;
   zone: Zone;
   revision: number;
   subtotal: number;
@@ -165,6 +169,16 @@ export function ShippingLines({
         <span>{en ? "Subtotal" : "商品小计"}</span>
         <span>{fmt(q.subtotal)}</span>
       </div>
+      {q.code && (
+        <div>
+          <span>
+            {en ? "Promo" : "优惠码"} · {q.code}
+          </span>
+          <span>
+            {q.discount ? "−" + fmt(q.discount) : en ? "Free delivery" : "免邮"}
+          </span>
+        </div>
+      )}
       <div>
         <span>
           {en ? "Delivery" : "运费"} · {label}
@@ -200,26 +214,31 @@ export function DeliveryTotal({
       </div>
     );
   const fmt = (n: number) => money(countryFor(q.zone), n);
-  const remaining = q.fee ? Math.max(0, q.threshold - q.subtotal) : 0;
+  const net = q.subtotal - (q.discount ?? 0);
+  const remaining = q.fee ? Math.max(0, q.threshold - net) : 0;
   return (
     <div className="shipEstimate" aria-live="polite">
-      <div className="shipProgress">
-        <span>
-          <Truck aria-hidden size={16} />
-          {remaining
-            ? "Add " + fmt(remaining) + " more for free delivery."
-            : "Your order qualifies for free delivery."}
-        </span>
-        <progress
-          aria-label="Free delivery progress"
-          max={Math.max(q.threshold, 1)}
-          value={remaining ? q.subtotal : Math.max(q.threshold, 1)}
-        />
-      </div>
+      {q.stack === false && q.fee > 0 ? (
+        <p>This code cannot be combined with free delivery.</p>
+      ) : (
+        <div className="shipProgress">
+          <span>
+            <Truck aria-hidden size={16} />
+            {remaining
+              ? "Add " + fmt(remaining) + " more for free delivery."
+              : "Your order qualifies for free delivery."}
+          </span>
+          <progress
+            aria-label="Free delivery progress"
+            max={Math.max(q.threshold, 1)}
+            value={remaining ? net : Math.max(q.threshold, 1)}
+          />
+        </div>
+      )}
       <ShippingLines quote={q} />
       <div className="shipTotal">
         <strong>{compact ? "Estimated total" : "Total"}</strong>
-        <strong>{fmt(q.subtotal + q.fee)}</strong>
+        <strong>{fmt(net + q.fee)}</strong>
       </div>
     </div>
   );

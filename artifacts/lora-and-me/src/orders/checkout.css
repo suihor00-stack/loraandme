@@ -174,3 +174,30 @@
     width: 65px;
   }
 }
+.coPromo {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+}
+.coPromo > div {
+  display: flex;
+  gap: 10px;
+}
+.coPromo > div button {
+  background: #f4e9e1;
+  color: #642438;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.coPromo [role="status"] {
+  color: #2d633f;
+}
+.coPromo input:disabled {
+  background: #f6f4ed;
+}
+.shipLines span {
+  overflow-wrap: anywhere;
+}
+.shipLines span:last-child {
+  flex-shrink: 0;
+}

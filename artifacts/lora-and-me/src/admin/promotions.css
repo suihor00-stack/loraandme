@@ -1,0 +1,219 @@
+.lmAdmin .prArea fieldset.prEditor {
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  display: block;
+  margin: 0;
+  min-width: 0;
+}
+.lmAdmin .prArea {
+  padding-bottom: 52px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.lmAdmin .prArea .lmTitle {
+  flex-wrap: wrap;
+}
+.lmAdmin .prArea p {
+  color: var(--mute);
+  margin: 8px 0 12px;
+}
+.lmAdmin .prArea p[role="alert"],
+.lmAdmin .prArea .prWarn {
+  background: #fff0e7;
+  color: #8a2d20;
+  padding: 14px;
+  border-radius: 10px;
+}
+.prArea .prNotice {
+  background: #f1e8de;
+  padding: 14px 18px;
+  border-radius: 10px;
+}
+.prPanel {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: clamp(16px, 3vw, 30px);
+  background: var(--paper);
+  margin: 16px 0;
+}
+.lmAdmin .prPanel h2 {
+  font:
+    normal 26px Georgia,
+    serif;
+  color: var(--wine);
+}
+.lmAdmin .prPanel h3 {
+  margin: 24px 0 6px;
+  font-weight: 600;
+}
+.prArea .prBar,
+.prArea .prResult > div,
+.prArea .prForecast > div:not(.shipLines, .prResult) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.prArea .prPair,
+.prArea .prTriple,
+.prArea .prSku {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+  margin: 14px 0;
+}
+.prArea .prTriple {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.prArea .prSku {
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  align-items: center;
+}
+.prArea small {
+  display: block;
+  color: var(--mute);
+  font-size: 12px;
+}
+.prArea .prInput {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--mute);
+}
+.lmAdmin .prArea label {
+  font-size: 13px;
+  min-width: 0;
+}
+.lmAdmin .prArea .prInput input:not([type="checkbox"]) {
+  border: 0;
+  padding: 10px 0;
+  background: none;
+  font-size: 16px;
+}
+.lmAdmin .prChecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 18px 0;
+}
+.lmAdmin .prChecks label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.prChecks input {
+  accent-color: var(--wine);
+  width: 17px;
+  height: 17px;
+}
+.lmAdmin .prArea summary {
+  color: var(--wine);
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.lmAdmin .prArea .prRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto auto;
+  text-align: left;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lmAdmin .prRow:last-child {
+  border: 0;
+}
+.prArea .prBasket {
+  max-height: 230px;
+  overflow: auto;
+  margin: 14px 0;
+  border-block: 1px solid var(--line);
+  padding-right: 8px;
+}
+.lmAdmin .prBasket label {
+  display: grid;
+  grid-template-columns: 1fr 68px;
+  align-items: center;
+  padding: 8px 0;
+}
+.lmAdmin button.prCalc {
+  padding: 10px 14px;
+  color: var(--wine);
+  border: 1px solid #ceb9bb;
+  border-radius: 8px;
+}
+.prForecast {
+  max-width: 540px;
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.prResult {
+  background: #e9f2e7;
+  padding: 14px;
+  color: #265235;
+  border-radius: 10px;
+}
+.prResult strong {
+  font-size: 16px;
+}
+.prResult small {
+  margin-top: 6px;
+}
+.lmAdmin .prArea.prOrder {
+  padding: 0 0 10px;
+  border-block: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .prArea .prPair,
+  .prArea .prTriple,
+  .prArea .prSku {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .prArea .prTriple label:first-child,
+  .prArea .prSku > div:first-child {
+    grid-column: 1/-1;
+  }
+  .lmAdmin .prArea .prRow {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .prArea .prInput {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .lmAdmin .lmSections {
+    gap: 6px 14px;
+  }
+  .lmAdmin .lmSections button {
+    font-size: 13px;
+    padding-bottom: 9px;
+  }
+  .lmAdmin .prArea input[type="date"] {
+    max-width: 100%;
+    appearance: none;
+    min-height: 45px;
+    padding: 5px;
+  }
+}
+
+.prArea .prInput > span {
+  white-space: nowrap;
+  flex: none;
+}
+.prArea .prForecast .prResult {
+  margin-top: 6px;
+}

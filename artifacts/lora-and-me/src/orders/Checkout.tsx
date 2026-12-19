@@ -1,4 +1,5 @@
 import {
+  type Quote,
   Destination,
   DeliveryTotal,
   useDelivery,
@@ -69,6 +70,37 @@ export default function Checkout() {
   const delivery = useDelivery(!id && !history);
   const [postcode, setPostcode] = useState("");
   const addressError = checkPostcode(delivery.zone, postcode);
+  const [code, setCode] = useState(""),
+    [guestEmail, setGuestEmail] = useState("");
+  const [applied, setApplied] = useState<{ key: string; quote: Quote }>();
+  const lines = bag.lines.map((l) => ({
+    id: l.id,
+    qty: l.qty,
+    price: Math.round((l.pricing.amount ?? 0) * 100),
+  }));
+  const promoInput = {
+    email: email || guestEmail,
+    zone: delivery.zone,
+    lines,
+    code: code.trim().toUpperCase(),
+  };
+  const key = JSON.stringify([promoInput, delivery.quote?.revision]);
+  const promo = applied?.key === key ? applied.quote : undefined;
+  const finalQuote = promo ?? delivery.quote;
+  async function apply() {
+    setApplied(undefined);
+    await run(async () => {
+      if (!/^\S+@\S+\.\S+$/.test(promoInput.email))
+        throw Error("account_email");
+      const quote: Quote = await call("promotions", {
+        op: "quote",
+        args: promoInput,
+      });
+      if (quote.revision !== delivery.quote?.revision)
+        throw Error("shipping_changed");
+      setApplied({ key, quote });
+    });
+  }
   const request = useRef({
     id: crypto.randomUUID(),
     receipt: crypto.randomUUID(),
@@ -167,11 +199,8 @@ export default function Checkout() {
         asMember: account === "member",
         provider: mode,
         market: bag.region,
-        lines: bag.lines.map((l) => ({
-          id: l.id,
-          qty: l.qty,
-          price: Math.round((l.pricing.amount ?? 0) * 100),
-        })),
+        lines,
+        promo,
       });
       sessionStorage.setItem("lora-placed", data.id);
       location.assign(data.redirect || "/checkout?order=" + data.id);
@@ -183,7 +212,8 @@ export default function Checkout() {
     bag.lines.every((l) => l.pricing.canCheckout) &&
     mode &&
     mode !== "incomplete";
-  const canOrder = hasItems && !!delivery.quote && !addressError;
+  const canOrder =
+    hasItems && !!delivery.quote && !addressError && (!code.trim() || !!promo);
   const notice = (
     <>
       {error && <p role="alert">{error}</p>}
@@ -372,6 +402,8 @@ export default function Checkout() {
                         type="email"
                         name="email"
                         placeholder="guest@example.com"
+                        value={guestEmail}
+                        onChange={(e) => setGuestEmail(e.target.value.trim())}
                         maxLength={254}
                       />
                     </label>
@@ -413,12 +445,83 @@ export default function Checkout() {
                     </label>
                   </div>
                   {addressError && <p role="alert">{addressError}</p>}
-                  {delivery.quote && (
+                  <div className="coPromo">
+                    <label htmlFor="offer-code">Promo code (optional)</label>
+                    <div>
+                      <input
+                        id="offer-code"
+                        autoComplete="off"
+                        maxLength={32}
+                        value={code}
+                        disabled={busy || !!promo}
+                        placeholder="One code per order"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            if (code.trim() && !busy) void apply();
+                          }
+                        }}
+                        onChange={(e) => {
+                          setCode(e.target.value.toUpperCase());
+                          setApplied(undefined);
+                          warn("");
+                        }}
+                      />
+                      {promo ? (
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() => {
+                            setCode("");
+                            setApplied(undefined);
+                            warn("");
+                          }}
+                        >
+                          Remove
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={busy || !code.trim() || !delivery.quote}
+                          onClick={apply}
+                        >
+                          Apply
+                        </button>
+                      )}
+                    </div>
+                    {promo ? (
+                      <small role="status">
+                        {promo.code} applied ·{" "}
+                        {promo.discount
+                          ? "−" + money(countryFor(promo.zone), promo.discount)
+                          : "Free delivery"}{" "}
+                        · Delivery {money(countryFor(promo.zone), promo.fee)}
+                      </small>
+                    ) : (
+                      code.trim() && (
+                        <small>
+                          Apply the code or clear it before paying.{" "}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCode("");
+                              warn("");
+                            }}
+                          >
+                            Clear
+                          </button>
+                        </small>
+                      )
+                    )}
+                  </div>
+                  {finalQuote && (
                     <strong>
                       Order total ·{" "}
                       {money(
                         countryFor(delivery.zone),
-                        delivery.quote.subtotal + delivery.quote.fee,
+                        finalQuote.subtotal -
+                          (finalQuote.discount ?? 0) +
+                          finalQuote.fee,
                       )}
                     </strong>
                   )}
@@ -458,7 +561,7 @@ export default function Checkout() {
               {bag.giftCard.enabled && (
                 <p>Gift note · {bag.giftCard.message}</p>
               )}
-              <DeliveryTotal delivery={delivery} />
+              <DeliveryTotal delivery={{ ...delivery, quote: finalQuote }} />
               <small>
                 Free delivery is based on the merchandise subtotal after
                 discounts. Test orders only. Stock is checked again at checkout.

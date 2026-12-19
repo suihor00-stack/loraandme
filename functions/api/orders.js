@@ -93,6 +93,8 @@ export async function onRequest({ request, env }) {
     const data = await r.json().catch(() => null);
     if (!r.ok) {
       if (r.status === 429) fail("rate_limited", 429);
+      if (data?.code === "PGRST202" && path.endsWith("/lora_promotions"))
+        fail("promo_setup", 503);
       if (data?.code === "PGRST202")
         fail(path.endsWith("/lora_shipping") ? "shipping_setup" : "setup", 503);
       if (path.startsWith("/auth/")) fail("account", 401);
@@ -101,6 +103,16 @@ export async function onRequest({ request, env }) {
       const problem = data?.message?.split(":")[0];
       if (
         [
+          "promo_unavailable",
+          "promo_limit",
+          "promo_zone",
+          "promo_min",
+          "promo_excluded",
+          "promo_changed",
+          "promo_no_saving",
+          "invalid_cost",
+          "invalid_promo",
+          "edit_conflict",
           "price_changed",
           "insufficient_stock",
           "uncounted",
@@ -285,6 +297,27 @@ export async function onRequest({ request, env }) {
       staff,
     );
     if (!access?.length) fail("staff", 403);
+    if (action === "promotions") {
+      const { op, args } = b;
+      if (
+        ![
+          "config",
+          "save",
+          "forecast",
+          "quote",
+          "costs",
+          "actual",
+          "detail",
+        ].includes(op)
+      )
+        fail("invalid");
+      return send(
+        await supa("/rest/v1/rpc/lora_promotions", staff, {
+          op,
+          args: args ?? {},
+        }),
+      );
+    }
     if (action === "saveShipping")
       return send(
         await shipping("save", { rates: b.rates, revision: b.revision }),
@@ -387,6 +420,15 @@ export async function onRequest({ request, env }) {
         revision: b.revision,
         fee: b.fee,
       });
+      if (b.promo != null) {
+        if (
+          typeof b.promo.code !== "string" ||
+          !Number.isInteger(b.promo.discount) ||
+          !Number.isInteger(b.promo.fee)
+        )
+          fail("promo_changed");
+        customer.promo = b.promo;
+      }
       let o = await shipping("checkout", {
         id,
         receipt: b.receipt,
@@ -400,8 +442,15 @@ export async function onRequest({ request, env }) {
         o.market !== b.market ||
         o.shipping?.zone !== b.zone ||
         o.shipping?.revision !== b.revision ||
-        o.shipping?.fee !== b.fee ||
-        o.total !== lines.reduce((sum, x) => sum + x.qty * x.price, b.fee) ||
+        o.provider !== mode ||
+        (o.shipping.code ?? null) !== (b.promo?.code ?? null) ||
+        (o.shipping.discount ?? 0) !== (b.promo?.discount ?? 0) ||
+        o.shipping.fee !== (b.promo?.fee ?? b.fee) ||
+        o.total !==
+          lines.reduce(
+            (sum, x) => sum + x.qty * x.price,
+            o.shipping.fee - (o.shipping.discount ?? 0),
+          ) ||
         o.items.length !== lines.length ||
         !o.items.every((x) =>
           lines.some(
@@ -410,7 +459,7 @@ export async function onRequest({ request, env }) {
         ) ||
         Object.keys(customer).some(
           (k) =>
-            !["fee", "revision", "zone"].includes(k) &&
+            !["fee", "revision", "zone", "promo"].includes(k) &&
             customer[k] !== o.customer[k],
         ) ||
         (o.member_id ?? null) !== (u?.id ?? null)
@@ -429,7 +478,17 @@ export async function onRequest({ request, env }) {
           expires_at: String(Math.floor(Date.parse(o.expires_at) / 1000)),
         };
         // One delivery address was already captured. Use one fixed delivery line.
-        const items = [...o.items];
+        // A single net merchandise amount avoids per-unit rounding drift on fixed discounts.
+        const items = o.shipping.discount
+          ? [
+              {
+                qty: 1,
+                name: "Lora & Me · " + o.shipping.code,
+                variant: "Items after discount",
+                price: o.shipping.subtotal - o.shipping.discount,
+              },
+            ]
+          : [...o.items];
         if (o.shipping.fee > 0)
           items.push({
             qty: 1,

@@ -1,3 +1,4 @@
+import Promotions from "./Promotions";
 import Shipping from "./Shipping";
 import Orders from "./Orders";
 import { orderPreview } from "../orders/common";
@@ -290,7 +291,9 @@ export default function Admin({
         {orderPreview && !demo && (
           <nav className="lmSections">
             <button
-              aria-pressed={section !== "#orders" && section !== "#shipping"}
+              aria-pressed={
+                !["#orders", "#shipping", "#promos", "#costs"].includes(section)
+              }
               onClick={() => {
                 setSection("");
                 history.replaceState(null, "", location.pathname);
@@ -316,9 +319,33 @@ export default function Admin({
             >
               {lang === "zh" ? "运费设置" : "Shipping"}
             </button>
+            {["#promos", "#costs"].map((hash) => (
+              <button
+                key={hash}
+                aria-pressed={section === hash}
+                onClick={() => {
+                  setSection(hash);
+                  history.replaceState(null, "", hash);
+                }}
+              >
+                {hash === "#costs"
+                  ? lang === "zh"
+                    ? "成本设置"
+                    : "Costs"
+                  : lang === "zh"
+                    ? "优惠码"
+                    : "Promo codes"}
+              </button>
+            ))}
           </nav>
         )}
-        {section === "#shipping" ? (
+        {section === "#promos" || section === "#costs" ? (
+          <Promotions
+            key={section}
+            costs={section === "#costs"}
+            items={items ?? []}
+          />
+        ) : section === "#shipping" ? (
           <Shipping />
         ) : section === "#orders" ? (
           <Orders />

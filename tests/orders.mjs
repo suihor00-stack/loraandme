@@ -202,6 +202,137 @@ for (const [zone, postcode, price] of [
 console.log(
   "Rates, stale writes, permissions, snapshots, legacy totals and all shipping thresholds passed",
 );
+await db.exec("reset role");
+const offersSql = readFileSync(
+  "supabase/migrations/006_promotions.sql",
+  "utf8",
+);
+await db.exec(offersSql);
+const offers = async (op, args = {}) =>
+  (
+    await db.query("select lora_promotions($1,$2::jsonb) as val", [
+      op,
+      JSON.stringify(args),
+    ])
+  ).rows[0].val;
+await as();
+await assert.rejects(offers("config"), /permission denied/);
+await as(member);
+await assert.rejects(offers("config"), /access_denied/);
+await as(uid);
+const rule = {
+  active: true,
+  percent: 1000,
+  kind: "percent",
+  start: "",
+  end: "",
+  zones: ["WM", "EM", "SG"],
+  exclude: [],
+  stack: true,
+  limit: 2,
+  perEmail: 1,
+  minMY: 0,
+  minSG: 0,
+  capMY: 0,
+  capSG: 0,
+  fixedMY: 0,
+  fixedSG: 0,
+};
+const promo = { code: "TEST10", rule, revision: 0 };
+await offers("save", promo);
+await assert.rejects(offers("save", promo), /edit_conflict/);
+const forecast = (fields = {}, price = 29000, zone = "WM") =>
+  offers("forecast", {
+    ...promo,
+    rule: { ...rule, ...fields },
+    zone,
+    lines: [{ ...line, price, qty: 1 }],
+  });
+assert.equal((await forecast()).quote.fee, 0);
+assert.equal((await forecast({ stack: false })).quote.fee, 800);
+assert.equal((await forecast({ capMY: 2000 })).quote.discount, 2000);
+assert.equal(
+  (await forecast({ kind: "fixed", fixedMY: 500, fixedSG: 299 }, 1900, "SG"))
+    .quote.discount,
+  299,
+);
+assert.equal((await forecast({ kind: "delivery" }, 5900)).quote.fee, 0);
+await assert.rejects(forecast({ percent: 100 }, 25000), /promo_no_saving/);
+await assert.rejects(forecast({ minMY: 30000 }), /promo_min/);
+await assert.rejects(forecast({ exclude: ["little-heart"] }), /promo_excluded/);
+await assert.rejects(forecast({ zones: ["EM"] }), /promo_zone/);
+assert.equal((await forecast()).estimate.goods, null);
+await offers("costs", {
+  revision: 1,
+  amounts: {
+    ["unitMY:" + line.id]: 3221,
+    packMY: 100,
+    shipWM: 820,
+    pctMY: 300,
+    baseMY: 100,
+    warning: 1500,
+  },
+});
+assert.deepEqual((await forecast()).estimate, {
+  goods: 3221,
+  packing: 100,
+  delivery: 820,
+  stripe: 883,
+  warning: 1500,
+});
+const exampleOffer = {
+  zone: "WM",
+  lines: [{ ...line, qty: 1 }],
+  code: "TEST10",
+  email: "a@example.com",
+};
+const discount = await offers("quote", exampleOffer);
+assert.equal(discount.discount, 590);
+const trial = {
+  ...example,
+  id: crypto.randomUUID(),
+  customer: {
+    ...example.customer,
+    email: exampleOffer.email,
+    revision: current.revision,
+    fee: 800,
+    promo: discount,
+  },
+};
+await assert.rejects(
+  shipping("checkout", {
+    ...trial,
+    customer: { ...trial.customer, promo: { ...discount, discount: 800 } },
+  }),
+  /promo_changed/,
+);
+const placedPromo = await shipping("checkout", trial);
+assert.equal(placedPromo.total, 6110);
+await assert.rejects(
+  offers("quote", { ...exampleOffer, email: "A@EXAMPLE.COM" }),
+  /promo_limit/,
+);
+assert.equal(
+  (await offers("detail", { orderId: trial.id })).estimate.goods,
+  3221,
+);
+await offers("actual", {
+  orderId: trial.id,
+  revision: 1,
+  amounts: { delivery: 912 },
+});
+await as();
+const publicOrder = await rpc("receipt", {
+  id: trial.id,
+  receipt: trial.receipt,
+});
+assert.ok(!/packing|estimate|actual|warning/.test(JSON.stringify(publicOrder)));
+await as(uid);
+await rpc("cancel", { id: trial.id });
+await offers("quote", exampleOffer);
+console.log(
+  "Coupon eligibility, limits, discount caps, anti-tamper, private cost snapshots OK",
+);
 // Exercise the actual Pages Function against the same database with fake external services.
 import { onRequest } from "../functions/api/orders.js";
 import { createHmac } from "node:crypto";
@@ -219,7 +350,8 @@ const stripe = {
 const userCookie = "__Host-lora_admin=staff";
 const fetchOriginal = global.fetch;
 let session;
-let expectedFee = 800;
+let expectedFee = 800,
+  expectedOff = 0;
 const mock = async (url, opts) => {
   const auth = opts.headers.Authorization;
   if (url.startsWith(cfg.SUPABASE_URL)) {
@@ -239,7 +371,13 @@ const mock = async (url, opts) => {
     const { op, args } = JSON.parse(opts.body);
     try {
       return Response.json(
-        await (url.endsWith("/lora_shipping") ? shipping : rpc)(op, args),
+        await (
+          url.endsWith("/lora_promotions")
+            ? offers
+            : url.endsWith("/lora_shipping")
+              ? shipping
+              : rpc
+        )(op, args),
       );
     } catch (e) {
       return Response.json({ message: e.message }, { status: 400 });
@@ -258,7 +396,7 @@ const mock = async (url, opts) => {
     if (url.endsWith("/checkout/sessions")) {
       const params = new URLSearchParams(opts.body);
       const currency = params.get("line_items[0][price_data][currency]");
-      const item = currency === "sgd" ? 1900 : 5900;
+      const item = (currency === "sgd" ? 1900 : 5900) - expectedOff;
       if (expectedFee) {
         assert.equal(
           params.get("line_items[1][price_data][currency]"),
@@ -404,6 +542,66 @@ for (const fee of [1500, 0]) {
   test.revision = current.revision;
 }
 expectedFee = 800;
+assert.equal(
+  (await run({ action: "promotions", op: "config" }, "")).status,
+  403,
+);
+for (const [market, zone, price, postcode] of [
+  ["MY", "WM", 5900, "50450"],
+  ["SG", "SG", 1900, "018956"],
+]) {
+  const args = {
+    ...exampleOffer,
+    zone,
+    email: customer.email,
+    lines: [{ ...line, price, qty: 1 }],
+  };
+  const q = await (
+    await run({ action: "promotions", op: "quote", args })
+  ).json();
+  expectedOff = price / 10;
+  assert.equal(q.discount, expectedOff);
+  const body = {
+    ...test,
+    id: crypto.randomUUID(),
+    market,
+    country: market,
+    zone,
+    provider: "stripe_test",
+    lines: args.lines,
+    customer: { ...customer, postcode },
+    promo: q,
+  };
+  assert.equal(
+    (await run({ ...body, promo: { ...q, fee: 0 } }, userCookie, stripe))
+      .status,
+    409,
+  );
+  assert.equal((await run(body, userCookie, stripe)).status, 200);
+  assert.equal(session.amount_total, price - expectedOff + 800);
+  await as(uid);
+  await rpc("expire", { id: body.id, session: session.id });
+}
+expectedOff = 0;
+await offers("save", {
+  ...promo,
+  revision: 1,
+  rule: { ...rule, active: false },
+});
+await assert.rejects(offers("quote", exampleOffer), /promo_unavailable/);
+await offers("save", {
+  ...promo,
+  revision: 2,
+  rule: { ...rule, end: "2020-12-31" },
+});
+await assert.rejects(offers("quote", exampleOffer), /promo_unavailable/);
+await db.exec("reset role");
+await db.exec(offersSql);
+await as(uid);
+assert.equal((await offers("config")).promos[0].revision, 3);
+console.log(
+  "Discounted MYR/SGD Stripe requests, inactive/expired codes, migration replay OK",
+);
 const sid = crypto.randomUUID();
 const ss = await run(
   { ...test, id: sid, provider: "stripe_test" },

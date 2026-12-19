@@ -1,3 +1,4 @@
+import { OrderProfit } from "./Promotions";
 import { ShippingLines } from "../orders/shipping";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -77,6 +78,7 @@ export default function Orders() {
         x.id,
         x.customer.name,
         x.customer.email,
+        x.shipping?.code,
         x.tracking,
         ...x.items.map((i) => i.sku),
       ]
@@ -273,6 +275,7 @@ export default function Orders() {
                 <strong>{t("订单总额", "Total")}</strong>
                 <b>{money(o.market, o.total)}</b>
               </div>
+              <OrderProfit key={o.id} order={o} />
               <div className="loPart">
                 <strong>{t("收件资料", "Delivery")}</strong>
                 <div>
