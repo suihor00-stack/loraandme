@@ -155,7 +155,7 @@ export const faqCategories: FaqCategory[] = [
         approved: false,
         answer: "",
         draftPlaceholder:
-          "Orders are packed and dispatched within 1–2 business days (delivery time is additional). West Malaysia shipping is RM8 per order. East Malaysia and Singapore shipping rates, along with delivery transit times for all regions, are pending confirmation.",
+          "Orders are packed and dispatched within 1–2 business days (delivery time is additional). See Shipping & Delivery for current rates by destination. Delivery transit times are pending confirmation.",
         relatedLink: {
           label: "View shipping details",
           href: "/shipping-delivery",

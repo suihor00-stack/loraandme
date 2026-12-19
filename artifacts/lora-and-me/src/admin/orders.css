@@ -1,6 +1,7 @@
 .lmSections {
   display: flex;
-  gap: 30px;
+  flex-wrap: wrap;
+  gap: 8px clamp(12px, 3vw, 30px);
   padding: 20px 0 0;
   border-bottom: 1px solid var(--line);
 }
@@ -166,5 +167,90 @@
   }
   .loInside {
     padding: 16px;
+  }
+}
+.lmRateGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.lmAdmin .lmRateGrid fieldset {
+  display: block;
+  background: var(--paper);
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: clamp(18px, 2.2vw, 28px);
+}
+.lmRateGrid h2 {
+  font:
+    normal 26px Georgia,
+    serif;
+  color: var(--wine);
+}
+.lmShipping .lmRateGrid p {
+  margin: 6px 0 24px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.lmAdmin .lmRateGrid label {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.lmRateGrid label span {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 12px;
+  margin-top: 6px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--mute);
+}
+.lmAdmin .lmRateGrid label input:not([type="checkbox"]) {
+  padding: 12px 0;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 17px;
+  color: var(--ink);
+}
+.lmRateSave {
+  margin: 22px 0 64px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lmRateSave [role="alert"] {
+  color: #952614;
+}
+.lmRateSave [role="status"] {
+  color: #305634;
+}
+@media (max-width: 780px) {
+  .lmRateGrid {
+    grid-template-columns: 1fr;
+  }
+  .lmAdmin .lmRateGrid fieldset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .lmRateGrid h2,
+  .lmShipping .lmRateGrid p {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .lmAdmin .lmRateGrid label {
+    margin-top: 4px;
+  }
+  .lmRateGrid label span {
+    padding: 0 8px;
+    gap: 7px;
   }
 }

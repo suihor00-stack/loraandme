@@ -1,3 +1,5 @@
+import { orderPreview, money } from "../orders/common";
+import { useRates, type Zone } from "../orders/shipping";
 import { useEffect, useId, useState } from "react";
 import { ArrowUpRight, Clock, Mail, Minus, Plus, RefreshCw, Sparkles } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
@@ -125,6 +127,16 @@ export function ShippingPolicyContent({
   }, [region]);
 
   const activeRegionConfig = POLICY_CONFIG.shipping.regions[selectedTab];
+  const {settings,error} = useRates(orderPreview);
+  const rateRows = activeRegionConfig.rows.map(row => {
+    const zone = ({ "west-my":"WM", "east-my":"EM", "sg-rate":"SG" } as Record<string,Zone>)[row.id];
+    if (!orderPreview || !zone) return row;
+    const rate = settings?.rates[zone];
+    if (!rate) return {...row,confirmed:false,value:error?"Delivery rates unavailable":"Checking rates…"};
+    return {...row,confirmed:true,value:rate.fee && rate.threshold
+      ? money(selectedTab,rate.fee) + " per order · Free from " + money(selectedTab,rate.threshold) + " after discounts"
+      : "Free delivery"};
+  });
   const hasWhatsApp = isValidUrl(WHATSAPP_URL);
   const hasEmail = isValidEmail(CONTACT_EMAIL);
 
@@ -177,7 +189,7 @@ export function ShippingPolicyContent({
           data-testid={`shipping-region-panel-${selectedTab}`}
         >
           <ul className="policy-rate-list">
-            {activeRegionConfig.rows.map((row) => (
+            {rateRows.map((row) => (
               <li key={row.id} className="policy-rate-row">
                 <div className="policy-rate-label-group">
                   <span className="policy-rate-label">{row.label}</span>

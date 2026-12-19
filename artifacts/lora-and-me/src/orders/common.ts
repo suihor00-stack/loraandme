@@ -1,3 +1,4 @@
+import type { Quote } from "./shipping";
 export const orderPreview =
   typeof location !== "undefined" &&
   location.hostname === "feature-catalog-admin.loraandme.pages.dev";
@@ -23,6 +24,7 @@ export type Order = {
   market: Market;
   state: keyof typeof states;
   total: number;
+  shipping?: Quote | null;
   customer: {
     name: string;
     email: string;
@@ -71,6 +73,22 @@ export async function call(action: string, data: object = {}) {
 }
 export const explain = (error: unknown, en = true) => {
   const errors: Record<string, [string, string]> = {
+    shipping_setup: [
+      "请在 Supabase 运行 005_shipping.sql。",
+      "Delivery setup is pending. Run 005_shipping.sql in Supabase.",
+    ],
+    shipping_changed: [
+      "费率或订单已变，请刷新后重新核对。",
+      "Delivery or order details changed. Refresh and review the new total before paying.",
+    ],
+    invalid_shipping: [
+      "请输入非负金额，最多两位小数。",
+      "Enter non-negative amounts with up to two decimal places.",
+    ],
+    shipping_address: [
+      "请核对配送地区和邮编。",
+      "Check the delivery country, region and postcode.",
+    ],
     setup: [
       "请先在 Supabase 运行一次 004_order_preview.sql。",
       "Run 004_order_preview.sql in Supabase to enable test orders.",

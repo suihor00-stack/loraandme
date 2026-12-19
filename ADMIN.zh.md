@@ -1,12 +1,26 @@
-# Lora & Me 商品、订单与报表
+# Lora & Me 商品、运费、订单与报表
 
 此包基于 GitHub 的 suihor00-stack/loraandme，版本 1482beb。新增的订单流程只在 feature-catalog-admin.loraandme.pages.dev 开放给已登录的店铺管理员测试，暂不接受真实付款。商品和规格仍共用现有的 Supabase 商品库。下载的离线版只演示商品管理。
 
-## 已完成 001 至 003 的店铺从这里开始
+## 已完成 004 的店铺只需运行 005
+
+在 Supabase 的 loraandme 项目中，打开 SQL Editor → New query，粘贴 supabase/migrations/005_shipping.sql 全文并运行。结果显示 shipping_preview 为 ready，首次 revision 为 1。脚本新增预览费率和下单运费核对，保留原有订单、商品及库存。重复运行会保留已保存费率。无需重新运行 001 至 004 或 stripe_test_bridge.sql。
+
+打开 https://feature-catalog-admin.loraandme.pages.dev/admin#shipping 登录，在「运费设置」按地区修改每单运费和免邮门槛，点击「保存运费」。新订单按收货地区的商品实际售价之和判断免邮，运费不计入。当前无额外优惠码。费率或门槛设为 0 表示该地区全免。保存后请重新打开购物袋或刷新结账页，已生成的订单保留下单时金额。
+
+| 配送地区 | 每单运费 | 免邮门槛 | 测试邮编 | Gold / 40 单件示例 |
+| --- | --- | --- | --- | --- |
+| 西马 | RM8 | RM250 | 50450 | RM59 + RM8 = RM67 |
+| 东马（含纳闽） | RM15 | RM300 | 88000 | RM59 + RM15 = RM74 |
+| 新加坡 | S$8 | S$90 | 018956 | S$19 + S$8 = S$27 |
+
+在同一浏览器打开 https://feature-catalog-admin.loraandme.pages.dev/products/little-heart ，选 Gold / 40 并加入购物袋，切换 Deliver to，核对三地价格。邮编只检查格式和地区范围，无法核实街道。选择 Test checkout 后使用虚构资料。Stripe Sandbox 的 Checkout 保持 Adaptive Pricing 关闭。标准运费作为一项 Standard delivery 传给 Stripe，免邮时省略。全额退款包含运费。测试报表按含运费总额汇总。正式网站和真实收款设置保持不变。
+
+## 尚未运行 004 的店铺
 
 1. 确认 Supabase 项目为 loraandme，保存现有资料。在 SQL Editor → New query 中只运行一次 supabase/migrations/004_order_preview.sql。首次运行最后一行应显示 order_preview 为 ready，test_orders 为 0。此脚本新增独立的测试订单表与访问函数，保留现有商品、库存和管理员资料。无需重新运行 001 至 003。
-2. 刷新 https://feature-catalog-admin.loraandme.pages.dev/admin#orders ，登录后进入「订单与报表」。未填写 Stripe 测试设置时默认模拟付款。若只填了一部分，付款将暂停。
-3. 在同一浏览器打开 https://feature-catalog-admin.loraandme.pages.dev/products/little-heart ，选择有库存的规格并加入购物袋。选择 Malaysia 或 Singapore → Test checkout → Guest。只用测试资料，例如 guest@example.com、0000000000 和虚构地址。马来西亚邮编填 5 位，新加坡填 6 位。测试运费暂为 0，待店主提供规则。暂未另计税费。
+2. 接着按上方说明运行 005。刷新 https://feature-catalog-admin.loraandme.pages.dev/admin#orders ，登录后进入「订单与报表」。未填写 Stripe 测试设置时默认模拟付款。若只填了一部分，付款将暂停。
+3. 在同一浏览器打开 https://feature-catalog-admin.loraandme.pages.dev/products/little-heart ，选择有库存的规格并加入购物袋。选择 Malaysia 或 Singapore → Test checkout → Guest。只用测试资料，例如 guest@example.com、0000000000 和虚构地址。马来西亚邮编填 5 位，新加坡填 6 位。按上表核对测试运费。暂未另计税费。
 4. 先点 Review simulated payment，再点 Simulate payment。无需银行卡。回到「订单与报表」刷新并核对订单号、商品规格、金额和状态。可另开一单测试取消，或在已付款订单测试全额退款。物流公司和单号由店主输入，送达状态也由店主手动更新。报表以新加坡时间分别显示 MYR 和 SGD 收款、退款及净额，含模拟和 Stripe 测试订单。
 5. 访客可在原浏览器保留最新一张访客回执七天，请保存回执网址。会员可从购物袋的 My orders 查看该账号的订单及物流。Register 会在 Supabase Auth 真实创建用户，按项目设置可能发送验证邮件。请使用自己控制的邮箱，先检查注册开关、邮件发送和确认跳转设置。会员账号和店铺管理员的登录相互独立。
 

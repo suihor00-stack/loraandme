@@ -93,7 +93,8 @@ export async function onRequest({ request, env }) {
     const data = await r.json().catch(() => null);
     if (!r.ok) {
       if (r.status === 429) fail("rate_limited", 429);
-      if (data?.code === "PGRST202") fail("setup", 503);
+      if (data?.code === "PGRST202")
+        fail(path.endsWith("/lora_shipping") ? "shipping_setup" : "setup", 503);
       if (path.startsWith("/auth/")) fail("account", 401);
       if (r.status === 401 || data?.message === "access_denied")
         fail("staff", 403);
@@ -107,6 +108,9 @@ export async function onRequest({ request, env }) {
           "invalid_transition",
           "invalid_cart",
           "duplicate_order",
+          "shipping_address",
+          "shipping_changed",
+          "invalid_shipping",
         ].includes(problem)
       )
         fail(problem, 409);
@@ -269,12 +273,22 @@ export async function onRequest({ request, env }) {
       if (!buyer) fail("account", 401);
       return send(await rpc("mine", {}, buyer));
     }
+    const shipping = (op, args = {}) =>
+      supa("/rest/v1/rpc/lora_shipping", op === "rates" ? null : staff, {
+        op,
+        args,
+      });
+    if (action === "shipping") return send(await shipping("rates"));
     if (!staff) fail("staff", 403);
     const access = await supa(
       "/rest/v1/lora_admins?select=user_id&limit=1",
       staff,
     );
     if (!access?.length) fail("staff", 403);
+    if (action === "saveShipping")
+      return send(
+        await shipping("save", { rates: b.rates, revision: b.revision }),
+      );
     if (action === "list") return send({ orders: await rpc("list"), mode });
     if (action === "login" || action === "register") {
       if (
@@ -359,7 +373,21 @@ export async function onRequest({ request, env }) {
         !(b.market === "MY" ? /^\d{5}$/ : /^\d{6}$/).test(customer.postcode)
       )
         fail("address");
-      let o = await rpc("create", {
+      if (
+        !["WM", "EM", "SG"].includes(b.zone) ||
+        b.country !== b.market ||
+        (b.zone === "SG") !== (b.market === "SG")
+      )
+        fail("shipping_address");
+      if (!Number.isSafeInteger(b.revision) || !Number.isSafeInteger(b.fee))
+        fail("shipping_changed", 409);
+      Object.assign(customer, {
+        zone: b.zone,
+        country: b.country,
+        revision: b.revision,
+        fee: b.fee,
+      });
+      let o = await shipping("checkout", {
         id,
         receipt: b.receipt,
         provider: mode,
@@ -368,6 +396,26 @@ export async function onRequest({ request, env }) {
         customer,
         lines,
       });
+      if (
+        o.market !== b.market ||
+        o.shipping?.zone !== b.zone ||
+        o.shipping?.revision !== b.revision ||
+        o.shipping?.fee !== b.fee ||
+        o.total !== lines.reduce((sum, x) => sum + x.qty * x.price, b.fee) ||
+        o.items.length !== lines.length ||
+        !o.items.every((x) =>
+          lines.some(
+            (l) => l.id === x.id && l.qty === x.qty && l.price === x.price,
+          ),
+        ) ||
+        Object.keys(customer).some(
+          (k) =>
+            !["fee", "revision", "zone"].includes(k) &&
+            customer[k] !== o.customer[k],
+        ) ||
+        (o.member_id ?? null) !== (u?.id ?? null)
+      )
+        fail("shipping_changed", 409);
       let redirect;
       if (o.provider === "stripe_test" && o.state === "pending") {
         const back = preview + "/checkout?order=" + id;
@@ -380,7 +428,20 @@ export async function onRequest({ request, env }) {
           cancel_url: back + "&back=1",
           expires_at: String(Math.floor(Date.parse(o.expires_at) / 1000)),
         };
-        o.items.forEach((x, i) => {
+        // One delivery address was already captured. Use one fixed delivery line.
+        const items = [...o.items];
+        if (o.shipping.fee > 0)
+          items.push({
+            qty: 1,
+            price: o.shipping.fee,
+            name: "Standard delivery",
+            variant: {
+              WM: "West Malaysia",
+              EM: "East Malaysia",
+              SG: "Singapore",
+            }[o.shipping.zone],
+          });
+        items.forEach((x, i) => {
           const k = "line_items[" + i + "]";
           fields[k + "[quantity]"] = String(x.qty);
           fields[k + "[price_data][currency]"] = money(o);
@@ -394,7 +455,11 @@ export async function onRequest({ request, env }) {
           fields,
           "checkout-" + id,
         );
-        if (!session.url?.startsWith("https://checkout.stripe.com/"))
+        if (
+          session.currency !== money(o) ||
+          session.amount_total !== o.total ||
+          !session.url?.startsWith("https://checkout.stripe.com/")
+        )
           fail("stripe", 502);
         if (!o.session_id) await rpc("attach", { id, session: session.id });
         redirect = session.url;

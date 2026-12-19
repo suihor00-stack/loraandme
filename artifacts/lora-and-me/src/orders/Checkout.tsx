@@ -1,3 +1,11 @@
+import {
+  Destination,
+  DeliveryTotal,
+  useDelivery,
+  ShippingLines,
+  checkPostcode,
+  countryFor,
+} from "./shipping";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, RefreshCw } from "lucide-react";
 import { useBag } from "../hooks/use-bag";
@@ -32,6 +40,7 @@ function Receipt({ order: o }: { order: Order }) {
           <span>{money(o.market, x.price * x.qty)}</span>
         </div>
       ))}
+      {o.shipping && <ShippingLines quote={o.shipping} />}
       <div className="coLine">
         <strong>Total</strong>
         <strong>{money(o.market, o.total)}</strong>
@@ -57,6 +66,9 @@ export default function Checkout() {
     [busy, setBusy] = useState(false);
   const [record, setRecord] = useState<Order>(),
     [orders, setOrders] = useState<Order[]>([]);
+  const delivery = useDelivery(!id && !history);
+  const [postcode, setPostcode] = useState("");
+  const addressError = checkPostcode(delivery.zone, postcode);
   const request = useRef({
     id: crypto.randomUUID(),
     receipt: crypto.randomUUID(),
@@ -138,6 +150,8 @@ export default function Checkout() {
   }
   async function place(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const quote = delivery.quote;
+    if (!canOrder || !quote || busy) return;
     const customer = {
       ...Object.fromEntries(new FormData(e.currentTarget)),
       gift: bag.giftCard.enabled ? bag.giftCard.message : "",
@@ -146,6 +160,10 @@ export default function Checkout() {
       const data = await call("create", {
         ...request.current,
         customer,
+        country: countryFor(quote.zone),
+        zone: quote.zone,
+        fee: quote.fee,
+        revision: quote.revision,
         asMember: account === "member",
         provider: mode,
         market: bag.region,
@@ -159,12 +177,13 @@ export default function Checkout() {
       location.assign(data.redirect || "/checkout?order=" + data.id);
     });
   }
-  const canOrder =
+  const hasItems =
     bag.lines.length > 0 &&
     bag.region !== "INTL" &&
     bag.lines.every((l) => l.pricing.canCheckout) &&
     mode &&
     mode !== "incomplete";
+  const canOrder = hasItems && !!delivery.quote && !addressError;
   const notice = (
     <>
       {error && <p role="alert">{error}</p>}
@@ -357,7 +376,12 @@ export default function Checkout() {
                       />
                     </label>
                   )}
-                  <h2>Delivery · {bag.market.displayName}</h2>
+                  <h2>Delivery</h2>
+                  <Destination delivery={delivery} disabled={busy} />
+                  <small>
+                    Prices follow your delivery destination. Choose East
+                    Malaysia for Sabah, Sarawak or Labuan.
+                  </small>
                   <label>
                     Full name
                     <input required name="name" maxLength={100} />
@@ -380,11 +404,24 @@ export default function Checkout() {
                       <input
                         required
                         name="postcode"
+                        value={postcode}
+                        onChange={(e) => setPostcode(e.target.value.trim())}
+                        autoComplete="postal-code"
                         inputMode="numeric"
                         pattern={bag.region === "MY" ? "[0-9]{5}" : "[0-9]{6}"}
                       />
                     </label>
                   </div>
+                  {addressError && <p role="alert">{addressError}</p>}
+                  {delivery.quote && (
+                    <strong>
+                      Order total ·{" "}
+                      {money(
+                        countryFor(delivery.zone),
+                        delivery.quote.subtotal + delivery.quote.fee,
+                      )}
+                    </strong>
+                  )}
                   <button className="coAction" disabled={busy || !canOrder}>
                     {busy
                       ? "Checking…"
@@ -395,7 +432,7 @@ export default function Checkout() {
                   </button>
                 </form>
               )}
-              {!canOrder && mode && (
+              {!hasItems && mode && (
                 <p>
                   {mode === "incomplete"
                     ? "Payment setup is incomplete."
@@ -421,16 +458,10 @@ export default function Checkout() {
               {bag.giftCard.enabled && (
                 <p>Gift note · {bag.giftCard.message}</p>
               )}
-              <div className="coLine">
-                Test delivery <span>{bag.fmt(0)}</span>
-              </div>
-              <div className="coLine">
-                <strong>Total</strong>
-                <strong>{bag.total !== null ? bag.fmt(bag.total) : "—"}</strong>
-              </div>
+              <DeliveryTotal delivery={delivery} />
               <small>
-                Test only. Final delivery charges and taxes are pending. Stock
-                is checked again when you continue.
+                Free delivery is based on the merchandise subtotal after
+                discounts. Test orders only. Stock is checked again at checkout.
               </small>
             </aside>
           </div>

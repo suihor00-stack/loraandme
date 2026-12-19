@@ -1,3 +1,4 @@
+import { ShippingLines } from "../orders/shipping";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -267,6 +268,7 @@ export default function Orders() {
                   </small>
                 </div>
               ))}
+              {o.shipping && <ShippingLines quote={o.shipping} en={en} />}
               <div className="loHeading">
                 <strong>{t("订单总额", "Total")}</strong>
                 <b>{money(o.market, o.total)}</b>

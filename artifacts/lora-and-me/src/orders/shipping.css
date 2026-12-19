@@ -1,0 +1,83 @@
+.shipSelect,
+.coPage label.shipSelect,
+.shipLines > div,
+.shipTotal,
+.shipProgress span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shipSelect {
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.shipSelect select {
+  font: inherit;
+  padding: 7px 9px;
+  background: #fffefa;
+  border: 1px solid #dacfc2;
+  border-radius: 7px;
+  max-width: 100%;
+  min-height: 37px;
+  color: #642438;
+}
+.shipEstimate,
+.shipLines {
+  display: grid;
+  gap: 10px;
+}
+.shipLines {
+  font-size: 14px;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.shipTotal {
+  border-top: 1px solid #64243820;
+  padding-top: 10px;
+  font-size: 16px;
+}
+.shipProgress,
+.shipNotice {
+  font-size: 13px;
+  color: #642438;
+  margin: 10px 0 4px;
+}
+.shipProgress span {
+  justify-content: flex-start;
+}
+.shipProgress progress {
+  display: block;
+  appearance: none;
+  border: none;
+  width: 100%;
+  margin-top: 8px;
+  height: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #e8dcd0;
+}
+.shipProgress progress::-webkit-progress-bar {
+  background: #e8dcd0;
+}
+.shipProgress progress::-webkit-progress-value {
+  background: #772e41;
+  transition: width 0.24s;
+}
+.shipProgress progress::-moz-progress-bar {
+  background: #772e41;
+}
+.shipNotice button {
+  text-decoration: underline;
+}
+.coPanel .shipProgress {
+  margin-top: 0;
+}
+.coPage label.shipSelect {
+  align-items: stretch;
+  flex-direction: column;
+}
+.coPage .shipSelect select {
+  font-size: 16px;
+  padding: 11px;
+}

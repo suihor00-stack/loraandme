@@ -1,3 +1,4 @@
+import Shipping from "./Shipping";
 import Orders from "./Orders";
 import { orderPreview } from "../orders/common";
 import { useLanguage, LanguageButton } from "./language";
@@ -110,12 +111,12 @@ export default function Admin({
     [q, search] = useState(""),
     [tab, setTab] = useState(0),
     [category, setCategory] = useState("");
-  const [sales, showSales] = useState(
-    location.hash === "#orders" && orderPreview && !demo,
+  const [section, setSection] = useState(
+    orderPreview && !demo ? location.hash : "",
   );
   const [toast, setToast] = useState("");
   function reset() {
-    showSales(false);
+    setSection("");
     setItems(null);
     edit(null);
     search("");
@@ -127,7 +128,10 @@ export default function Admin({
     setBusy(true);
     setError("");
     try {
-      if (login) await client("login", "POST", Object.fromEntries(login));
+      if (login) {
+        await client("login", "POST", Object.fromEntries(login));
+        if (orderPreview && !demo) setSection(location.hash);
+      }
       setItems(await client("products"));
     } catch (e) {
       if (e instanceof LoginRequired) reset();
@@ -286,26 +290,37 @@ export default function Admin({
         {orderPreview && !demo && (
           <nav className="lmSections">
             <button
-              aria-pressed={!sales}
+              aria-pressed={section !== "#orders" && section !== "#shipping"}
               onClick={() => {
-                showSales(false);
+                setSection("");
                 history.replaceState(null, "", location.pathname);
               }}
             >
               {tr("商品管理")}
             </button>
             <button
-              aria-pressed={sales}
+              aria-pressed={section === "#orders"}
               onClick={() => {
-                showSales(true);
+                setSection("#orders");
                 history.replaceState(null, "", "#orders");
               }}
             >
               {lang === "zh" ? "订单与报表" : "Orders & reports"}
             </button>
+            <button
+              aria-pressed={section === "#shipping"}
+              onClick={() => {
+                setSection("#shipping");
+                history.replaceState(null, "", "#shipping");
+              }}
+            >
+              {lang === "zh" ? "运费设置" : "Shipping"}
+            </button>
           </nav>
         )}
-        {sales ? (
+        {section === "#shipping" ? (
+          <Shipping />
+        ) : section === "#orders" ? (
           <Orders />
         ) : (
           <>

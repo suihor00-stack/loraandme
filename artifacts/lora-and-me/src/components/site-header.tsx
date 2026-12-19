@@ -1,3 +1,4 @@
+import { BagDelivery } from "../orders/shipping";
 import { orderPreview } from "../orders/common";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
@@ -522,13 +523,13 @@ export function BagPanel() {
   const hasUnavailable = bag.checkout.unavailableItems.length > 0;
   const hasUnpriced = bag.checkout.unpricedItems.length > 0;
   return <Sheet open={bag.open} onOpenChange={bag.setOpen}>
-    <SheetContent side="right" className="flex w-[92vw] max-w-md flex-col border-[#582D40]/[0.14] bg-[#F8F1E6] text-[#3D2C29]">
+    <SheetContent side="right" className="flex w-[92vw] max-w-md flex-col overflow-y-auto border-[#582D40]/[0.14] bg-[#F8F1E6] text-[#3D2C29]">
       <SheetTitle className="font-serif text-3xl font-normal text-[#582D40]">Your bag</SheetTitle>
       <SheetDescription>
         Shopping in {bag.market.displayName} ({bag.market.currency}). Saved in this browser only.
       </SheetDescription>
       {bag.lines.length ? <>
-        <ul className="mt-4 flex-1 divide-y divide-[#582D40]/[0.14] overflow-y-auto">
+        <ul className="mt-4 min-h-[122px] flex-1 divide-y divide-[#582D40]/[0.14] overflow-y-auto">
           {bag.lines.map((line) => (
             <li key={line.id} className="flex gap-3 py-4">
               <img src={line.product.image} alt="" className="h-20 w-20 object-cover"/>
@@ -555,10 +556,11 @@ export function BagPanel() {
         )}
         <GiftCardEditor idPrefix="shared-bag"/>
         <div className="border-t border-[#582D40]/15 pt-4">
+          {orderPreview && bag.open && bag.region!=="INTL" && !hasUnavailable && !hasUnpriced ? <BagDelivery/> :
           <div className="flex justify-between font-medium">
             <span>Subtotal</span>
             <span data-testid="bag-subtotal">{bag.total !== null ? bag.fmt(bag.total) : `${bag.market.currency} price TBC`}</span>
-          </div>
+          </div>}
           {orderPreview && bag.region!=="INTL" && !hasUnavailable && !hasUnpriced ?
           <a className="mt-4 flex justify-center rounded-lg bg-[#642438] p-3 text-[#fffefa]" href="/checkout">Test checkout</a> :
           <p className="mt-3 text-xs text-[#3D2C29]/65" data-testid="bag-checkout-notice">

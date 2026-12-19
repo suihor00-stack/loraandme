@@ -99,6 +99,109 @@ assert.equal(
 console.log(
   "Order permissions, stock isolation, pricing, guest receipts, member history, fulfillment, refund OK",
 );
+const migration = readFileSync("supabase/migrations/005_shipping.sql", "utf8");
+await db.exec("reset role");
+await db.exec(migration);
+const shipping = async (op, args = {}) =>
+  (
+    await db.query("select lora_shipping($1,$2::jsonb) as val", [
+      op,
+      JSON.stringify(args),
+    ])
+  ).rows[0].val;
+await as();
+const defaults = await shipping("rates");
+assert.deepEqual(defaults.rates, {
+  WM: { fee: 800, threshold: 25000 },
+  EM: { fee: 1500, threshold: 30000 },
+  SG: { fee: 800, threshold: 9000 },
+});
+await assert.rejects(shipping("save", defaults), /access_denied/);
+await as(member);
+await assert.rejects(shipping("save", defaults), /access_denied/);
+await as(uid);
+assert.equal((await rpc("list")).find((o) => o.id === sg.id).total, 3800);
+for (const fee of [-1, 0.1, null, "800", 100000000]) {
+  const bad = structuredClone(defaults);
+  bad.rates.EM.fee = fee;
+  await assert.rejects(shipping("save", bad), /invalid_shipping/);
+}
+const draft = structuredClone(defaults);
+draft.rates.WM = { fee: 925, threshold: 5900 };
+const edited = await shipping("save", draft);
+await assert.rejects(shipping("save", draft), /shipping_changed/);
+await db.exec("reset role");
+await db.exec(migration);
+await as(uid);
+assert.deepEqual(await shipping("rates"), edited);
+const example = {
+  ...input,
+  id: crypto.randomUUID(),
+  lines: [{ ...line, qty: 1 }],
+  customer: {
+    country: "MY",
+    zone: "WM",
+    postcode: "50450",
+    revision: 1,
+    fee: 0,
+  },
+};
+await assert.rejects(shipping("checkout", example), /shipping_changed/);
+example.customer.revision = edited.revision;
+const free = await shipping("checkout", example);
+assert.equal(free.total, 5900);
+assert.equal(free.shipping.fee, 0);
+const current = await shipping("save", { ...edited, rates: defaults.rates });
+assert.deepEqual((await rpc("get", { id: free.id })).shipping, free.shipping);
+await rpc("cancel", { id: free.id });
+await assert.rejects(
+  rpc("create", {
+    ...example,
+    id: crypto.randomUUID(),
+    customer: { ...example.customer, revision: current.revision },
+  }),
+  /shipping_changed/,
+);
+for (const [zone, postcode, price] of [
+  ["WM", "01000", 25000],
+  ["EM", "87000", 30000],
+  ["EM", "93200", 30000],
+  ["SG", "018956", 9000],
+]) {
+  const market = zone === "SG" ? "SG" : "MY";
+  for (const cents of [price - 1, price, price + 1]) {
+    await db.exec(
+      "reset role; update lora_products set stock=4,myr_cents=" +
+        cents +
+        ",sgd_cents=" +
+        cents +
+        " where id='pearl-drop'",
+    );
+    await as(uid);
+    const fee = cents >= price ? 0 : defaults.rates[zone].fee;
+    const sample = {
+      ...example,
+      market,
+      id: crypto.randomUUID(),
+      customer: {
+        country: market,
+        zone,
+        postcode,
+        revision: current.revision,
+        fee,
+      },
+      lines: [{ id: "pearl-drop", qty: 1, price: cents }],
+    };
+    const o = await shipping("checkout", sample);
+    assert.equal(o.total, cents + fee);
+    assert.equal(o.shipping.subtotal, cents);
+    assert.deepEqual(await shipping("checkout", sample), o);
+    await rpc("cancel", { id: o.id });
+  }
+}
+console.log(
+  "Rates, stale writes, permissions, snapshots, legacy totals and all shipping thresholds passed",
+);
 // Exercise the actual Pages Function against the same database with fake external services.
 import { onRequest } from "../functions/api/orders.js";
 import { createHmac } from "node:crypto";
@@ -116,6 +219,7 @@ const stripe = {
 const userCookie = "__Host-lora_admin=staff";
 const fetchOriginal = global.fetch;
 let session;
+let expectedFee = 800;
 const mock = async (url, opts) => {
   const auth = opts.headers.Authorization;
   if (url.startsWith(cfg.SUPABASE_URL)) {
@@ -134,7 +238,9 @@ const mock = async (url, opts) => {
     );
     const { op, args } = JSON.parse(opts.body);
     try {
-      return Response.json(await rpc(op, args));
+      return Response.json(
+        await (url.endsWith("/lora_shipping") ? shipping : rpc)(op, args),
+      );
     } catch (e) {
       return Response.json({ message: e.message }, { status: 400 });
     }
@@ -144,7 +250,7 @@ const mock = async (url, opts) => {
     if (url.endsWith("/refunds"))
       return Response.json({
         payment_intent: "pi_testing",
-        amount: 5900,
+        amount: 6700,
         status: "succeeded",
         id: "re123",
         currency: "myr",
@@ -152,13 +258,28 @@ const mock = async (url, opts) => {
     if (url.endsWith("/checkout/sessions")) {
       const params = new URLSearchParams(opts.body);
       const currency = params.get("line_items[0][price_data][currency]");
-      const amount_total = currency === "sgd" ? 1900 : 5900;
+      const item = currency === "sgd" ? 1900 : 5900;
+      if (expectedFee) {
+        assert.equal(
+          params.get("line_items[1][price_data][currency]"),
+          currency,
+        );
+        assert.equal(
+          params.get("line_items[1][price_data][unit_amount]"),
+          String(expectedFee),
+        );
+        assert.equal(params.get("line_items[1][quantity]"), "1");
+      } else
+        assert.ok(
+          !Array.from(params.keys()).some((k) => k.startsWith("line_items[1]")),
+        );
+      const amount_total = item + expectedFee;
       assert.equal(
         params.get("line_items[0][price_data][unit_amount]"),
-        String(amount_total),
+        String(item),
       );
       session = {
-        id: "cs_test_fake_" + currency,
+        id: "cs_test_fake_" + params.get("client_reference_id"),
         url: "https://checkout.stripe.com/test",
         amount_total,
         currency,
@@ -192,13 +313,17 @@ const customer = {
   name: "Test",
   email: "example@example.com",
   phone: "00000000",
-  postcode: "00000",
+  postcode: "50450",
   gift: "",
 };
 const test = {
   ...input,
   customer,
   action: "create",
+  revision: current.revision,
+  fee: 800,
+  zone: "WM",
+  country: "MY",
   id: crypto.randomUUID(),
   receipt: crypto.randomUUID(),
   lines: [{ ...line, qty: 1 }],
@@ -217,6 +342,22 @@ assert.equal(
   ).status,
   503,
 );
+assert.deepEqual(await (await run({ action: "shipping" }, "")).json(), current);
+assert.equal(
+  (await run({ action: "saveShipping", ...current }, "")).status,
+  403,
+);
+for (const patch of [
+  { country: "SG" },
+  { zone: "SG" },
+  { customer: { ...customer, postcode: "88000" } },
+  { customer: { ...customer, postcode: "018956" } },
+  { fee: 0 },
+  { revision: 1 },
+]) {
+  const res = await run({ ...test, ...patch });
+  assert.ok([400, 409].includes(res.status));
+}
 const placed = await run(test);
 assert.equal(placed.status, 200);
 const guestCookie = placed.headers.get("Set-Cookie").split(";")[0];
@@ -227,6 +368,42 @@ assert.equal(
 );
 assert.equal((await run({ action: "simulate", id: test.id })).status, 200);
 assert.equal((await run({ action: "refund", id: test.id })).status, 200);
+for (const fee of [1500, 0]) {
+  const edited = structuredClone(current);
+  if (!fee) edited.rates.EM.threshold = 5900;
+  const rates = await (await run({ action: "saveShipping", ...edited })).json();
+  expectedFee = fee;
+  const orderId = crypto.randomUUID();
+  const checkout = await run(
+    {
+      ...test,
+      id: orderId,
+      provider: "stripe_test",
+      zone: "EM",
+      customer: { ...customer, postcode: "88000" },
+      fee,
+      revision: rates.revision,
+    },
+    userCookie,
+    stripe,
+  );
+  assert.equal(checkout.status, 200);
+  assert.equal(session.amount_total, 5900 + fee);
+  await as(uid);
+  await rpc("expire", { id: orderId, session: session.id });
+  Object.assign(
+    current,
+    await (
+      await run({
+        action: "saveShipping",
+        rates: defaults.rates,
+        revision: rates.revision,
+      })
+    ).json(),
+  );
+  test.revision = current.revision;
+}
+expectedFee = 800;
 const sid = crypto.randomUUID();
 const ss = await run(
   { ...test, id: sid, provider: "stripe_test" },
@@ -282,7 +459,9 @@ const sgCheckout = await run(
   {
     ...test,
     id: second,
-    customer: { ...customer, postcode: "000000" },
+    customer: { ...customer, postcode: "018956" },
+    country: "SG",
+    zone: "SG",
     lines: [{ ...line, price: 1900, qty: 1 }],
     market: "SG",
     provider: "stripe_test",
@@ -300,7 +479,7 @@ session = {
   amount_total: 5900,
 };
 assert.equal((await webhook()).status, 502);
-session.amount_total = 1900;
+session.amount_total = 2700;
 assert.equal((await webhook()).status, 200);
 assert.equal(
   (await (await run({ action: "list" })).json()).orders.find(
